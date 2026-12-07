@@ -333,8 +333,9 @@ export default function BodasDestino() {
         },
       ];
 
-  // Rutas exactas dentro de /public. Las cinco fotos Suburban ya cargadas
-  // en GitHub están en /public/vehiculos (el archivo 04 es PNG).
+  // Rutas de fotografías. En Next.js, todo lo que está en /public
+  // se solicita desde la raíz del sitio; por eso NO se incluye "public".
+  // Las imágenes de Suburban se mantienen aisladas de Hiace y Sprinter.
   const fotosFlotilla = [
     [
       "/vehiculos/suburban-01.jpg",
@@ -346,6 +347,19 @@ export default function BodasDestino() {
     ["/hiace.png"],
     ["/sprinter.png"],
   ];
+
+  // Si una fotografía tiene extensión distinta en el repositorio,
+  // probar variantes del MISMO nombre, sin sustituirla por otro vehículo.
+  const variantesRutaFoto = (ruta) => {
+    const base = ruta.replace(/\.(jpe?g|png|webp)$/i, "");
+    return [
+      ruta,
+      `${base}.jpg`,
+      `${base}.jpeg`,
+      `${base}.png`,
+      `${base}.webp`,
+    ].filter((valor, indice, arreglo) => arreglo.indexOf(valor) === indice);
+  };
 
   const cambiarFotoVehiculo = (indice, direccion) => {
     setFotosVehiculos((actuales) =>
@@ -565,10 +579,24 @@ export default function BodasDestino() {
                         alt={`${vehiculo.nombre} — fotografía ${fotosVehiculos[indice] + 1}`}
                         className="h-full w-full object-contain"
                         loading="lazy"
+                        data-ruta-original={fotosFlotilla[indice][fotosVehiculos[indice]]}
+                        data-intento-foto="0"
                         onError={(e) => {
-                          e.currentTarget.onerror = null;
-                          e.currentTarget.style.display = "none";
-                          const fallback = e.currentTarget.parentElement?.querySelector("[data-photo-fallback]");
+                          const imagen = e.currentTarget;
+                          const rutaOriginal = imagen.dataset.rutaOriginal || imagen.src;
+                          const intentoActual = Number(imagen.dataset.intentoFoto || "0");
+                          const rutasAlternativas = variantesRutaFoto(rutaOriginal);
+
+                          if (intentoActual + 1 < rutasAlternativas.length) {
+                            imagen.dataset.intentoFoto = String(intentoActual + 1);
+                            // Evita que el navegador reutilice una respuesta fallida en caché.
+                            imagen.src = `${rutasAlternativas[intentoActual + 1]}?img-retry=${intentoActual + 1}`;
+                            return;
+                          }
+
+                          imagen.onerror = null;
+                          imagen.style.display = "none";
+                          const fallback = imagen.parentElement?.querySelector("[data-photo-fallback]");
                           if (fallback) fallback.classList.remove("hidden");
                         }}
                       />
