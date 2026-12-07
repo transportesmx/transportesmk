@@ -37,6 +37,8 @@ export default function BodasDestino() {
   const [metodo, setMetodo] = useState("whatsapp");
   const [fotosVehiculos, setFotosVehiculos] = useState([0, 0, 0]);
   const [fotoGaleriaActiva, setFotoGaleriaActiva] = useState(0);
+  const [galeriaDeslizamiento, setGaleriaDeslizamiento] = useState(0);
+  const [proporcionesGaleria, setProporcionesGaleria] = useState({});
   const [galeriaVehiculos, setGaleriaVehiculos] = useState([]);
   const [galeriaPausada, setGaleriaPausada] = useState(false);
   const galeriaArrastre = useRef(null);
@@ -641,52 +643,45 @@ export default function BodasDestino() {
                   onPointerDown={(e) => {
                     if (e.pointerType === "mouse" && e.button !== 0) return;
                     galeriaArrastre.current = {
-                      x: e.clientX,
-                      acumulado: 0,
+                      xInicial: e.clientX,
                       pointerId: e.pointerId,
+                      indiceInicial: fotoGaleriaActiva,
+                      progreso: 0,
                     };
                     galeriaSeArrastro.current = false;
                     setGaleriaPausada(true);
-                    // No usamos setPointerCapture: así los clics de las fotos
-                    // y las flechas llegan a sus propios botones.
+                    e.currentTarget.setPointerCapture?.(e.pointerId);
                   }}
                   onPointerMove={(e) => {
-                    const arrastre = galeriaArrastre.current;
-                    if (!arrastre || arrastre.pointerId !== e.pointerId) return;
-                    const delta = e.clientX - arrastre.x;
-                    arrastre.x = e.clientX;
-                    arrastre.acumulado += delta;
-                    const paso = 58;
-                    if (Math.abs(arrastre.acumulado) >= paso) {
-                      const cantidad = Math.trunc(Math.abs(arrastre.acumulado) / paso);
-                      const direccion = arrastre.acumulado < 0 ? 1 : -1;
-                      galeriaSeArrastro.current = true;
-                      arrastre.acumulado -= Math.sign(arrastre.acumulado) * cantidad * paso;
-                      setFotoGaleriaActiva((actual) =>
-                        (actual + direccion * cantidad + galeriaVehiculos.length * cantidad) %
-                        galeriaVehiculos.length
-                      );
-                    }
+                    const drag = galeriaArrastre.current;
+                    if (!drag || drag.pointerId !== e.pointerId) return;
+                    drag.progreso = Math.max(
+                      -Math.floor(Math.min(11, galeriaVehiculos.length) / 2),
+                      Math.min(
+                        Math.floor(Math.min(11, galeriaVehiculos.length) / 2),
+                        (drag.xInicial - e.clientX) / 150
+                      )
+                    );
+                    if (Math.abs(e.clientX - drag.xInicial) > 5) galeriaSeArrastro.current = true;
+                    setGaleriaDeslizamiento(drag.progreso);
                   }}
                   onPointerUp={(e) => {
-                    if (!galeriaArrastre.current) {
-                      setGaleriaPausada(false);
-                      return;
+                    const drag = galeriaArrastre.current;
+                    if (drag && drag.pointerId === e.pointerId) {
+                      const pasos = Math.round(drag.progreso);
+                      setFotoGaleriaActiva((drag.indiceInicial + pasos + galeriaVehiculos.length * 20) % galeriaVehiculos.length);
                     }
+                    setGaleriaDeslizamiento(0);
                     galeriaArrastre.current = null;
                     setGaleriaPausada(false);
-                    window.setTimeout(() => {
-                      galeriaSeArrastro.current = false;
-                    }, 180);
+                    window.setTimeout(() => { galeriaSeArrastro.current = false; }, 220);
                   }}
                   onPointerCancel={() => {
+                    setGaleriaDeslizamiento(0);
                     galeriaArrastre.current = null;
                     setGaleriaPausada(false);
-                    window.setTimeout(() => {
-                      galeriaSeArrastro.current = false;
-                    }, 180);
+                    window.setTimeout(() => { galeriaSeArrastro.current = false; }, 220);
                   }}
-                >
                   {Array.from(
                     { length: Math.min(11, galeriaVehiculos.length) },
                     (_, i) => i - Math.floor(Math.min(11, galeriaVehiculos.length) / 2)
@@ -695,21 +690,17 @@ export default function BodasDestino() {
                     const indice =
                       ((fotoGaleriaActiva + offset) % total + total) % total;
                     const foto = galeriaVehiculos[indice];
-                    const distancia = Math.abs(offset);
-                    const principal = offset === 0;
-                    const ancho =
-                      distancia === 0 ? "min(62vw, 760px)" :
-                      distancia === 1 ? "clamp(190px, 25vw, 320px)" :
-                      distancia === 2 ? "clamp(170px, 22vw, 280px)" :
-                      "clamp(145px, 19vw, 240px)";
-                    const alto =
-                      distancia === 0 ? "72%" :
-                      distancia === 1 ? "61%" :
-                      distancia === 2 ? "51%" :
-                      distancia === 3 ? "43%" : "36%";
-                    const desplazamiento = offset === 0 ? 0 : Math.sign(offset) * (
-                      distancia === 1 ? 18 : distancia === 2 ? 32 : distancia === 3 ? 45 : distancia === 4 ? 57 : 68
-                    );
+                    const posicion = offset - galeriaDeslizamiento;
+                    const distancia = Math.abs(posicion);
+                    const principal = distancia < 0.2;
+                    const proporcion = proporcionesGaleria[foto.name] || 1.45;
+                    // Tamaño del marco según la proporción real de la imagen:
+                    // la fotografía no se recorta ni se deforma.
+                    const ancho = proporcion < 0.82
+                      ? (distancia < 0.8 ? "clamp(190px, 29vw, 360px)" : "clamp(135px, 18vw, 230px)")
+                      : (distancia < 0.8 ? "min(72vw, 900px)" : distancia < 1.8 ? "clamp(180px, 24vw, 320px)" : "clamp(135px, 19vw, 250px)");
+                    const alto = distancia < 0.8 ? "86%" : distancia < 1.8 ? "60%" : "43%";
+                    const desplazamiento = posicion * (distancia < 1.5 ? 17 : 14.5);
 
                     const src = imagenesConvertidas[foto.name] ||
                       (!/\.(heic|heif)$/i.test(foto.name) ? foto.src : "");
@@ -729,20 +720,23 @@ export default function BodasDestino() {
                             ? `Show photo ${indice + 1} in the center`
                             : `Mostrar fotografía ${indice + 1} al centro`
                         }
-                        className={`absolute left-1/2 top-[43%] rounded-sm transition-all duration-500 ease-[cubic-bezier(.2,.75,.25,1)] ${
+                        className={`absolute left-1/2 top-[43%] rounded-sm ${galeriaArrastre.current ? "transition-none" : "transition-all duration-500 ease-[cubic-bezier(.2,.75,.25,1)]"} ${
                           principal
                             ? "z-40 -translate-x-1/2 -translate-y-1/2"
                             : `-translate-x-1/2 -translate-y-1/2 hover:z-50 hover:opacity-100`
                         }`}
                         style={{
                           width: ancho,
-                          height: alto,
+                          height: "auto",
+                          aspectRatio: String(proporcion),
+                          maxHeight: principal ? "86%" : alto,
+                          maxWidth: principal ? "min(76vw, 920px)" : ancho,
                           left: principal
                             ? "50%"
                             : `calc(50% + ${desplazamiento}%)`,
-                          zIndex: 40 - distancia,
-                          opacity: principal ? 1 : distancia === 1 ? 0.94 : distancia === 2 ? 0.82 : distancia === 3 ? 0.68 : 0.54,
-                          transform: `translate(-50%, -50%) perspective(1000px) rotateY(${offset * -13}deg) scale(${principal ? 1 : 1 - distancia * 0.07})`,
+                          zIndex: Math.round(60 - distancia * 10),
+                          opacity: Math.max(0.18, 1 - distancia * 0.19),
+                          transform: `translate(-50%, -50%) perspective(1000px) rotateY(${posicion * -13}deg) scale(${Math.max(0.42, 1 - distancia * 0.13)})`,
                         }}
                       >
                         <span className={`relative block h-full w-full ${principal ? "overflow-visible" : "overflow-visible"}`}>
@@ -754,12 +748,18 @@ export default function BodasDestino() {
                           }`}>
                             {src ? (
                               <img
-                                draggable={false}
                                 src={src}
                                 alt={foto.alt || foto.name || ""}
                                 className="h-full w-full object-contain"
+                                onLoad={(e) => {
+                                  const img = e.currentTarget;
+                                  if (img.naturalWidth && img.naturalHeight) {
+                                    const ratio = img.naturalWidth / img.naturalHeight;
+                                    setProporcionesGaleria((prev) => prev[foto.name] === ratio ? prev : { ...prev, [foto.name]: ratio });
+                                  }
+                                }}
                                 loading={principal ? "eager" : "lazy"}
-                                draggable="false"
+                                draggable={false}
                               />
                             ) : (
                               <span className="flex h-full w-full flex-col items-center justify-center gap-2 bg-neutral-900 p-2 text-center">
@@ -775,14 +775,14 @@ export default function BodasDestino() {
                           {src && (
                             <span
                               aria-hidden="true"
-                              className="pointer-events-none absolute left-0 top-[calc(100%+2px)] block h-[24%] w-full overflow-hidden opacity-30"
+                              className="pointer-events-none absolute left-0 block h-[24%] w-full overflow-hidden opacity-30"
+                              style={{ top: "calc(100% + 2px)" }}
                             >
                               <img
-                                draggable={false}
                                 src={src}
                                 alt=""
                                 className="h-full w-full scale-y-[-1] object-contain"
-                                draggable="false"
+                                draggable={false}
                               />
                               <span className="absolute inset-0 bg-gradient-to-b from-transparent via-neutral-950/60 to-neutral-950" />
                             </span>
@@ -795,6 +795,7 @@ export default function BodasDestino() {
                   {/* Controles laterales, centrados junto al carrusel */}
                   <button
                     type="button"
+                    onPointerDown={(e) => e.stopPropagation()}
                     onClick={(e) => {
                       e.stopPropagation();
                       setFotoGaleriaActiva((actual) =>
@@ -809,6 +810,7 @@ export default function BodasDestino() {
                   </button>
                   <button
                     type="button"
+                    onPointerDown={(e) => e.stopPropagation()}
                     onClick={(e) => {
                       e.stopPropagation();
                       setFotoGaleriaActiva((actual) =>
