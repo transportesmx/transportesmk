@@ -638,7 +638,7 @@ export default function BodasDestino() {
             {galeriaVehiculos.length > 0 ? (
               <>
                 <div
-                  className="relative mx-auto h-[430px] w-full max-w-7xl touch-pan-y select-none sm:h-[540px] md:h-[650px] lg:h-[700px] cursor-grab active:cursor-grabbing"
+                  className="relative mx-auto h-[560px] w-full max-w-7xl touch-pan-y select-none sm:h-[650px] md:h-[760px] lg:h-[800px] cursor-grab active:cursor-grabbing"
                   style={{ touchAction: "pan-y", userSelect: "none" }}
                   onDragStart={(e) => e.preventDefault()}
                   onPointerDown={(e) => {
@@ -725,7 +725,7 @@ export default function BodasDestino() {
                             ? `Show photo ${indice + 1} in the center`
                             : `Mostrar fotografía ${indice + 1} al centro`
                         }
-                        className={`absolute left-1/2 top-[39%] ${galeriaArrastre.current ? "transition-none" : "transition-all duration-500 ease-[cubic-bezier(.2,.75,.25,1)]"} ${
+                        className={`absolute left-1/2 top-[34%] ${galeriaArrastre.current ? "transition-none" : "transition-all duration-500 ease-[cubic-bezier(.2,.75,.25,1)]"} ${
                           principal
                             ? "z-40 -translate-x-1/2 -translate-y-1/2"
                             : `-translate-x-1/2 -translate-y-1/2 hover:z-50 hover:opacity-100`
@@ -769,17 +769,17 @@ export default function BodasDestino() {
                           {src && (
                             <span
                               aria-hidden="true"
-                              className="pointer-events-none absolute left-0 block h-[30%] w-full overflow-hidden opacity-20"
-                              style={{ top: "calc(100% + 3px)", transform: "translateZ(0)" }}
+                              className="pointer-events-none absolute left-0 block h-[26%] w-full overflow-hidden opacity-30"
+                              style={{ top: "calc(100% + 7px)", transform: "translateZ(0)", transformOrigin: "center top" }}
                             >
                               <img
                                 src={src}
                                 alt=""
                                 className="block h-full w-full object-contain"
-                                style={{ transform: "scaleY(-1)", transformOrigin: "center top", opacity: 0.7, filter: "blur(0.4px)" }}
+                                style={{ transform: "scaleY(-1)", transformOrigin: "center top", opacity: 0.58, filter: "blur(0.25px)" }}
                                 draggable={false}
                               />
-                              <span className="absolute inset-0 bg-gradient-to-b from-transparent via-neutral-950/60 to-neutral-950" />
+                              <span className="absolute inset-0 bg-gradient-to-b from-neutral-950/10 via-neutral-950/70 to-neutral-950" />
                             </span>
                           )}
                         </span>
