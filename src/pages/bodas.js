@@ -1,6 +1,6 @@
 
 import Head from "next/head";
-import { useState, useContext, useEffect } from "react";
+import { useState, useContext, useEffect, useRef } from "react";
 import {
   FaWhatsapp,
   FaEnvelope,
@@ -39,6 +39,8 @@ export default function BodasDestino() {
   const [fotoGaleriaActiva, setFotoGaleriaActiva] = useState(0);
   const [galeriaVehiculos, setGaleriaVehiculos] = useState([]);
   const [galeriaPausada, setGaleriaPausada] = useState(false);
+  const galeriaArrastre = useRef(null);
+  const galeriaSeArrastro = useRef(false);
   const [imagenesConvertidas, setImagenesConvertidas] = useState({});
   const [galeriaError, setGaleriaError] = useState("");
 
@@ -607,14 +609,6 @@ export default function BodasDestino() {
         {/* GALERÍA COVER FLOW: centro grande, laterales traslapados y reflejo */}
         <section
           className="group/galeria overflow-hidden border-y border-neutral-200 bg-neutral-950 px-3 py-14 text-white transition-colors duration-500 hover:border-yellow-500/80 sm:px-5 md:px-10 md:py-20"
-          onMouseEnter={() => setGaleriaPausada(true)}
-          onMouseLeave={() => setGaleriaPausada(false)}
-          onFocus={() => setGaleriaPausada(true)}
-          onBlur={(e) => {
-            if (!e.currentTarget.contains(e.relatedTarget)) {
-              setGaleriaPausada(false);
-            }
-          }}
         >
           <div className="mx-auto max-w-7xl">
             <header className="mb-8 text-center md:mb-10">
@@ -640,10 +634,42 @@ export default function BodasDestino() {
 
             {galeriaVehiculos.length > 0 ? (
               <>
-                <div className="relative mx-auto h-[390px] w-full max-w-6xl sm:h-[490px] md:h-[590px] lg:h-[650px]">
+                <div
+                  className="relative mx-auto h-[370px] w-full max-w-7xl touch-pan-y select-none sm:h-[470px] md:h-[570px] lg:h-[620px] cursor-grab active:cursor-grabbing"
+                  onPointerDown={(e) => {
+                    if (e.pointerType === "mouse" && e.button !== 0) return;
+                    galeriaArrastre.current = { x: e.clientX, y: e.clientY };
+                    galeriaSeArrastro.current = false;
+                    setGaleriaPausada(true);
+                    try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {}
+                  }}
+                  onPointerUp={(e) => {
+                    const inicio = galeriaArrastre.current;
+                    if (!inicio) {
+                      setGaleriaPausada(false);
+                      return;
+                    }
+                    const diferencia = e.clientX - inicio.x;
+                    const umbral = 42;
+                    if (Math.abs(diferencia) > umbral) {
+                      galeriaSeArrastro.current = true;
+                      const pasos = Math.max(1, Math.round(Math.abs(diferencia) / 115));
+                      setFotoGaleriaActiva((actual) =>
+                        (actual + (diferencia < 0 ? pasos : -pasos) + galeriaVehiculos.length * pasos) % galeriaVehiculos.length
+                      );
+                    }
+                    galeriaArrastre.current = null;
+                    setGaleriaPausada(false);
+                    window.setTimeout(() => { galeriaSeArrastro.current = false; }, 80);
+                  }}
+                  onPointerCancel={() => {
+                    galeriaArrastre.current = null;
+                    setGaleriaPausada(false);
+                  }}
+                >
                   {Array.from(
-                    { length: Math.min(7, galeriaVehiculos.length * 2 - 1) },
-                    (_, i) => i - Math.floor(Math.min(7, galeriaVehiculos.length * 2 - 1) / 2)
+                    { length: Math.min(11, galeriaVehiculos.length) },
+                    (_, i) => i - Math.floor(Math.min(11, galeriaVehiculos.length) / 2)
                   ).map((offset) => {
                     const total = galeriaVehiculos.length;
                     const indice =
@@ -652,15 +678,18 @@ export default function BodasDestino() {
                     const distancia = Math.abs(offset);
                     const principal = offset === 0;
                     const ancho =
-                      distancia === 0 ? "min(66vw, 720px)" :
-                      distancia === 1 ? "clamp(190px, 31vw, 370px)" :
-                      distancia === 2 ? "clamp(150px, 23vw, 280px)" :
-                      "clamp(115px, 17vw, 205px)";
+                      distancia === 0 ? "min(62vw, 760px)" :
+                      distancia === 1 ? "clamp(190px, 25vw, 320px)" :
+                      distancia === 2 ? "clamp(170px, 22vw, 280px)" :
+                      "clamp(145px, 19vw, 240px)";
                     const alto =
-                      distancia === 0 ? "70%" :
-                      distancia === 1 ? "58%" :
-                      distancia === 2 ? "43%" : "31%";
-                    const desplazamiento = offset * (distancia === 1 ? 15 : 13.5);
+                      distancia === 0 ? "72%" :
+                      distancia === 1 ? "61%" :
+                      distancia === 2 ? "51%" :
+                      distancia === 3 ? "43%" : "36%";
+                    const desplazamiento = offset === 0 ? 0 : Math.sign(offset) * (
+                      distancia === 1 ? 18 : distancia === 2 ? 32 : distancia === 3 ? 45 : distancia === 4 ? 57 : 68
+                    );
 
                     const src = imagenesConvertidas[foto.name] ||
                       (!/\.(heic|heif)$/i.test(foto.name) ? foto.src : "");
@@ -670,6 +699,7 @@ export default function BodasDestino() {
                         key={`${foto.name}-${offset}`}
                         type="button"
                         onClick={() => {
+                          if (galeriaSeArrastro.current) return;
                           setFotoGaleriaActiva(indice);
                           setGaleriaPausada(false);
                         }}
@@ -690,7 +720,7 @@ export default function BodasDestino() {
                             ? "50%"
                             : `calc(50% + ${desplazamiento}%)`,
                           zIndex: 40 - distancia,
-                          opacity: principal ? 1 : distancia === 1 ? 0.9 : distancia === 2 ? 0.62 : 0.38,
+                          opacity: principal ? 1 : distancia === 1 ? 0.94 : distancia === 2 ? 0.82 : distancia === 3 ? 0.68 : 0.54,
                           transform: `translate(-50%, -50%) perspective(1000px) rotateY(${offset * -13}deg) scale(${principal ? 1 : 1 - distancia * 0.07})`,
                         }}
                       >
@@ -749,7 +779,7 @@ export default function BodasDestino() {
                       )
                     }
                     aria-label={idiomaPagina === "en" ? "Previous photo" : "Foto anterior"}
-                    className="absolute left-1 top-[43%] z-50 flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-yellow-500/70 bg-black/80 text-white shadow-lg transition hover:bg-yellow-500 hover:text-black sm:left-3 sm:h-12 sm:w-12 md:left-5"
+                    className="absolute left-0 top-1/2 z-50 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-yellow-500/80 bg-black/90 text-white shadow-lg transition hover:bg-yellow-500 hover:text-black sm:left-1 sm:h-12 sm:w-12 md:left-2"
                   >
                     <FaChevronLeft />
                   </button>
@@ -761,7 +791,7 @@ export default function BodasDestino() {
                       )
                     }
                     aria-label={idiomaPagina === "en" ? "Next photo" : "Foto siguiente"}
-                    className="absolute right-1 top-[43%] z-50 flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-yellow-500/70 bg-black/80 text-white shadow-lg transition hover:bg-yellow-500 hover:text-black sm:right-3 sm:h-12 sm:w-12 md:right-5"
+                    className="absolute right-0 top-1/2 z-50 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-yellow-500/80 bg-black/90 text-white shadow-lg transition hover:bg-yellow-500 hover:text-black sm:right-1 sm:h-12 sm:w-12 md:right-2"
                   >
                     <FaChevronRight />
                   </button>
