@@ -37,6 +37,7 @@ export default function BodasDestino() {
   const [metodo, setMetodo] = useState("whatsapp");
   const [fotosVehiculos, setFotosVehiculos] = useState([0, 0, 0]);
   const [fotoGaleriaActiva, setFotoGaleriaActiva] = useState(0);
+  const [fotoGaleriaAmpliada, setFotoGaleriaAmpliada] = useState(false);
   const [galeriaDeslizamiento, setGaleriaDeslizamiento] = useState(0);
   const [proporcionesGaleria, setProporcionesGaleria] = useState({});
   const [galeriaVehiculos, setGaleriaVehiculos] = useState([]);
@@ -637,7 +638,7 @@ export default function BodasDestino() {
             {galeriaVehiculos.length > 0 ? (
               <>
                 <div
-                  className="relative mx-auto h-[370px] w-full max-w-7xl touch-pan-y select-none sm:h-[470px] md:h-[570px] lg:h-[620px] cursor-grab active:cursor-grabbing"
+                  className="relative mx-auto h-[430px] w-full max-w-7xl touch-pan-y select-none sm:h-[540px] md:h-[650px] lg:h-[700px] cursor-grab active:cursor-grabbing"
                   style={{ touchAction: "pan-y", userSelect: "none" }}
                   onDragStart={(e) => e.preventDefault()}
                   onPointerDown={(e) => {
@@ -710,15 +711,21 @@ export default function BodasDestino() {
                         onClick={(e) => {
                           e.stopPropagation();
                           if (galeriaSeArrastro.current) return;
-                          setFotoGaleriaActiva(indice);
-                          setGaleriaPausada(false);
+                          if (principal) {
+                            setFotoGaleriaActiva(indice);
+                            setFotoGaleriaAmpliada(true);
+                            setGaleriaPausada(true);
+                          } else {
+                            setFotoGaleriaActiva(indice);
+                            setGaleriaPausada(false);
+                          }
                         }}
                         aria-label={
                           idiomaPagina === "en"
                             ? `Show photo ${indice + 1} in the center`
                             : `Mostrar fotografía ${indice + 1} al centro`
                         }
-                        className={`absolute left-1/2 top-[43%] ${galeriaArrastre.current ? "transition-none" : "transition-all duration-500 ease-[cubic-bezier(.2,.75,.25,1)]"} ${
+                        className={`absolute left-1/2 top-[39%] ${galeriaArrastre.current ? "transition-none" : "transition-all duration-500 ease-[cubic-bezier(.2,.75,.25,1)]"} ${
                           principal
                             ? "z-40 -translate-x-1/2 -translate-y-1/2"
                             : `-translate-x-1/2 -translate-y-1/2 hover:z-50 hover:opacity-100`
@@ -762,14 +769,14 @@ export default function BodasDestino() {
                           {src && (
                             <span
                               aria-hidden="true"
-                              className="pointer-events-none absolute left-0 block h-[24%] w-full overflow-hidden opacity-25"
-                              style={{ top: "calc(100% + 2px)" }}
+                              className="pointer-events-none absolute left-0 block h-[30%] w-full overflow-hidden opacity-20"
+                              style={{ top: "calc(100% + 3px)", transform: "translateZ(0)" }}
                             >
                               <img
                                 src={src}
                                 alt=""
                                 className="block h-full w-full object-contain"
-                                style={{ transform: "scaleY(-1)", transformOrigin: "center top" }}
+                                style={{ transform: "scaleY(-1)", transformOrigin: "center top", opacity: 0.7, filter: "blur(0.4px)" }}
                                 draggable={false}
                               />
                               <span className="absolute inset-0 bg-gradient-to-b from-transparent via-neutral-950/60 to-neutral-950" />
@@ -834,6 +841,47 @@ export default function BodasDestino() {
               </div>
             )}
           </div>
+
+          {/* Visor de fotografía a pantalla completa */}
+          {fotoGaleriaAmpliada && galeriaVehiculos[fotoGaleriaActiva] && (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={idiomaPagina === "en" ? "Full-size photo" : "Fotografía ampliada"}
+              className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/95 p-3 sm:p-6"
+              onClick={() => {
+                setFotoGaleriaAmpliada(false);
+                setGaleriaPausada(false);
+              }}
+            >
+              <button
+                type="button"
+                aria-label={idiomaPagina === "en" ? "Close photo" : "Cerrar fotografía"}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setFotoGaleriaAmpliada(false);
+                  setGaleriaPausada(false);
+                }}
+                className="absolute right-4 top-4 z-[10000] flex h-12 w-12 items-center justify-center rounded-full border border-white/40 bg-black/70 text-3xl text-white transition hover:bg-white hover:text-black"
+              >
+                ×
+              </button>
+              <img
+                src={
+                  imagenesConvertidas[galeriaVehiculos[fotoGaleriaActiva].name] ||
+                  galeriaVehiculos[fotoGaleriaActiva].src
+                }
+                alt={
+                  galeriaVehiculos[fotoGaleriaActiva].alt ||
+                  galeriaVehiculos[fotoGaleriaActiva].name ||
+                  ""
+                }
+                className="max-h-[92vh] max-w-[96vw] object-contain"
+                onClick={(e) => e.stopPropagation()}
+                draggable={false}
+              />
+            </div>
+          )}
         </section>
 
         {/* SERVICIOS */}
