@@ -333,10 +333,26 @@ export default function BodasDestino() {
         },
       ];
 
+  // Rutas exactas dentro de /public. Las cinco fotos Suburban ya cargadas
+  // en GitHub están en /public/vehiculos (el archivo 04 es PNG).
+  const fotosFlotilla = [
+    [
+      "/vehiculos/suburban-01.jpg",
+      "/vehiculos/suburban-02.jpg",
+      "/vehiculos/suburban-03.jpg",
+      "/vehiculos/suburban-04.png",
+      "/vehiculos/suburban-05.jpg",
+    ],
+    ["/hiace.png"],
+    ["/sprinter.png"],
+  ];
+
   const cambiarFotoVehiculo = (indice, direccion) => {
     setFotosVehiculos((actuales) =>
       actuales.map((foto, i) =>
-        i === indice ? (foto + direccion + 5) % 5 : foto
+        i === indice
+          ? (foto + direccion + fotosFlotilla[indice].length) % fotosFlotilla[indice].length
+          : foto
       )
     );
   };
@@ -541,16 +557,30 @@ export default function BodasDestino() {
                   key={vehiculo.nombre}
                   className="flex min-w-0 flex-row overflow-hidden border border-neutral-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-yellow-500 hover:shadow-lg"
                 >
-                  {/* Espacio delineado para la foto: después se sustituye por las imágenes reales */}
+                  {/* Fotografías reales del vehículo; se ajustan completas al marco. */}
                   <div className="relative flex w-[42%] min-w-0 flex-col justify-center border-r border-neutral-200 bg-neutral-50 p-2 sm:p-3">
-                    <div className="flex aspect-[3/4] w-full flex-col items-center justify-center border-2 border-dashed border-neutral-300 px-1 text-center">
-                      <FaImage className="mb-2 text-2xl text-neutral-400 sm:text-3xl" />
-                      <span className="text-[10px] font-medium leading-4 text-neutral-500 sm:text-xs">
-                        {idiomaPagina === "en" ? "Vehicle photo" : "Fotografía del vehículo"}
-                      </span>
-                      <span className="mt-1 text-[10px] text-neutral-400">
-                        {fotosVehiculos[indice] + 1} / 5
-                      </span>
+                    <div className="relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden bg-white">
+                      <img
+                        src={fotosFlotilla[indice][fotosVehiculos[indice]]}
+                        alt={`${vehiculo.nombre} — fotografía ${fotosVehiculos[indice] + 1}`}
+                        className="h-full w-full object-contain"
+                        loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.style.display = "none";
+                          const fallback = e.currentTarget.parentElement?.querySelector("[data-photo-fallback]");
+                          if (fallback) fallback.classList.remove("hidden");
+                        }}
+                      />
+                      <div
+                        data-photo-fallback
+                        className="absolute inset-0 hidden flex-col items-center justify-center bg-neutral-50 text-center"
+                      >
+                        <FaImage className="mb-2 text-2xl text-neutral-300 sm:text-3xl" />
+                        <span className="text-[10px] text-neutral-400">
+                          {idiomaPagina === "en" ? "Photo unavailable" : "Foto no disponible"}
+                        </span>
+                      </div>
                     </div>
                     <div className="mt-2 flex items-center justify-between gap-1">
                       <button
@@ -562,7 +592,7 @@ export default function BodasDestino() {
                         <FaChevronLeft className="text-xs" />
                       </button>
                       <span className="text-[9px] text-neutral-400 sm:text-[10px]">
-                        {idiomaPagina === "en" ? "Photo slots" : "Espacios de foto"}
+                        {fotosVehiculos[indice] + 1} / {fotosFlotilla[indice].length}
                       </span>
                       <button
                         type="button"
