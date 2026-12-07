@@ -24,6 +24,11 @@ const WHATSAPP_NUMBER = "";
 // Después colocaremos aquí el enlace exacto de tu sistema de reservaciones.
 const BOOKING_URL = "/";
 
+// GALERÍA DE VEHÍCULOS: agrega tantas fotografías como quieras.
+// Sube las imágenes a public/assets/images/galeria/ y registra aquí su ruta.
+// Ejemplo: { src: "/assets/images/galeria/sprinter-interior.jpg", alt: "Interior de Mercedes-Benz Sprinter" }
+const GALERIA_VEHICULOS = [];
+
 export default function BodasDestino() {
   const { idioma: idiomaGlobal } = useContext(AppContext);
 
@@ -32,6 +37,7 @@ export default function BodasDestino() {
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
   const [metodo, setMetodo] = useState("whatsapp");
   const [fotosVehiculos, setFotosVehiculos] = useState([0, 0, 0]);
+  const [fotoGaleriaActiva, setFotoGaleriaActiva] = useState(0);
 
   const [formulario, setFormulario] = useState({
     nombre: "",
@@ -58,6 +64,9 @@ export default function BodasDestino() {
       serviciosTitulo: "Cada traslado, perfectamente coordinado",
       serviciosSub:
         "Diseñamos soluciones de transporte para bodas, celebraciones y eventos especiales.",
+      galeriaTitulo: "Galería",
+      galeriaSub: "Fotografías reales de los vehículos que puede contratar con Transportes MX.",
+      galeriaVacia: "Próximamente agregaremos fotografías de nuestra flotilla.",
       servicios: [
         {
           titulo: "Transporte de invitados",
@@ -135,6 +144,9 @@ export default function BodasDestino() {
       serviciosTitulo: "Every transfer, perfectly coordinated",
       serviciosSub:
         "Transportation solutions for weddings, celebrations and special events.",
+      galeriaTitulo: "Gallery",
+      galeriaSub: "Real photographs of the vehicles available to book with Transportes MX.",
+      galeriaVacia: "Photos of our fleet will be added soon.",
       servicios: [
         {
           titulo: "Guest transportation",
@@ -523,41 +535,84 @@ export default function BodasDestino() {
           </div>
         </section>
 
-        {/* SERVICIOS */}
-        <section className="mx-auto max-w-7xl px-6 py-20 md:px-12">
-          <div className="mx-auto mb-14 max-w-3xl text-center">
-            <p className="mb-3 text-sm tracking-[0.25em] text-yellow-600">
-              TRANSPORTES MX
-            </p>
+        {/* GALERÍA: fotografía central y dos niveles de fotografías laterales */}
+        <section className="group/gallery overflow-hidden border-y border-neutral-800 bg-neutral-950 px-4 py-16 text-white transition-all duration-500 hover:border-yellow-500/70 md:px-10 md:py-20">
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-10 text-center">
+              <p className="mb-3 text-xs font-semibold tracking-[0.28em] text-yellow-400">TRANSPORTES MX</p>
+              <h2 className="text-3xl font-light md:text-4xl">{t.galeriaTitulo}</h2>
+              <p className="mx-auto mt-4 max-w-2xl text-neutral-300">{t.galeriaSub}</p>
+              <div className="mx-auto mt-5 h-px w-16 bg-yellow-500/70 transition-all duration-500 group-hover/gallery:w-32" />
+            </div>
 
-            <h2 className="text-3xl font-light md:text-4xl">
-              {t.serviciosTitulo}
-            </h2>
+            {GALERIA_VEHICULOS.length > 0 ? (
+              <div className="relative mx-auto max-w-6xl">
+                <div className="relative h-[300px] sm:h-[390px] md:h-[510px] lg:h-[590px]">
+                  {[-2, -1, 0, 1, 2].map((posicion) => {
+                    const total = GALERIA_VEHICULOS.length;
+                    const indice = (fotoGaleriaActiva + posicion + total * 2) % total;
+                    const foto = GALERIA_VEHICULOS[indice];
+                    const centro = posicion === 0;
+                    const lateral = Math.abs(posicion) === 1;
+                    const pos = {
+                      "-2": "left-[0%]",
+                      "-1": "left-[13%] md:left-[14%]",
+                      "0": "left-1/2",
+                      "1": "right-[13%] md:right-[14%]",
+                      "2": "right-[0%]",
+                    }[String(posicion)];
+                    const tamano = centro
+                      ? "h-[86%] w-[54%] sm:w-[48%] md:w-[43%] lg:w-[40%]"
+                      : lateral
+                        ? "h-[68%] w-[25%] sm:w-[23%] md:w-[21%] lg:w-[19%]"
+                        : "h-[48%] w-[17%] sm:w-[17%] md:w-[16%] lg:w-[15%]";
 
-            <p className="mt-5 text-neutral-600">
-              {t.serviciosSub}
-            </p>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {t.servicios.map((servicio, index) => (
-              <article
-                key={index}
-                className="border border-neutral-200 bg-white p-7 transition hover:-translate-y-1 hover:shadow-xl"
-              >
-                <div className="mb-6 text-3xl text-yellow-600">
-                  {iconos[servicio.icono]}
+                    return (
+                      <button
+                        key={`${indice}-${posicion}`}
+                        type="button"
+                        onClick={() => setFotoGaleriaActiva(indice)}
+                        aria-label={foto.alt || (idiomaPagina === "en" ? "Bring photo to center" : "Llevar fotografía al centro")}
+                        className={`absolute top-1/2 ${pos} ${tamano} ${
+                          centro
+                            ? "z-30 -translate-x-1/2 -translate-y-1/2 border-2 border-yellow-500 shadow-[0_20px_60px_rgba(0,0,0,0.65)]"
+                            : lateral
+                              ? "z-20 -translate-y-1/2 border border-white/40 opacity-80 hover:z-40 hover:scale-105 hover:border-yellow-400 hover:opacity-100"
+                              : `z-10 -translate-y-1/2 border border-white/20 opacity-45 hover:z-40 hover:scale-105 hover:border-yellow-400 hover:opacity-90 ${posicion !== 0 ? "hidden sm:block" : ""}`
+                        } overflow-hidden rounded-sm bg-neutral-900 transition-all duration-500 ease-out`}
+                        style={centro ? { left: "50%" } : undefined}
+                      >
+                        {foto.src ? (
+                          <img src={foto.src} alt={foto.alt || ""} className="h-full w-full object-cover transition-transform duration-700 hover:scale-105" loading={centro ? "eager" : "lazy"} />
+                        ) : (
+                          <span className="flex h-full w-full flex-col items-center justify-center gap-2 bg-neutral-900 p-2 text-center">
+                            <FaImage className={centro ? "text-4xl text-yellow-400" : "text-xl text-neutral-500"} />
+                            <span className="text-[9px] leading-3 text-neutral-500 sm:text-xs">{idiomaPagina === "en" ? "Photo placeholder" : "Recuadro para fotografía"}</span>
+                            <span className="text-[9px] text-neutral-600">{indice + 1}</span>
+                          </span>
+                        )}
+                        <span className={`pointer-events-none absolute inset-0 border border-transparent transition-colors duration-300 group-hover/gallery:border-yellow-500/30 ${centro ? "bg-transparent" : "bg-black/20 hover:bg-transparent"}`} />
+                      </button>
+                    );
+                  })}
                 </div>
 
-                <h3 className="mb-3 text-xl font-semibold">
-                  {servicio.titulo}
-                </h3>
-
-                <p className="leading-7 text-neutral-600">
-                  {servicio.texto}
-                </p>
-              </article>
-            ))}
+                <div className="mt-5 flex items-center justify-center gap-5">
+                  <button type="button" onClick={() => setFotoGaleriaActiva((fotoGaleriaActiva - 1 + GALERIA_VEHICULOS.length) % GALERIA_VEHICULOS.length)} aria-label={idiomaPagina === "en" ? "Previous photo" : "Foto anterior"} className="flex h-11 w-11 items-center justify-center border border-white/40 transition-all duration-300 hover:border-yellow-500 hover:bg-yellow-500 hover:text-black"><FaChevronLeft /></button>
+                  <span className="min-w-[90px] text-center text-sm tracking-wider text-neutral-300">{fotoGaleriaActiva + 1} <span className="text-yellow-500">/</span> {GALERIA_VEHICULOS.length}</span>
+                  <button type="button" onClick={() => setFotoGaleriaActiva((fotoGaleriaActiva + 1) % GALERIA_VEHICULOS.length)} aria-label={idiomaPagina === "en" ? "Next photo" : "Foto siguiente"} className="flex h-11 w-11 items-center justify-center border border-white/40 transition-all duration-300 hover:border-yellow-500 hover:bg-yellow-500 hover:text-black"><FaChevronRight /></button>
+                </div>
+                <p className="mt-4 text-center text-xs text-neutral-500">{idiomaPagina === "en" ? "Click a side photo to bring it to the center" : "Haz clic en una foto lateral para llevarla al centro"}</p>
+              </div>
+            ) : (
+              <div className="mx-auto flex min-h-64 max-w-4xl items-center justify-center border border-dashed border-white/25 px-6 text-center text-neutral-300 transition-all duration-300 hover:border-yellow-500/70">
+                <div>
+                  <FaImage className="mx-auto mb-4 text-4xl text-yellow-400" />
+                  <p>{t.galeriaVacia}</p>
+                  <p className="mt-2 text-xs text-neutral-500">{idiomaPagina === "en" ? "Add image paths to GALERIA_VEHICULOS in bodas.js." : "Agrega las rutas de las imágenes en GALERIA_VEHICULOS dentro de bodas.js."}</p>
+                </div>
+              </div>
+            )}
           </div>
         </section>
 
