@@ -572,12 +572,12 @@ export default function BodasDestino() {
                   className="flex min-w-0 flex-row overflow-hidden border border-neutral-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-yellow-500 hover:shadow-lg"
                 >
                   {/* Fotografías reales del vehículo; se ajustan completas al marco. */}
-                  <div className="relative flex w-[42%] min-w-0 flex-col justify-center border-r border-neutral-200 bg-neutral-50 p-2 sm:p-3">
-                    <div className="relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden bg-white">
+                  <div className="relative flex w-[48%] min-w-0 flex-col justify-between border-r border-neutral-200 bg-neutral-50 p-1.5 sm:p-2">
+                    <div className="relative flex min-h-[300px] flex-1 w-full items-stretch overflow-hidden bg-neutral-100 sm:min-h-[340px]">
                       <img
                         src={fotosFlotilla[indice][fotosVehiculos[indice]]}
                         alt={`${vehiculo.nombre} — fotografía ${fotosVehiculos[indice] + 1}`}
-                        className="h-full w-full object-contain"
+                        className="absolute inset-0 h-full w-full object-cover object-center"
                         loading="lazy"
                         data-ruta-original={fotosFlotilla[indice][fotosVehiculos[indice]]}
                         data-intento-foto="0"
@@ -615,18 +615,18 @@ export default function BodasDestino() {
                         type="button"
                         onClick={() => cambiarFotoVehiculo(indice, -1)}
                         aria-label={idiomaPagina === "en" ? "Previous photo" : "Foto anterior"}
-                        className="flex h-7 w-7 items-center justify-center border border-neutral-300 text-neutral-700 transition hover:border-yellow-500 hover:bg-yellow-500 hover:text-black"
+                        className="flex h-7 w-7 shrink-0 items-center justify-center border border-neutral-300 bg-white text-neutral-700 transition hover:border-yellow-500 hover:bg-yellow-500 hover:text-black"
                       >
                         <FaChevronLeft className="text-xs" />
                       </button>
-                      <span className="text-[9px] text-neutral-400 sm:text-[10px]">
+                      <span className="whitespace-nowrap text-[9px] text-neutral-400 sm:text-[10px]">
                         {fotosVehiculos[indice] + 1} / {fotosFlotilla[indice].length}
                       </span>
                       <button
                         type="button"
                         onClick={() => cambiarFotoVehiculo(indice, 1)}
                         aria-label={idiomaPagina === "en" ? "Next photo" : "Foto siguiente"}
-                        className="flex h-7 w-7 items-center justify-center border border-neutral-300 text-neutral-700 transition hover:border-yellow-500 hover:bg-yellow-500 hover:text-black"
+                        className="flex h-7 w-7 shrink-0 items-center justify-center border border-neutral-300 bg-white text-neutral-700 transition hover:border-yellow-500 hover:bg-yellow-500 hover:text-black"
                       >
                         <FaChevronRight className="text-xs" />
                       </button>
