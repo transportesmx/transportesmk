@@ -682,6 +682,7 @@ export default function BodasDestino() {
                     setGaleriaPausada(false);
                     window.setTimeout(() => { galeriaSeArrastro.current = false; }, 220);
                   }}
+                >
                   {Array.from(
                     { length: Math.min(11, galeriaVehiculos.length) },
                     (_, i) => i - Math.floor(Math.min(11, galeriaVehiculos.length) / 2)
