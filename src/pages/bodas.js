@@ -10,6 +10,10 @@ import {
   FaPlane,
   FaCheckCircle,
   FaTimes,
+  FaChevronLeft,
+  FaChevronRight,
+  FaImage,
+  FaSuitcase,
 } from "react-icons/fa";
 import { AppContext } from "@/Context/AppContext";
 
@@ -27,6 +31,7 @@ export default function BodasDestino() {
 
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
   const [metodo, setMetodo] = useState("whatsapp");
+  const [fotosVehiculos, setFotosVehiculos] = useState([0, 0, 0]);
 
   const [formulario, setFormulario] = useState({
     nombre: "",
@@ -198,6 +203,57 @@ export default function BodasDestino() {
   };
 
   const t = textos[idiomaPagina];
+
+  // Cada vehículo tiene un carrusel independiente de cinco espacios para fotografías.
+  const flotilla = idiomaPagina === "en"
+    ? [
+        {
+          nombre: "Chevrolet Suburban",
+          capacidad: "Up to 6 passengers",
+          descripcion: "A spacious and comfortable vehicle for VIP transfers and transportation for the wedding couple. Captain's chairs provide an exclusive, relaxing experience throughout the journey.",
+          detalles: ["Captain's chairs", "VIP service", "Ideal for the couple"],
+        },
+        {
+          nombre: "Toyota Hiace",
+          capacidad: "Up to 12 passengers",
+          descripcion: "A roomy, comfortable van for guest groups, with luggage space and reclining seats. An excellent choice for transfers between hotels, venues and airports.",
+          detalles: ["Reclining seats", "Luggage space", "Guest and airport transfers"],
+        },
+        {
+          nombre: "Mercedes-Benz Sprinter",
+          capacidad: "Up to 20 passengers",
+          descripcion: "Our high-capacity option for larger groups, with wide comfortable seats and room for luggage. Ideal for event, airport and hotel-to-venue transfers.",
+          detalles: ["Wide comfortable seats", "Luggage space", "Recommended for guests in San Miguel"],
+        },
+      ]
+    : [
+        {
+          nombre: "Chevrolet Suburban",
+          capacidad: "Hasta 6 pasajeros",
+          descripcion: "Una unidad amplia y confortable, ideal para traslados VIP y transporte de los novios. Sus asientos tipo capitán brindan una experiencia exclusiva y cómoda durante cada recorrido.",
+          detalles: ["Asientos tipo capitán", "Servicio VIP", "Ideal para los novios"],
+        },
+        {
+          nombre: "Toyota Hiace",
+          capacidad: "Hasta 12 pasajeros",
+          descripcion: "Una van espaciosa y cómoda para grupos de invitados. Cuenta con espacio para maletas y asientos reclinables; es excelente para traslados entre hoteles, venues y aeropuertos.",
+          detalles: ["Asientos reclinables", "Espacio para equipaje", "Traslados de invitados y aeropuerto"],
+        },
+        {
+          nombre: "Mercedes-Benz Sprinter",
+          capacidad: "Hasta 20 pasajeros",
+          descripcion: "Nuestra opción de mayor capacidad para grupos numerosos. Ofrece asientos amplios y cómodos, además de espacio para equipaje; ideal para eventos, aeropuertos y conexiones entre hoteles y venues.",
+          detalles: ["Asientos amplios y cómodos", "Espacio para equipaje", "Recomendada para invitados en San Miguel"],
+        },
+      ];
+
+  const cambiarFotoVehiculo = (indice, direccion) => {
+    setFotosVehiculos((actuales) =>
+      actuales.map((foto, i) =>
+        i === indice ? (foto + direccion + 5) % 5 : foto
+      )
+    );
+  };
 
   const iconos = {
     users: <FaUsers />,
@@ -374,6 +430,95 @@ export default function BodasDestino() {
                   {t.reservar}
                 </a>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* FLOTILLA: fotografía a la izquierda y ficha del vehículo a la derecha */}
+        <section className="bg-white px-5 py-16 md:px-10 md:py-20">
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-10 text-center">
+              <p className="mb-3 text-xs font-semibold tracking-[0.28em] text-yellow-600">
+                TRANSPORTES MX
+              </p>
+              <h2 className="text-3xl font-light text-neutral-900 md:text-4xl">
+                {idiomaPagina === "en" ? "Guest transportation" : "Traslado para invitados"}
+              </h2>
+              <p className="mt-3 text-neutral-600">
+                {idiomaPagina === "en" ? "Our fleet" : "Nuestra flotilla"}
+              </p>
+            </div>
+
+            <div className="grid items-stretch gap-5 lg:grid-cols-3">
+              {flotilla.map((vehiculo, indice) => (
+                <article
+                  key={vehiculo.nombre}
+                  className="flex min-w-0 flex-row overflow-hidden border border-neutral-200 bg-white shadow-sm transition hover:border-yellow-500/70 hover:shadow-lg"
+                >
+                  {/* Espacio delineado para la foto: después se sustituye por las imágenes reales */}
+                  <div className="relative flex w-[42%] min-w-0 flex-col justify-center border-r border-neutral-200 bg-neutral-50 p-2 sm:p-3">
+                    <div className="flex aspect-[3/4] w-full flex-col items-center justify-center border-2 border-dashed border-neutral-300 px-1 text-center">
+                      <FaImage className="mb-2 text-2xl text-neutral-400 sm:text-3xl" />
+                      <span className="text-[10px] font-medium leading-4 text-neutral-500 sm:text-xs">
+                        {idiomaPagina === "en" ? "Vehicle photo" : "Fotografía del vehículo"}
+                      </span>
+                      <span className="mt-1 text-[10px] text-neutral-400">
+                        {fotosVehiculos[indice] + 1} / 5
+                      </span>
+                    </div>
+                    <div className="mt-2 flex items-center justify-between gap-1">
+                      <button
+                        type="button"
+                        onClick={() => cambiarFotoVehiculo(indice, -1)}
+                        aria-label={idiomaPagina === "en" ? "Previous photo" : "Foto anterior"}
+                        className="flex h-7 w-7 items-center justify-center border border-neutral-300 text-neutral-700 transition hover:border-yellow-500 hover:bg-yellow-500 hover:text-black"
+                      >
+                        <FaChevronLeft className="text-xs" />
+                      </button>
+                      <span className="text-[9px] text-neutral-400 sm:text-[10px]">
+                        {idiomaPagina === "en" ? "Photo slots" : "Espacios de foto"}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => cambiarFotoVehiculo(indice, 1)}
+                        aria-label={idiomaPagina === "en" ? "Next photo" : "Foto siguiente"}
+                        className="flex h-7 w-7 items-center justify-center border border-neutral-300 text-neutral-700 transition hover:border-yellow-500 hover:bg-yellow-500 hover:text-black"
+                      >
+                        <FaChevronRight className="text-xs" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* La información permanece a la derecha de la fotografía */}
+                  <div className="flex min-w-0 flex-1 flex-col justify-center p-3 sm:p-4">
+                    <h3 className="break-words text-sm font-semibold leading-snug text-neutral-900 sm:text-base">
+                      {vehiculo.nombre}
+                    </h3>
+                    <p className="mt-2 flex items-center gap-1.5 text-[11px] font-semibold text-yellow-700 sm:text-xs">
+                      <FaUsers className="shrink-0" />
+                      {vehiculo.capacidad}
+                    </p>
+                    <p className="mt-3 text-[11px] leading-5 text-neutral-600 sm:text-xs sm:leading-5">
+                      {vehiculo.descripcion}
+                    </p>
+                    <ul className="mt-3 space-y-1.5">
+                      {vehiculo.detalles.map((detalle) => (
+                        <li key={detalle} className="flex items-start gap-1.5 text-[10px] leading-4 text-neutral-700 sm:text-xs">
+                          <FaCheckCircle className="mt-0.5 shrink-0 text-yellow-600" />
+                          <span>{detalle}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <button
+                      type="button"
+                      onClick={abrirFormulario}
+                      className="mt-4 self-start border border-neutral-900 px-3 py-2 text-[10px] font-semibold text-neutral-900 transition hover:border-yellow-500 hover:bg-yellow-500 hover:text-black sm:text-xs"
+                    >
+                      {idiomaPagina === "en" ? "Request a quote" : "Cotizar unidad"}
+                    </button>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
