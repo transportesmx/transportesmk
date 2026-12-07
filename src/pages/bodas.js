@@ -694,13 +694,10 @@ export default function BodasDestino() {
                     const posicion = offset - galeriaDeslizamiento;
                     const distancia = Math.abs(posicion);
                     const principal = distancia < 0.2;
-                    const proporcion = proporcionesGaleria[foto.name] || 1.45;
-                    // Tamaño del marco según la proporción real de la imagen:
-                    // la fotografía no se recorta ni se deforma.
-                    const ancho = proporcion < 0.82
-                      ? (distancia < 0.8 ? "clamp(190px, 29vw, 360px)" : "clamp(135px, 18vw, 230px)")
-                      : (distancia < 0.8 ? "min(72vw, 900px)" : distancia < 1.8 ? "clamp(180px, 24vw, 320px)" : "clamp(135px, 19vw, 250px)");
-                    const alto = distancia < 0.8 ? "86%" : distancia < 1.8 ? "60%" : "43%";
+                    // Todas las tarjetas comparten la misma proporción y dimensiones base.
+                    // El Cover Flow modifica únicamente la escala visual según su posición.
+                    const proporcion = 16 / 10;
+                    const ancho = "min(68vw, 820px)";
                     const desplazamiento = posicion * (distancia < 1.5 ? 17 : 14.5);
 
                     const src = imagenesConvertidas[foto.name] ||
@@ -730,8 +727,8 @@ export default function BodasDestino() {
                           width: ancho,
                           height: "auto",
                           aspectRatio: String(proporcion),
-                          maxHeight: principal ? "86%" : alto,
-                          maxWidth: principal ? "min(76vw, 920px)" : ancho,
+                          maxHeight: "none",
+                          maxWidth: ancho,
                           left: principal
                             ? "50%"
                             : `calc(50% + ${desplazamiento}%)`,
@@ -744,24 +741,30 @@ export default function BodasDestino() {
                           {/* Fotografía original */}
                           <span className={`relative z-10 block h-full w-full overflow-hidden border bg-neutral-900 shadow-[0_18px_45px_rgba(0,0,0,.55)] ${
                             principal
-                              ? "border-2 border-yellow-500 shadow-[0_25px_70px_rgba(0,0,0,.72)]"
-                              : "border border-white/30 hover:border-yellow-400"
+                              ? "shadow-[0_25px_70px_rgba(0,0,0,.72)]"
+                              : "border border-white/30"
                           }`}>
                             {src ? (
-                              <img
-                                src={src}
-                                alt={foto.alt || foto.name || ""}
-                                className="h-full w-full object-contain"
-                                onLoad={(e) => {
-                                  const img = e.currentTarget;
-                                  if (img.naturalWidth && img.naturalHeight) {
-                                    const ratio = img.naturalWidth / img.naturalHeight;
-                                    setProporcionesGaleria((prev) => prev[foto.name] === ratio ? prev : { ...prev, [foto.name]: ratio });
-                                  }
-                                }}
-                                loading={principal ? "eager" : "lazy"}
-                                draggable={false}
-                              />
+                              <>
+                                {/* Fondo extendido y suavizado: evita bandas negras en fotos verticales. */}
+                                <img
+                                  src={src}
+                                  alt=""
+                                  aria-hidden="true"
+                                  className="absolute inset-0 h-full w-full scale-110 object-cover blur-xl opacity-45"
+                                  draggable={false}
+                                  loading="lazy"
+                                />
+                                <span className="absolute inset-0 bg-neutral-950/25" aria-hidden="true" />
+                                {/* Imagen principal completa, sin deformar ni cortar. */}
+                                <img
+                                  src={src}
+                                  alt={foto.alt || foto.name || ""}
+                                  className="relative z-10 h-full w-full object-contain"
+                                  loading={principal ? "eager" : "lazy"}
+                                  draggable={false}
+                                />
+                              </>
                             ) : (
                               <span className="flex h-full w-full flex-col items-center justify-center gap-2 bg-neutral-900 p-2 text-center">
                                 <FaImage className="text-2xl text-yellow-400" />
