@@ -636,6 +636,8 @@ export default function BodasDestino() {
               <>
                 <div
                   className="relative mx-auto h-[370px] w-full max-w-7xl touch-pan-y select-none sm:h-[470px] md:h-[570px] lg:h-[620px] cursor-grab active:cursor-grabbing"
+                  style={{ touchAction: "pan-y", userSelect: "none" }}
+                  onDragStart={(e) => e.preventDefault()}
                   onPointerDown={(e) => {
                     if (e.pointerType === "mouse" && e.button !== 0) return;
                     galeriaArrastre.current = {
@@ -716,7 +718,6 @@ export default function BodasDestino() {
                       <button
                         key={`${foto.name}-${offset}`}
                         type="button"
-                        onPointerDown={(e) => e.stopPropagation()}
                         onClick={(e) => {
                           e.stopPropagation();
                           if (galeriaSeArrastro.current) return;
@@ -753,9 +754,10 @@ export default function BodasDestino() {
                           }`}>
                             {src ? (
                               <img
+                                draggable={false}
                                 src={src}
                                 alt={foto.alt || foto.name || ""}
-                                className="h-full w-full object-cover"
+                                className="h-full w-full object-contain"
                                 loading={principal ? "eager" : "lazy"}
                                 draggable="false"
                               />
@@ -776,9 +778,10 @@ export default function BodasDestino() {
                               className="pointer-events-none absolute left-0 top-[calc(100%+2px)] block h-[24%] w-full overflow-hidden opacity-30"
                             >
                               <img
+                                draggable={false}
                                 src={src}
                                 alt=""
-                                className="h-full w-full scale-y-[-1] object-cover"
+                                className="h-full w-full scale-y-[-1] object-contain"
                                 draggable="false"
                               />
                               <span className="absolute inset-0 bg-gradient-to-b from-transparent via-neutral-950/60 to-neutral-950" />
