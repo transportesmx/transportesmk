@@ -98,7 +98,7 @@ const Navbar = () => {
                   {traduccion.navbar.airport_transfer}
                 </a>
 
-                <a href="/#Bodas" className="block px-4 py-2 hover:bg-gray-600">
+                <a href="/bodas" className="block px-4 py-2 hover:bg-gray-600">
                   {traduccion.navbar.wedding_transport}
                 </a>
 
@@ -271,7 +271,7 @@ const Navbar = () => {
                   {traduccion.navbar.airport_transfer}
                 </Link>
 
-                <Link href="/#Bodas" className="block px-6 py-2 hover:bg-gray-600" onClick={closeMobileMenu}>
+                <Link href="/bodas" className="block px-6 py-2 hover:bg-gray-600" onClick={closeMobileMenu}>
                   {traduccion.navbar.wedding_transport}
                 </Link>
 
