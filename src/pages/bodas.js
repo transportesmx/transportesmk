@@ -638,33 +638,51 @@ export default function BodasDestino() {
                   className="relative mx-auto h-[370px] w-full max-w-7xl touch-pan-y select-none sm:h-[470px] md:h-[570px] lg:h-[620px] cursor-grab active:cursor-grabbing"
                   onPointerDown={(e) => {
                     if (e.pointerType === "mouse" && e.button !== 0) return;
-                    galeriaArrastre.current = { x: e.clientX, y: e.clientY };
+                    galeriaArrastre.current = {
+                      x: e.clientX,
+                      acumulado: 0,
+                      pointerId: e.pointerId,
+                    };
                     galeriaSeArrastro.current = false;
                     setGaleriaPausada(true);
-                    try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {}
+                    // No usamos setPointerCapture: así los clics de las fotos
+                    // y las flechas llegan a sus propios botones.
+                  }}
+                  onPointerMove={(e) => {
+                    const arrastre = galeriaArrastre.current;
+                    if (!arrastre || arrastre.pointerId !== e.pointerId) return;
+                    const delta = e.clientX - arrastre.x;
+                    arrastre.x = e.clientX;
+                    arrastre.acumulado += delta;
+                    const paso = 58;
+                    if (Math.abs(arrastre.acumulado) >= paso) {
+                      const cantidad = Math.trunc(Math.abs(arrastre.acumulado) / paso);
+                      const direccion = arrastre.acumulado < 0 ? 1 : -1;
+                      galeriaSeArrastro.current = true;
+                      arrastre.acumulado -= Math.sign(arrastre.acumulado) * cantidad * paso;
+                      setFotoGaleriaActiva((actual) =>
+                        (actual + direccion * cantidad + galeriaVehiculos.length * cantidad) %
+                        galeriaVehiculos.length
+                      );
+                    }
                   }}
                   onPointerUp={(e) => {
-                    const inicio = galeriaArrastre.current;
-                    if (!inicio) {
+                    if (!galeriaArrastre.current) {
                       setGaleriaPausada(false);
                       return;
                     }
-                    const diferencia = e.clientX - inicio.x;
-                    const umbral = 42;
-                    if (Math.abs(diferencia) > umbral) {
-                      galeriaSeArrastro.current = true;
-                      const pasos = Math.max(1, Math.round(Math.abs(diferencia) / 115));
-                      setFotoGaleriaActiva((actual) =>
-                        (actual + (diferencia < 0 ? pasos : -pasos) + galeriaVehiculos.length * pasos) % galeriaVehiculos.length
-                      );
-                    }
                     galeriaArrastre.current = null;
                     setGaleriaPausada(false);
-                    window.setTimeout(() => { galeriaSeArrastro.current = false; }, 80);
+                    window.setTimeout(() => {
+                      galeriaSeArrastro.current = false;
+                    }, 180);
                   }}
                   onPointerCancel={() => {
                     galeriaArrastre.current = null;
                     setGaleriaPausada(false);
+                    window.setTimeout(() => {
+                      galeriaSeArrastro.current = false;
+                    }, 180);
                   }}
                 >
                   {Array.from(
@@ -698,7 +716,9 @@ export default function BodasDestino() {
                       <button
                         key={`${foto.name}-${offset}`}
                         type="button"
-                        onClick={() => {
+                        onPointerDown={(e) => e.stopPropagation()}
+                        onClick={(e) => {
+                          e.stopPropagation();
                           if (galeriaSeArrastro.current) return;
                           setFotoGaleriaActiva(indice);
                           setGaleriaPausada(false);
@@ -708,7 +728,7 @@ export default function BodasDestino() {
                             ? `Show photo ${indice + 1} in the center`
                             : `Mostrar fotografía ${indice + 1} al centro`
                         }
-                        className={`absolute left-1/2 top-[43%] rounded-sm transition-all duration-700 ease-[cubic-bezier(.2,.75,.25,1)] ${
+                        className={`absolute left-1/2 top-[43%] rounded-sm transition-all duration-500 ease-[cubic-bezier(.2,.75,.25,1)] ${
                           principal
                             ? "z-40 -translate-x-1/2 -translate-y-1/2"
                             : `-translate-x-1/2 -translate-y-1/2 hover:z-50 hover:opacity-100`
@@ -772,12 +792,13 @@ export default function BodasDestino() {
                   {/* Controles laterales, centrados junto al carrusel */}
                   <button
                     type="button"
-                    onClick={() =>
-                      setFotoGaleriaActiva(
-                        (fotoGaleriaActiva - 1 + galeriaVehiculos.length) %
-                          galeriaVehiculos.length
-                      )
-                    }
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setFotoGaleriaActiva((actual) =>
+                        (actual - 1 + galeriaVehiculos.length) % galeriaVehiculos.length
+                      );
+                      setGaleriaPausada(false);
+                    }}
                     aria-label={idiomaPagina === "en" ? "Previous photo" : "Foto anterior"}
                     className="absolute left-0 top-1/2 z-50 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-yellow-500/80 bg-black/90 text-white shadow-lg transition hover:bg-yellow-500 hover:text-black sm:left-1 sm:h-12 sm:w-12 md:left-2"
                   >
@@ -785,11 +806,13 @@ export default function BodasDestino() {
                   </button>
                   <button
                     type="button"
-                    onClick={() =>
-                      setFotoGaleriaActiva(
-                        (fotoGaleriaActiva + 1) % galeriaVehiculos.length
-                      )
-                    }
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setFotoGaleriaActiva((actual) =>
+                        (actual + 1) % galeriaVehiculos.length
+                      );
+                      setGaleriaPausada(false);
+                    }}
                     aria-label={idiomaPagina === "en" ? "Next photo" : "Foto siguiente"}
                     className="absolute right-0 top-1/2 z-50 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-yellow-500/80 bg-black/90 text-white shadow-lg transition hover:bg-yellow-500 hover:text-black sm:right-1 sm:h-12 sm:w-12 md:right-2"
                   >
