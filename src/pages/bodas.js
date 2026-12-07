@@ -718,7 +718,7 @@ export default function BodasDestino() {
                             ? `Show photo ${indice + 1} in the center`
                             : `Mostrar fotografía ${indice + 1} al centro`
                         }
-                        className={`absolute left-1/2 top-[43%] rounded-sm ${galeriaArrastre.current ? "transition-none" : "transition-all duration-500 ease-[cubic-bezier(.2,.75,.25,1)]"} ${
+                        className={`absolute left-1/2 top-[43%] ${galeriaArrastre.current ? "transition-none" : "transition-all duration-500 ease-[cubic-bezier(.2,.75,.25,1)]"} ${
                           principal
                             ? "z-40 -translate-x-1/2 -translate-y-1/2"
                             : `-translate-x-1/2 -translate-y-1/2 hover:z-50 hover:opacity-100`
@@ -739,34 +739,17 @@ export default function BodasDestino() {
                       >
                         <span className={`relative block h-full w-full ${principal ? "overflow-visible" : "overflow-visible"}`}>
                           {/* Fotografía original */}
-                          <span className={`relative z-10 block h-full w-full overflow-hidden border bg-neutral-900 shadow-[0_18px_45px_rgba(0,0,0,.55)] ${
-                            principal
-                              ? "shadow-[0_25px_70px_rgba(0,0,0,.72)]"
-                              : "border border-white/30"
-                          }`}>
+                          <span className="relative z-10 block h-full w-full overflow-visible bg-transparent">
                             {src ? (
-                              <>
-                                {/* Fondo extendido y suavizado: evita bandas negras en fotos verticales. */}
-                                <img
-                                  src={src}
-                                  alt=""
-                                  aria-hidden="true"
-                                  className="absolute inset-0 h-full w-full scale-110 object-cover blur-xl opacity-45"
-                                  draggable={false}
-                                  loading="lazy"
-                                />
-                                <span className="absolute inset-0 bg-neutral-950/25" aria-hidden="true" />
-                                {/* Imagen principal completa, sin deformar ni cortar. */}
-                                <img
-                                  src={src}
-                                  alt={foto.alt || foto.name || ""}
-                                  className="relative z-10 h-full w-full object-contain"
-                                  loading={principal ? "eager" : "lazy"}
-                                  draggable={false}
-                                />
-                              </>
+                              <img
+                                src={src}
+                                alt={foto.alt || foto.name || ""}
+                                className="block h-full w-full bg-transparent object-contain"
+                                loading={principal ? "eager" : "lazy"}
+                                draggable={false}
+                              />
                             ) : (
-                              <span className="flex h-full w-full flex-col items-center justify-center gap-2 bg-neutral-900 p-2 text-center">
+                              <span className="flex h-full w-full flex-col items-center justify-center gap-2 bg-transparent p-2 text-center">
                                 <FaImage className="text-2xl text-yellow-400" />
                                 <span className="text-xs text-neutral-400">
                                   {idiomaPagina === "en" ? "Photo" : "Fotografía"}
@@ -779,13 +762,14 @@ export default function BodasDestino() {
                           {src && (
                             <span
                               aria-hidden="true"
-                              className="pointer-events-none absolute left-0 block h-[24%] w-full overflow-hidden opacity-30"
+                              className="pointer-events-none absolute left-0 block h-[24%] w-full overflow-hidden opacity-25"
                               style={{ top: "calc(100% + 2px)" }}
                             >
                               <img
                                 src={src}
                                 alt=""
-                                className="h-full w-full scale-y-[-1] object-contain"
+                                className="block h-full w-full object-contain"
+                                style={{ transform: "scaleY(-1)", transformOrigin: "center top" }}
                                 draggable={false}
                               />
                               <span className="absolute inset-0 bg-gradient-to-b from-transparent via-neutral-950/60 to-neutral-950" />
