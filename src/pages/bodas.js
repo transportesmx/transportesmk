@@ -100,15 +100,19 @@ export default function BodasDestino() {
     };
   }, [galeriaVehiculos]);
 
-  // Avanza cada 3 segundos; se pausa al pasar el cursor o al enfocar el carrusel.
+  // Reproducción automática cada 3 segundos. Se pausa mientras el usuario
+  // está sobre la galería o la está usando con el teclado.
   useEffect(() => {
     if (galeriaPausada || galeriaVehiculos.length < 2) return;
-    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const intervalo = window.setInterval(() => {
-      setFotoGaleriaActiva((actual) => (actual + 1) % galeriaVehiculos.length);
+      setFotoGaleriaActiva((actual) =>
+        (actual + 1) % galeriaVehiculos.length
+      );
     }, 3000);
+
     return () => window.clearInterval(intervalo);
-  }, [galeriaPausada, galeriaVehiculos.length, fotoGaleriaActiva]);
+  }, [galeriaPausada, galeriaVehiculos.length]);
 
   const [formulario, setFormulario] = useState({
     nombre: "",
@@ -600,109 +604,187 @@ export default function BodasDestino() {
           </div>
         </section>
 
-        {/* GALERÍA INFORMATIVA: centro destacado, laterales y recuadros editables */}
+        {/* GALERÍA COVER FLOW: centro grande, laterales traslapados y reflejo */}
         <section
-          className="group/galeria overflow-hidden border-y border-neutral-200 bg-neutral-950 px-4 py-16 text-white transition-colors duration-500 hover:border-yellow-500/80 md:px-10 md:py-20"
+          className="group/galeria overflow-hidden border-y border-neutral-200 bg-neutral-950 px-3 py-14 text-white transition-colors duration-500 hover:border-yellow-500/80 sm:px-5 md:px-10 md:py-20"
           onMouseEnter={() => setGaleriaPausada(true)}
           onMouseLeave={() => setGaleriaPausada(false)}
           onFocus={() => setGaleriaPausada(true)}
-          onBlur={() => setGaleriaPausada(false)}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) {
+              setGaleriaPausada(false);
+            }
+          }}
         >
           <div className="mx-auto max-w-7xl">
-            <header className="mb-10 text-center">
-              <p className="mb-3 text-xs font-semibold tracking-[0.28em] text-yellow-400">TRANSPORTES MX</p>
-              <h2 className="text-3xl font-light md:text-4xl">{idiomaPagina === "en" ? "Gallery" : "Galería"}</h2>
+            <header className="mb-8 text-center md:mb-10">
+              <p className="mb-3 text-xs font-semibold tracking-[0.28em] text-yellow-400">
+                TRANSPORTES MX
+              </p>
+              <h2 className="text-3xl font-light md:text-4xl">
+                {idiomaPagina === "en" ? "Gallery" : "Galería"}
+              </h2>
               <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-neutral-300">
                 {idiomaPagina === "en"
-                  ? "Real photographs of our vehicles, so you can see the transport service you can book."
-                  : "Fotografías reales de nuestros vehículos para que conozca las unidades que puede contratar."}
+                  ? "Real photographs of our vehicles and wedding transportation services."
+                  : "Fotografías reales de nuestros vehículos y servicios de transporte para bodas."}
               </p>
               <div className="mx-auto mt-5 h-px w-16 bg-yellow-500/70 transition-all duration-500 group-hover/galeria:w-32" />
             </header>
 
-            {galeriaError && <p role="status" className="mb-5 text-center text-sm text-amber-300">{galeriaError}</p>}
+            {galeriaError && (
+              <p role="status" className="mb-5 text-center text-sm text-amber-300">
+                {galeriaError}
+              </p>
+            )}
+
             {galeriaVehiculos.length > 0 ? (
               <>
-                <div className="relative mx-auto h-[340px] max-w-6xl sm:h-[440px] md:h-[560px] lg:h-[620px]">
-                  {[-2, -1, 0, 1, 2].map((offset) => {
+                <div className="relative mx-auto h-[390px] w-full max-w-6xl sm:h-[490px] md:h-[590px] lg:h-[650px]">
+                  {Array.from(
+                    { length: Math.min(7, galeriaVehiculos.length * 2 - 1) },
+                    (_, i) => i - Math.floor(Math.min(7, galeriaVehiculos.length * 2 - 1) / 2)
+                  ).map((offset) => {
                     const total = galeriaVehiculos.length;
-                    const indice = ((fotoGaleriaActiva + offset) % total + total) % total;
+                    const indice =
+                      ((fotoGaleriaActiva + offset) % total + total) % total;
                     const foto = galeriaVehiculos[indice];
+                    const distancia = Math.abs(offset);
                     const principal = offset === 0;
-                    const secundaria = Math.abs(offset) === 1;
-                    const posicion = {
-                      "-2": "left-[0%]",
-                      "-1": "left-[12%] md:left-[13%]",
-                      "0": "left-1/2",
-                      "1": "right-[12%] md:right-[13%]",
-                      "2": "right-[0%]",
-                    }[String(offset)];
-                    const medidas = principal
-                      ? "h-[88%] w-[48%] sm:w-[42%] md:w-[36%] lg:w-[32%]"
-                      : secundaria
-                        ? "h-[72%] w-[24%] sm:w-[22%] md:w-[19%] lg:w-[17%]"
-                        : "h-[48%] w-[15%] sm:w-[15%] md:w-[13%] lg:w-[12%]";
+                    const ancho =
+                      distancia === 0 ? "min(66vw, 720px)" :
+                      distancia === 1 ? "clamp(190px, 31vw, 370px)" :
+                      distancia === 2 ? "clamp(150px, 23vw, 280px)" :
+                      "clamp(115px, 17vw, 205px)";
+                    const alto =
+                      distancia === 0 ? "70%" :
+                      distancia === 1 ? "58%" :
+                      distancia === 2 ? "43%" : "31%";
+                    const desplazamiento = offset * (distancia === 1 ? 15 : 13.5);
+
+                    const src = imagenesConvertidas[foto.name] ||
+                      (!/\.(heic|heif)$/i.test(foto.name) ? foto.src : "");
+
                     return (
                       <button
-                        key={`${indice}-${offset}`}
+                        key={`${foto.name}-${offset}`}
                         type="button"
-                        onClick={() => setFotoGaleriaActiva(indice)}
-                        aria-label={idiomaPagina === "en" ? `Select gallery photo ${indice + 1}` : `Seleccionar fotografía ${indice + 1}`}
-                        className={`absolute top-1/2 ${posicion} ${medidas} ${
+                        onClick={() => {
+                          setFotoGaleriaActiva(indice);
+                          setGaleriaPausada(false);
+                        }}
+                        aria-label={
+                          idiomaPagina === "en"
+                            ? `Show photo ${indice + 1} in the center`
+                            : `Mostrar fotografía ${indice + 1} al centro`
+                        }
+                        className={`absolute left-1/2 top-[43%] rounded-sm transition-all duration-700 ease-[cubic-bezier(.2,.75,.25,1)] ${
                           principal
-                            ? "z-30 -translate-x-1/2 -translate-y-1/2 border-2 border-yellow-500 shadow-[0_20px_65px_rgba(0,0,0,0.65)]"
-                            : secundaria
-                              ? "z-20 -translate-y-1/2 border border-white/40 opacity-85 hover:z-40 hover:scale-[1.04] hover:border-yellow-400 hover:opacity-100"
-                              : "z-10 -translate-y-1/2 border border-white/20 opacity-50 hover:z-40 hover:scale-105 hover:border-yellow-400 hover:opacity-100"
-                        } overflow-hidden rounded-sm bg-neutral-900 transition-all duration-500 ease-out`}
-                        style={principal ? { left: "50%" } : undefined}
+                            ? "z-40 -translate-x-1/2 -translate-y-1/2"
+                            : `-translate-x-1/2 -translate-y-1/2 hover:z-50 hover:opacity-100`
+                        }`}
+                        style={{
+                          width: ancho,
+                          height: alto,
+                          left: principal
+                            ? "50%"
+                            : `calc(50% + ${desplazamiento}%)`,
+                          zIndex: 40 - distancia,
+                          opacity: principal ? 1 : distancia === 1 ? 0.9 : distancia === 2 ? 0.62 : 0.38,
+                          transform: `translate(-50%, -50%) perspective(1000px) rotateY(${offset * -13}deg) scale(${principal ? 1 : 1 - distancia * 0.07})`,
+                        }}
                       >
-                        {(imagenesConvertidas[foto.name] || (!/\.(heic|heif)$/i.test(foto.name) ? foto.src : "")) ? (
-                          <img
-                            src={imagenesConvertidas[foto.name] || foto.src}
-                            alt={foto.alt || foto.name || ""}
-                            className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-                            loading={principal ? "eager" : "lazy"}
-                          />
-                        ) : (
-                          <span className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-b from-neutral-800 to-neutral-950 p-2 text-center">
-                            <FaImage className={principal ? "text-4xl text-yellow-400" : secundaria ? "text-2xl text-yellow-500/80" : "text-lg text-neutral-500"} />
-                            <span className="text-[9px] leading-3 text-neutral-400 sm:text-xs">
-                              {idiomaPagina === "en" ? "Photo placeholder" : "Recuadro de fotografía"}
-                            </span>
-                            <span className="text-[9px] tracking-widest text-neutral-600">{String(indice + 1).padStart(2, "0")}</span>
+                        <span className={`relative block h-full w-full ${principal ? "overflow-visible" : "overflow-visible"}`}>
+                          {/* Fotografía original */}
+                          <span className={`relative z-10 block h-full w-full overflow-hidden border bg-neutral-900 shadow-[0_18px_45px_rgba(0,0,0,.55)] ${
+                            principal
+                              ? "border-2 border-yellow-500 shadow-[0_25px_70px_rgba(0,0,0,.72)]"
+                              : "border border-white/30 hover:border-yellow-400"
+                          }`}>
+                            {src ? (
+                              <img
+                                src={src}
+                                alt={foto.alt || foto.name || ""}
+                                className="h-full w-full object-cover"
+                                loading={principal ? "eager" : "lazy"}
+                                draggable="false"
+                              />
+                            ) : (
+                              <span className="flex h-full w-full flex-col items-center justify-center gap-2 bg-neutral-900 p-2 text-center">
+                                <FaImage className="text-2xl text-yellow-400" />
+                                <span className="text-xs text-neutral-400">
+                                  {idiomaPagina === "en" ? "Photo" : "Fotografía"}
+                                </span>
+                              </span>
+                            )}
                           </span>
-                        )}
-                        <span className={`pointer-events-none absolute inset-0 border border-transparent transition-colors duration-300 group-hover/galeria:border-yellow-500/40 ${principal ? "bg-transparent" : "bg-black/15 hover:bg-transparent"}`} />
+
+                          {/* Reflejo debajo de cada fotografía */}
+                          {src && (
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute left-0 top-[calc(100%+2px)] block h-[24%] w-full overflow-hidden opacity-30"
+                            >
+                              <img
+                                src={src}
+                                alt=""
+                                className="h-full w-full scale-y-[-1] object-cover"
+                                draggable="false"
+                              />
+                              <span className="absolute inset-0 bg-gradient-to-b from-transparent via-neutral-950/60 to-neutral-950" />
+                            </span>
+                          )}
+                        </span>
                       </button>
                     );
                   })}
+
+                  {/* Controles laterales, centrados junto al carrusel */}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setFotoGaleriaActiva(
+                        (fotoGaleriaActiva - 1 + galeriaVehiculos.length) %
+                          galeriaVehiculos.length
+                      )
+                    }
+                    aria-label={idiomaPagina === "en" ? "Previous photo" : "Foto anterior"}
+                    className="absolute left-1 top-[43%] z-50 flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-yellow-500/70 bg-black/80 text-white shadow-lg transition hover:bg-yellow-500 hover:text-black sm:left-3 sm:h-12 sm:w-12 md:left-5"
+                  >
+                    <FaChevronLeft />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setFotoGaleriaActiva(
+                        (fotoGaleriaActiva + 1) % galeriaVehiculos.length
+                      )
+                    }
+                    aria-label={idiomaPagina === "en" ? "Next photo" : "Foto siguiente"}
+                    className="absolute right-1 top-[43%] z-50 flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-yellow-500/70 bg-black/80 text-white shadow-lg transition hover:bg-yellow-500 hover:text-black sm:right-3 sm:h-12 sm:w-12 md:right-5"
+                  >
+                    <FaChevronRight />
+                  </button>
                 </div>
 
-                <div className="mt-6 flex items-center justify-center gap-5">
-                  <button
-                    type="button"
-                    onClick={() => setFotoGaleriaActiva((fotoGaleriaActiva - 1 + galeriaVehiculos.length) % galeriaVehiculos.length)}
-                    aria-label={idiomaPagina === "en" ? "Previous gallery photo" : "Fotografía anterior"}
-                    className="flex h-12 w-12 items-center justify-center border border-white/40 transition-all duration-300 hover:border-yellow-500 hover:bg-yellow-500 hover:text-black"
-                  ><FaChevronLeft /></button>
-                  <span className="min-w-[90px] text-center text-sm tracking-wider text-neutral-300">
-                    {String(fotoGaleriaActiva + 1).padStart(2, "0")} <span className="text-yellow-500">/</span> {String(galeriaVehiculos.length).padStart(2, "0")}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setFotoGaleriaActiva((fotoGaleriaActiva + 1) % galeriaVehiculos.length)}
-                    aria-label={idiomaPagina === "en" ? "Next gallery photo" : "Fotografía siguiente"}
-                    className="flex h-12 w-12 items-center justify-center border border-white/40 transition-all duration-300 hover:border-yellow-500 hover:bg-yellow-500 hover:text-black"
-                  ><FaChevronRight /></button>
+                <div className="mt-7 flex items-center justify-center gap-3 text-sm tracking-wider text-neutral-300">
+                  <span>{String(fotoGaleriaActiva + 1).padStart(2, "0")}</span>
+                  <span className="text-yellow-500">/</span>
+                  <span>{String(galeriaVehiculos.length).padStart(2, "0")}</span>
                 </div>
-                <p className="mt-4 text-center text-xs text-neutral-500">
-                  {idiomaPagina === "en" ? "Click a side image to move it to the center." : "Haz clic en una fotografía lateral para colocarla al centro."}
+                <p className="mt-3 text-center text-xs text-neutral-500">
+                  {idiomaPagina === "en"
+                    ? "Select a side photo or use the arrows. The gallery advances automatically every 3 seconds."
+                    : "Selecciona una fotografía lateral o utiliza las flechas. La galería avanza automáticamente cada 3 segundos."}
                 </p>
               </>
             ) : (
-              <div className="flex min-h-64 items-center justify-center border border-dashed border-white/25 text-center transition-colors duration-300 hover:border-yellow-500/70">
-                <p className="text-neutral-400">{idiomaPagina === "en" ? "Upload photos to public/galeria-bodas. Images, including iPhone HEIC, are detected automatically." : "Sube fotografías a public/galeria-bodas. Se detectan automáticamente, incluidas las HEIC de iPhone."}</p>
+              <div className="flex min-h-64 items-center justify-center border border-dashed border-white/25 text-center">
+                <p className="text-neutral-400">
+                  {idiomaPagina === "en"
+                    ? "Upload photos to public/galeria-bodas. They are detected automatically."
+                    : "Sube fotografías a public/galeria-bodas. Se detectan automáticamente."}
+                </p>
               </div>
             )}
           </div>
