@@ -571,8 +571,8 @@ export default function BodasDestino() {
                   className="flex min-w-0 flex-row overflow-hidden border border-neutral-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-yellow-500 hover:shadow-lg"
                 >
                   {/* Fotografías reales del vehículo; se ajustan completas al marco. */}
-                  <div className="relative flex w-[48%] min-w-0 flex-col justify-between border-r border-neutral-200 bg-neutral-50 p-1.5 sm:p-2">
-                    <div className="relative flex min-h-[300px] flex-1 w-full items-stretch overflow-hidden bg-neutral-100 sm:min-h-[340px]">
+                  <div className="relative flex w-[52%] min-w-0 flex-col justify-between border-r border-neutral-200 bg-neutral-50 p-1.5 sm:p-2">
+                    <div className="relative flex min-h-[340px] flex-1 w-full items-stretch overflow-hidden bg-neutral-100 sm:min-h-[380px]">
                       <img
                         src={fotosFlotilla[indice][fotosVehiculos[indice]]}
                         alt={`${vehiculo.nombre} — fotografía ${fotosVehiculos[indice] + 1}`}
@@ -618,7 +618,7 @@ export default function BodasDestino() {
                       >
                         <FaChevronLeft className="text-xs" />
                       </button>
-                      <span className="whitespace-nowrap text-xs font-medium text-neutral-600 sm:text-sm">
+                      <span className="whitespace-nowrap text-[11px] font-medium text-neutral-600 sm:text-xs">
                         {fotosVehiculos[indice] + 1} / {fotosFlotilla[indice].length}
                       </span>
                       <button
@@ -633,20 +633,20 @@ export default function BodasDestino() {
                   </div>
 
                   {/* La información permanece a la derecha de la fotografía */}
-                  <div className="flex min-w-0 flex-1 flex-col justify-center p-3 sm:p-4">
-                    <h3 className="break-words text-base font-semibold leading-snug text-neutral-900 sm:text-lg lg:text-xl">
+                  <div className="flex min-w-0 flex-1 flex-col justify-center p-2.5 sm:p-3">
+                    <h3 className="break-words text-sm font-semibold leading-snug text-neutral-900 sm:text-base lg:text-lg">
                       {vehiculo.nombre}
                     </h3>
-                    <p className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-yellow-700 sm:text-base">
+                    <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-yellow-700 sm:text-sm">
                       <FaUsers className="shrink-0" />
                       {vehiculo.capacidad}
                     </p>
-                    <p className="mt-3 text-sm leading-6 text-neutral-700 sm:text-base sm:leading-7">
+                    <p className="mt-2.5 text-xs leading-5 text-neutral-700 sm:text-sm sm:leading-5">
                       {vehiculo.descripcion}
                     </p>
                     <ul className="mt-3 space-y-1.5">
                       {vehiculo.detalles.map((detalle) => (
-                        <li key={detalle} className="flex items-start gap-2 text-sm leading-5 text-neutral-800 sm:text-base sm:leading-6">
+                        <li key={detalle} className="flex items-start gap-1.5 text-xs leading-5 text-neutral-800 sm:text-sm sm:leading-5">
                           <FaCheckCircle className="mt-0.5 shrink-0 text-yellow-600" />
                           <span>{detalle}</span>
                         </li>
