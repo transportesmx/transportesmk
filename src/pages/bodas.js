@@ -575,12 +575,7 @@ export default function BodasDestino() {
               {/* Imagen manual: public/bodas/bloque-01.jpg */}
               <article className="group overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-7">
                 <div className="relative flex h-40 items-center justify-center overflow-hidden bg-[#e9e2d8] sm:h-44">
-                  <div className="absolute inset-0 flex flex-col items-center justify-center border-b border-dashed border-[#c8b99f] text-center text-[#9b8056]">
-                    <span className="text-3xl">✧</span>
-                    <span className="mt-1 text-xs font-medium">Insertar fotografía 01</span>
-                    <span className="mt-1 text-[10px]">/public/bodas/bloque-01.jpg</span>
-                  </div>
-                  {/* Sustituye el marcador por: <img src="/bodas/bloque-01.jpg" alt="..." className="absolute inset-0 h-full w-full object-cover" /> */}
+                  <img src="/bodas/bloque-01.jpg" alt="Transporte para bodas destino" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
                   <span className="absolute left-3 top-3 z-10 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">01</span>
                 </div>
                 <div className="p-4 md:p-5">
@@ -593,12 +588,7 @@ export default function BodasDestino() {
               {/* Imagen manual: public/bodas/bloque-02.jpg */}
               <article className="overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-5">
                 <div className="relative flex h-40 items-center justify-center bg-[#e9e2d8] sm:h-44">
-                  <div className="flex flex-col items-center text-center text-[#9b8056]">
-                    <span className="text-3xl">♧</span>
-                    <span className="mt-1 text-xs font-medium">Insertar fotografía 02</span>
-                    <span className="mt-1 text-[10px]">/public/bodas/bloque-02.jpg</span>
-                  </div>
-                  {/* Sustituye el marcador por la imagen bloque-02.jpg */}
+                  <img src="/bodas/bloque-02.jpg" alt="Traslado de invitados desde el aeropuerto" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
                   <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">02</span>
                 </div>
                 <div className="p-4 md:p-5">
@@ -611,11 +601,7 @@ export default function BodasDestino() {
               {/* Imagen manual: public/bodas/bloque-03.jpg */}
               <article className="overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-4">
                 <div className="relative flex h-32 items-center justify-center bg-[#e9e2d8] sm:h-36">
-                  <div className="flex flex-col items-center text-center text-[#9b8056]">
-                    <span className="text-2xl">⌖</span>
-                    <span className="mt-1 text-xs font-medium">Insertar fotografía 03</span>
-                    <span className="mt-1 text-[10px]">/public/bodas/bloque-03.jpg</span>
-                  </div>
+                  <img src="/bodas/bloque-03.jpg" alt="Boda en San Miguel de Allende" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
                   <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">03</span>
                 </div>
                 <div className="p-4">
@@ -627,11 +613,7 @@ export default function BodasDestino() {
               {/* Imagen manual: public/bodas/bloque-04.jpg */}
               <article className="overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-4">
                 <div className="relative flex h-32 items-center justify-center bg-[#e9e2d8] sm:h-36">
-                  <div className="flex flex-col items-center text-center text-[#9b8056]">
-                    <span className="text-2xl">↗</span>
-                    <span className="mt-1 text-xs font-medium">Insertar fotografía 04</span>
-                    <span className="mt-1 text-[10px]">/public/bodas/bloque-04.jpg</span>
-                  </div>
+                  <img src="/bodas/bloque-04.jpg" alt="Traslado de invitados para una celebración" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
                   <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">04</span>
                 </div>
                 <div className="p-4">
@@ -643,11 +625,7 @@ export default function BodasDestino() {
               {/* Imagen manual: public/bodas/bloque-05.jpg */}
               <article className="overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-4">
                 <div className="relative flex h-32 items-center justify-center bg-[#e9e2d8] sm:h-36">
-                  <div className="flex flex-col items-center text-center text-[#9b8056]">
-                    <span className="text-2xl">♧</span>
-                    <span className="mt-1 text-xs font-medium">Insertar fotografía 05</span>
-                    <span className="mt-1 text-[10px]">/public/bodas/bloque-05.jpg</span>
-                  </div>
+                  <img src="/bodas/bloque-05.jpg" alt="Coordinación de transporte para bodas" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
                   <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">05</span>
                 </div>
                 <div className="p-4">
@@ -1412,3 +1390,4 @@ export default function BodasDestino() {
     </>
   );
 }
+
