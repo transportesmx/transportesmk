@@ -536,7 +536,7 @@ export default function BodasDestino() {
 
       {/* Indicador de lectura multicolor, colocado debajo del menú superior. */}
       <div
-        className="pointer-events-none fixed left-0 right-0 top-[78px] z-[9998] h-[4px] overflow-hidden sm:top-[82px]"
+        className="pointer-events-none fixed left-0 right-0 top-[70px] z-[9998] h-[6px] overflow-hidden sm:top-[74px]"
         role="progressbar"
         aria-label={idiomaPagina === "en" ? "Page reading progress" : "Progreso de lectura de la página"}
         aria-valuemin={0}
@@ -547,9 +547,8 @@ export default function BodasDestino() {
           className="h-full origin-left transition-[width] duration-100 ease-out"
           style={{
             width: `${progresoPagina}%`,
-            background: "linear-gradient(90deg, #e53935 0%, #ff8f00 16%, #fdd835 32%, #43a047 48%, #00acc1 64%, #3949ab 80%, #8e24aa 100%)",
-            filter: `hue-rotate(${progresoPagina * 1.8}deg)`,
-            boxShadow: "0 0 8px rgba(218, 165, 32, 0.35)",
+            background: "linear-gradient(90deg, #16a34a 0%, #84cc16 24%, #facc15 52%, #f59e0b 74%, #ef4444 100%)",
+            boxShadow: "0 0 7px rgba(250, 204, 21, 0.45)",
           }}
         />
       </div>
