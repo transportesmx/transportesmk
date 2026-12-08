@@ -760,13 +760,13 @@ export default function BodasDestino() {
           <div className="bodas-sprinter-track" aria-hidden="true">
             {[0, 1].map((group) => (
               <div className="bodas-sprinter-group" key={group}>
-                {[0, 1, 2].map((van) => (
+                {[0, 1, 2, 3].map((van) => (
                   <img
                     key={van}
-                    src="/bodas/sprinter-blanca-animada.svg"
+                    src="/bodas/sprinter-blanca-animada.png"
                     alt=""
-                    width="450"
-                    height="165"
+                    width="593"
+                    height="330"
                     className="bodas-sprinter-vehicle"
                     loading="lazy"
                     decoding="async"
@@ -1517,39 +1517,60 @@ export default function BodasDestino() {
 
         <style jsx global>{`
           @keyframes bodasSprinterTravel {
-            from { transform: translateX(0); }
-            to { transform: translateX(-50%); }
+            from { transform: translate3d(0, 0, 0); }
+            to { transform: translate3d(-50%, 0, 0); }
+          }
+          /* Banda a todo lo ancho de la ventana, aunque el contenido padre tenga max-width. */
+          .bodas-sprinter-band {
+            position: relative;
+            left: 50%;
+            width: 100vw;
+            max-width: 100vw;
+            margin-left: -50vw;
+            height: 260px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            isolation: isolate;
           }
           .bodas-sprinter-track {
             display: flex;
+            align-items: center;
             width: max-content;
-            animation: bodasSprinterTravel 34s linear infinite;
+            flex: 0 0 auto;
+            animation: bodasSprinterTravel 42s linear infinite;
             will-change: transform;
           }
           .bodas-sprinter-group {
             display: flex;
             flex: 0 0 auto;
             align-items: center;
-            gap: clamp(48px, 8vw, 132px);
-            padding-right: clamp(48px, 8vw, 132px);
+            gap: clamp(42px, 5.2vw, 82px);
+            padding-right: clamp(42px, 5.2vw, 82px);
           }
           .bodas-sprinter-vehicle {
             display: block;
-            width: clamp(250px, 31vw, 430px);
-            height: clamp(100px, 13vw, 170px);
+            width: clamp(420px, 43vw, 650px);
+            height: 248px;
             flex: 0 0 auto;
             object-fit: contain;
-            filter: drop-shadow(0 8px 7px rgba(0, 0, 0, .42));
+            object-position: center;
+            filter: drop-shadow(0 9px 9px rgba(0, 0, 0, .48));
           }
           @media (max-width: 640px) {
-            .bodas-sprinter-track { animation-duration: 24s; }
+            .bodas-sprinter-band {
+              height: 190px;
+              margin-top: 24px;
+              margin-bottom: 24px;
+            }
+            .bodas-sprinter-track { animation-duration: 30s; }
             .bodas-sprinter-group {
-              gap: 34px;
-              padding-right: 34px;
+              gap: 28px;
+              padding-right: 28px;
             }
             .bodas-sprinter-vehicle {
-              width: 250px;
-              height: 105px;
+              width: 340px;
+              height: 178px;
             }
           }
           @media (prefers-reduced-motion: reduce) {
