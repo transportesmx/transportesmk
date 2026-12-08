@@ -41,6 +41,34 @@ export default function BodasDestino() {
   const idiomaPagina = idiomaGlobal?.nombre === "EN" ? "en" : "es";
 
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
+  const [progresoPagina, setProgresoPagina] = useState(0);
+
+  // Barra de progreso multicolor: acompaña el desplazamiento de la página.
+  useEffect(() => {
+    let framePendiente = false;
+
+    const actualizarProgreso = () => {
+      if (framePendiente) return;
+      framePendiente = true;
+      window.requestAnimationFrame(() => {
+        const alturaRecorrible =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const porcentaje = alturaRecorrible > 0
+          ? (window.scrollY / alturaRecorrible) * 100
+          : 0;
+        setProgresoPagina(Math.min(100, Math.max(0, porcentaje)));
+        framePendiente = false;
+      });
+    };
+
+    actualizarProgreso();
+    window.addEventListener("scroll", actualizarProgreso, { passive: true });
+    window.addEventListener("resize", actualizarProgreso);
+    return () => {
+      window.removeEventListener("scroll", actualizarProgreso);
+      window.removeEventListener("resize", actualizarProgreso);
+    };
+  }, []);
   const [metodo, setMetodo] = useState("whatsapp");
   const [fotosVehiculos, setFotosVehiculos] = useState([0, 0, 0]);
   const [fotosNoDisponibles, setFotosNoDisponibles] = useState({});
@@ -505,6 +533,26 @@ export default function BodasDestino() {
 
         <meta property="og:type" content="website" />
       </Head>
+
+      {/* Indicador de lectura multicolor, colocado debajo del menú superior. */}
+      <div
+        className="pointer-events-none fixed left-0 right-0 top-[78px] z-[9998] h-[4px] overflow-hidden sm:top-[82px]"
+        role="progressbar"
+        aria-label={idiomaPagina === "en" ? "Page reading progress" : "Progreso de lectura de la página"}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(progresoPagina)}
+      >
+        <div
+          className="h-full origin-left transition-[width] duration-100 ease-out"
+          style={{
+            width: `${progresoPagina}%`,
+            background: "linear-gradient(90deg, #e53935 0%, #ff8f00 16%, #fdd835 32%, #43a047 48%, #00acc1 64%, #3949ab 80%, #8e24aa 100%)",
+            filter: `hue-rotate(${progresoPagina * 1.8}deg)`,
+            boxShadow: "0 0 8px rgba(218, 165, 32, 0.35)",
+          }}
+        />
+      </div>
 
       <main className="bg-white text-neutral-900">
         {/* HERO PRINCIPAL */}
