@@ -554,17 +554,108 @@ export default function BodasDestino() {
           </div>
         </section>
 
-        {/* Imagen inferior única, debajo del banner principal.
-            Archivo: public/bodas/banner-02-imagen-inferior.jpg */}
-        <section className="bg-[#faf8f4] px-4 py-5 md:px-8 md:py-8" aria-label={idiomaPagina === "en" ? "Wedding transportation image" : "Imagen de transporte para bodas"}>
-          <div className="mx-auto max-w-7xl overflow-hidden rounded-sm border border-[#e7ddce] bg-white">
-            <img
-              src="/bodas/banner-02-imagen-inferior.jpg"
-              alt={idiomaPagina === "en" ? "Destination wedding transportation and guest transfers" : "Transporte para bodas destino y traslado de invitados"}
-              className="block h-auto max-h-[680px] w-full object-contain"
-              loading="lazy"
-              decoding="async"
-            />
+        {/* SECCIÓN NUEVA DESPUÉS DEL HERO: estructura preparada para imágenes.
+            Imagen horizontal: public/bodas/seccion-servicios-banner.jpg */}
+        <section className="bg-[#faf8f4] px-4 py-8 md:px-8 md:py-12">
+          <div className="mx-auto max-w-7xl">
+            {/* Espacio reservado para la imagen horizontal. Se reemplazará este bloque
+                por una etiqueta img cuando se entregue el archivo definitivo. */}
+            <div
+              className="relative aspect-[16/5] min-h-[150px] w-full overflow-hidden border border-[#e7ddce] bg-gradient-to-r from-[#f2eadb] via-[#fbf8f1] to-[#e8dcc5] shadow-sm md:min-h-[260px]"
+              role="img"
+              aria-label={idiomaPagina === "en" ? "Reserved horizontal wedding transportation image" : "Espacio reservado para imagen horizontal de transporte para bodas"}
+            >
+              <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center">
+                <FaImage className="mb-3 text-3xl text-[#b58a35]/70 md:text-4xl" />
+                <p className="text-xs font-semibold tracking-[0.2em] text-[#8c6b2d] md:text-sm">
+                  {idiomaPagina === "en" ? "HORIZONTAL IMAGE PLACEHOLDER" : "ESPACIO PARA IMAGEN HORIZONTAL"}
+                </p>
+                <p className="mt-2 text-xs text-neutral-500">
+                  {idiomaPagina === "en" ? "Add your banner image here later" : "Aquí se colocará posteriormente la imagen del banner"}
+                </p>
+              </div>
+            </div>
+
+            {/* Cuatro tarjetas de servicio inspiradas en la referencia.
+                Hover: elevación suave, sombra y línea dorada inferior. */}
+            <div className="relative z-10 -mt-5 grid grid-cols-1 gap-3 px-2 sm:grid-cols-2 lg:grid-cols-4 md:-mt-8 md:px-6">
+              {[
+                {
+                  icon: <FaGem />,
+                  title: idiomaPagina === "en" ? "Guest transportation" : "Transporte de invitados",
+                  description: idiomaPagina === "en" ? "Coordinated transfers between hotels, venues and events." : "Traslados coordinados entre hoteles, venue y eventos.",
+                },
+                {
+                  icon: <FaUsers />,
+                  title: idiomaPagina === "en" ? "Wedding couple transfers" : "Traslado para novios",
+                  description: idiomaPagina === "en" ? "Discreet, dedicated service for the couple and family." : "Servicio especial y discreto para la pareja y familiares.",
+                },
+                {
+                  icon: <FaPlane />,
+                  title: idiomaPagina === "en" ? "Airports and hotels" : "Aeropuertos y hoteles",
+                  description: idiomaPagina === "en" ? "Guest pickup and transfers from airports and hotels." : "Recepción y traslados desde aeropuertos y hoteles.",
+                },
+                {
+                  icon: <FaCalendarAlt />,
+                  title: idiomaPagina === "en" ? "Route coordination" : "Coordinación de rutas",
+                  description: idiomaPagina === "en" ? "Schedules, meeting points and event logistics." : "Planeación de horarios, puntos de encuentro y logística.",
+                },
+              ].map((servicio, index) => (
+                <article
+                  key={index}
+                  className="group relative flex min-h-[190px] flex-col items-center border border-[#e7ddce] bg-[#fffdf9] px-5 py-6 text-center shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:border-[#c6a04b] hover:shadow-[0_14px_30px_rgba(90,65,20,0.14)]"
+                >
+                  <span className="absolute bottom-0 left-1/2 h-[3px] w-0 -translate-x-1/2 bg-[#b58a35] transition-all duration-300 group-hover:w-full" />
+                  <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[#e4d2aa] bg-gradient-to-br from-[#fffdf8] to-[#f2e5c8] text-2xl text-[#a77b27] shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:shadow-md">
+                    {servicio.icon}
+                  </span>
+                  <h3 className="font-serif text-base font-semibold text-neutral-900 md:text-lg">
+                    {servicio.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-5 text-neutral-600">
+                    {servicio.description}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+ 
+        <section className="bg-[#faf8f4] px-4 pb-12 md:px-8 md:pb-16">
+          <div className="mx-auto max-w-7xl">
+            {/* SEGUNDA IMAGEN + TEXTO. Imagen de referencia para colocar después:
+                public/bodas/seccion-historia-imagen.jpg */}
+            <div className="mt-8 grid overflow-hidden border border-[#e7ddce] bg-white shadow-sm md:mt-12 md:grid-cols-2">
+              <div
+                className="relative aspect-[16/9] min-h-[220px] bg-gradient-to-br from-[#eee5d4] to-[#faf7f0] md:min-h-[340px]"
+                role="img"
+                aria-label={idiomaPagina === "en" ? "Reserved image beside wedding transportation text" : "Espacio reservado para imagen junto al texto"}
+              >
+                <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center">
+                  <FaImage className="mb-3 text-3xl text-[#b58a35]/70" />
+                  <p className="text-xs font-semibold tracking-[0.15em] text-[#8c6b2d]">
+                    {idiomaPagina === "en" ? "IMAGE PLACEHOLDER" : "ESPACIO PARA IMAGEN"}
+                  </p>
+                  <p className="mt-2 text-xs text-neutral-500">
+                    {idiomaPagina === "en" ? "Replace with your image later" : "Aquí se colocará la imagen posteriormente"}
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-col justify-center p-7 md:p-12">
+                <p className="mb-3 text-[10px] font-bold tracking-[0.28em] text-[#a77b27]">
+                  {idiomaPagina === "en" ? "TRANSPORTES MX · DESTINATION WEDDINGS" : "TRANSPORTES MX · BODAS DESTINO"}
+                </p>
+                <h2 className="font-serif text-2xl leading-tight text-neutral-900 md:text-4xl">
+                  {idiomaPagina === "en" ? "Every guest deserves a beautiful journey" : "Cada invitado merece un traslado especial"}
+                </h2>
+                <p className="mt-4 text-sm leading-7 text-neutral-600 md:text-base">
+                  {idiomaPagina === "en"
+                    ? "We take care of the transportation details so you can enjoy every moment of your celebration. From airport arrivals to hotel, venue and return transfers, our team coordinates each route with care."
+                    : "Nos encargamos de los detalles del transporte para que disfrutes cada momento de tu celebración. Desde la llegada al aeropuerto hasta los traslados al hotel, venue y regresos, nuestro equipo coordina cada recorrido con atención."}
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -1412,5 +1503,4 @@ export default function BodasDestino() {
     </>
   );
 }
-
 
