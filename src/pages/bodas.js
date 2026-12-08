@@ -550,97 +550,69 @@ export default function BodasDestino() {
           </div>
         </section>
 
-        {/* NUEVA SECCIÓN EDITORIAL BODAS DESTINO — fotos para insertar manualmente */}
+        {/* SECCIÓN DE EXPERIENCIA, EVENTOS Y TRASLADOS — después del banner */}
         <section className="bg-[#faf8f4] px-4 py-12 md:px-8 md:py-16">
           <div className="mx-auto max-w-7xl">
-            <div className="mb-8 grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
-              <div>
-                <p className="mb-2 text-[10px] font-bold tracking-[0.28em] text-yellow-700">
-                  TRANSPORTES MX · BODAS DESTINO
-                </p>
-                <h2 className="max-w-3xl font-serif text-3xl font-normal leading-tight text-neutral-900 md:text-4xl">
-                  Desde pequeños grupos hasta más de 500 invitados
-                </h2>
-                <p className="mt-3 max-w-2xl text-sm leading-6 text-neutral-600">
-                  Cada celebración merece una logística cuidada, un transporte
-                  cómodo y una experiencia extraordinaria para sus invitados.
-                </p>
-              </div>
-              <div aria-hidden="true" className="hidden select-none text-3xl text-fuchsia-700/70 md:block">
+            <div className="mb-8 text-center">
+              <p className="text-[10px] font-bold tracking-[0.28em] text-yellow-700">
+                TRANSPORTES MX · BODAS Y EVENTOS
+              </p>
+              <div aria-hidden="true" className="mt-3 text-xl text-fuchsia-700/70">
                 ✿ <span className="text-yellow-600">✧</span> ❀
               </div>
             </div>
 
-            <div className="grid grid-cols-1 items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-12">
-              {/* Imagen manual: public/bodas/bloque-01.jpg */}
-              <article className="group overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-7">
-                <div className="relative aspect-video overflow-hidden bg-[#e9e2d8]">
-                  <img src="/bodas/bloque-01.jpg" alt="Transporte para bodas destino" className="absolute inset-0 h-full w-full object-contain" loading="lazy" decoding="async" />
-                  <span className="absolute left-3 top-3 z-10 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">01</span>
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+              <article className="group overflow-hidden rounded-sm border border-[#e7ddce] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-[#e9e2d8]">
+                  <div aria-hidden="true" className="absolute inset-3 flex flex-col items-center justify-center border border-dashed border-[#c8b99f] text-[#9b8056]">
+                    <FaCheckCircle className="text-3xl" />
+                    <span className="mt-3 text-xs font-semibold tracking-wide">Espacio para imagen 01</span>
+                  </div>
+                  <span className="absolute left-4 top-4 rounded-full bg-[#b58a35] px-3 py-1 text-[10px] font-semibold text-white">01</span>
+                  <span aria-hidden="true" className="absolute bottom-3 right-4 text-2xl text-fuchsia-700/60">✿</span>
                 </div>
-                <div className="p-4 md:p-5">
-                  <span className="mb-2 block text-lg text-[#b58a35]">✧</span>
-                  <h3 className="font-serif text-xl leading-snug text-neutral-900">El día más especial merece un transporte extraordinario</h3>
-                  <p className="mt-2 text-xs leading-5 text-neutral-600">Vehículos elegantes y cómodos para acompañar cada momento de tu celebración.</p>
-                </div>
-              </article>
-
-              {/* Imagen manual: public/bodas/bloque-02.jpg */}
-              <article className="overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-5">
-                <div className="relative aspect-video overflow-hidden bg-[#e9e2d8]">
-                  <img src="/bodas/bloque-02.jpg" alt="Traslado de invitados desde el aeropuerto" className="absolute inset-0 h-full w-full object-contain" loading="lazy" decoding="async" />
-                  <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">02</span>
-                </div>
-                <div className="p-4 md:p-5">
-                  <span className="mb-2 block text-lg text-[#b58a35]">♧</span>
-                  <h3 className="font-serif text-xl leading-snug text-neutral-900">Traslado del aeropuerto para tus invitados</h3>
-                  <p className="mt-2 text-xs leading-5 text-neutral-600">Recibimos a tus invitados desde su llegada al aeropuerto y coordinamos su traslado hasta el hotel, alojamiento o destino de celebración. Organizamos cada recorrido con atención a los horarios de vuelo, para que comiencen a disfrutar de tu boda desde el primer momento.</p>
+                <div className="p-5 md:p-6">
+                  <FaCheckCircle aria-hidden="true" className="mb-3 text-xl text-[#b58a35]" />
+                  <h2 className="font-serif text-xl leading-snug text-neutral-900 md:text-2xl">Comprueba por qué somos tu mejor opción</h2>
+                  <p className="mt-3 text-sm leading-6 text-neutral-600">En Transportes MX, nuestro equipo altamente capacitado ofrece atención profesional y un servicio excepcional en cada traslado. Por eso, cada vez más <em>wedding planners</em> confían en nosotros y nos eligen como aliados para sus eventos.</p>
                 </div>
               </article>
 
-              {/* Imagen manual: public/bodas/bloque-03.jpg */}
-              <article className="overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-4">
-                <div className="relative aspect-video overflow-hidden bg-[#e9e2d8]">
-                  <img src="/bodas/bloque-03.jpg" alt="Boda en San Miguel de Allende" className="absolute inset-0 h-full w-full object-contain" loading="lazy" decoding="async" />
-                  <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">03</span>
+              <article className="group overflow-hidden rounded-sm border border-[#e7ddce] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-[#e9e2d8]">
+                  <div aria-hidden="true" className="absolute inset-3 flex flex-col items-center justify-center border border-dashed border-[#c8b99f] text-[#9b8056]">
+                    <FaUsers className="text-3xl" />
+                    <span className="mt-3 text-xs font-semibold tracking-wide">Espacio para imagen 02</span>
+                  </div>
+                  <span className="absolute left-4 top-4 rounded-full bg-[#b58a35] px-3 py-1 text-[10px] font-semibold text-white">02</span>
+                  <span aria-hidden="true" className="absolute bottom-3 right-4 text-2xl text-fuchsia-700/60">✧</span>
                 </div>
-                <div className="p-4">
-                  <h3 className="font-serif text-lg leading-snug text-neutral-900">San Miguel de Allende, el escenario de tu historia</h3>
-                  <p className="mt-2 text-xs leading-5 text-neutral-600">Un destino encantador para celebrar el comienzo de una nueva historia.</p>
-                </div>
-              </article>
-
-              {/* Imagen manual: public/bodas/bloque-04.jpg */}
-              <article className="overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-4">
-                <div className="relative aspect-video overflow-hidden bg-[#e9e2d8]">
-                  <img src="/bodas/bloque-04.jpg" alt="Traslado de invitados para una celebración" className="absolute inset-0 h-full w-full object-contain" loading="lazy" decoding="async" />
-                  <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">04</span>
-                </div>
-                <div className="p-4">
-                  <h3 className="font-serif text-lg leading-snug text-neutral-900">Cada momento, cada destino, una experiencia inolvidable</h3>
-                  <p className="mt-2 text-xs leading-5 text-neutral-600">Del aeropuerto al último traslado de la noche, cuidamos cada recorrido.</p>
+                <div className="p-5 md:p-6">
+                  <FaUsers aria-hidden="true" className="mb-3 text-xl text-[#b58a35]" />
+                  <h2 className="font-serif text-xl leading-snug text-neutral-900 md:text-2xl">Especialistas en bodas y eventos masivos</h2>
+                  <p className="mt-3 text-sm leading-6 text-neutral-600">Desde celebraciones íntimas hasta grandes eventos, coordinamos cada traslado con comodidad, puntualidad y atención al detalle para que todos lleguen y disfruten sin preocupaciones.</p>
                 </div>
               </article>
 
-              {/* Imagen manual: public/bodas/bloque-05.jpg */}
-              <article className="overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-4">
-                <div className="relative aspect-video overflow-hidden bg-[#e9e2d8]">
-                  <img src="/bodas/bloque-05.jpg" alt="Coordinación de transporte para bodas" className="absolute inset-0 h-full w-full object-contain" loading="lazy" decoding="async" />
-                  <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">05</span>
+              <article className="group overflow-hidden rounded-sm border border-[#e7ddce] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-[#e9e2d8]">
+                  <div aria-hidden="true" className="absolute inset-3 flex flex-col items-center justify-center border border-dashed border-[#c8b99f] text-[#9b8056]">
+                    <FaPlane className="text-3xl" />
+                    <span className="mt-3 text-xs font-semibold tracking-wide">Espacio para imagen 03</span>
+                  </div>
+                  <span className="absolute left-4 top-4 rounded-full bg-[#b58a35] px-3 py-1 text-[10px] font-semibold text-white">03</span>
+                  <span aria-hidden="true" className="absolute bottom-3 right-4 text-2xl text-fuchsia-700/60">❀</span>
                 </div>
-                <div className="p-4">
-                  <h3 className="font-serif text-lg leading-snug text-neutral-900">Un equipo, muchas rutas y una celebración perfecta</h3>
-                  <p className="mt-2 text-xs leading-5 text-neutral-600">Planificamos unidades, horarios y recorridos de acuerdo con tu evento.</p>
+                <div className="p-5 md:p-6">
+                  <FaPlane aria-hidden="true" className="mb-3 text-xl text-[#b58a35]" />
+                  <h2 className="font-serif text-xl leading-snug text-neutral-900 md:text-2xl">10 años de experiencia nos respaldan en traslados para bodas en San Miguel de Allende</h2>
+                  <p className="mt-3 text-sm leading-6 text-neutral-600">Haz que cada llegada y cada recorrido sean parte de una celebración inolvidable. Coordinamos traslados cómodos y puntuales para que tú y tus invitados disfruten cada momento con tranquilidad.</p>
                 </div>
               </article>
-            </div>
-
-            <div aria-hidden="true" className="mt-5 text-right text-xl text-fuchsia-700/60">
-              ✿ <span className="text-yellow-600">✧</span> ✿
             </div>
           </div>
         </section>
-
         {/* FLOTILLA: fotografía a la izquierda y ficha del vehículo a la derecha */}
         <section className="bg-white px-5 py-16 md:px-10 md:py-20">
           <div className="mx-auto max-w-7xl">
@@ -1390,5 +1362,4 @@ export default function BodasDestino() {
     </>
   );
 }
-
 
