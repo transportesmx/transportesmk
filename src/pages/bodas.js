@@ -558,22 +558,18 @@ export default function BodasDestino() {
             Imagen horizontal: public/bodas/seccion-servicios-banner.jpg */}
         <section className="bg-[#faf8f4] px-4 py-8 md:px-8 md:py-12">
           <div className="mx-auto max-w-7xl">
-            {/* Espacio reservado para la imagen horizontal. Se reemplazará este bloque
-                por una etiqueta img cuando se entregue el archivo definitivo. */}
-            <div
-              className="relative aspect-[16/5] min-h-[150px] w-full overflow-hidden border border-[#e7ddce] bg-gradient-to-r from-[#f2eadb] via-[#fbf8f1] to-[#e8dcc5] shadow-sm md:min-h-[260px]"
-              role="img"
-              aria-label={idiomaPagina === "en" ? "Reserved horizontal wedding transportation image" : "Espacio reservado para imagen horizontal de transporte para bodas"}
-            >
-              <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center">
-                <FaImage className="mb-3 text-3xl text-[#b58a35]/70 md:text-4xl" />
-                <p className="text-xs font-semibold tracking-[0.2em] text-[#8c6b2d] md:text-sm">
-                  {idiomaPagina === "en" ? "HORIZONTAL IMAGE PLACEHOLDER" : "ESPACIO PARA IMAGEN HORIZONTAL"}
-                </p>
-                <p className="mt-2 text-xs text-neutral-500">
-                  {idiomaPagina === "en" ? "Add your banner image here later" : "Aquí se colocará posteriormente la imagen del banner"}
-                </p>
-              </div>
+            {/* Banner horizontal conectado al archivo colocado en public/bodas/.
+                Ruta pública: /bodas/seccion-servicios-banner.jpg */}
+            <div className="relative aspect-[16/5] min-h-[150px] w-full overflow-hidden border border-[#e7ddce] bg-[#f5efe4] shadow-sm md:min-h-[260px]">
+              <img
+                src="/bodas/seccion-servicios-banner.jpg"
+                alt={idiomaPagina === "en" ? "Black passenger Sprinter for destination wedding guest transportation" : "Sprinter negra para transporte de invitados de bodas destino"}
+                width={1920}
+                height={600}
+                className="absolute inset-0 block h-full w-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
 
             {/* Cuatro tarjetas de servicio inspiradas en la referencia.
