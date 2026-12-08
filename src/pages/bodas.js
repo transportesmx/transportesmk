@@ -759,7 +759,7 @@ export default function BodasDestino() {
           <div className="bodas-sprinter-track" aria-hidden="true">
             {[0, 1].map((group) => (
               <div className="bodas-sprinter-group" key={group}>
-                {Array.from({ length: 10 }, (_, van) => van).map((van) => (
+                {Array.from({ length: 14 }, (_, van) => van).map((van) => (
                   <img
                     key={van}
                     src="/bodas/sprinter-blanca-animada.png"
@@ -1544,8 +1544,8 @@ export default function BodasDestino() {
             display: flex;
             flex: 0 0 auto;
             align-items: center;
-            gap: clamp(8px, 1.1vw, 18px);
-            padding-right: clamp(8px, 1.1vw, 18px);
+            gap: clamp(3px, 0.35vw, 6px);
+            padding-right: clamp(3px, 0.35vw, 6px);
           }
           .bodas-sprinter-vehicle {
             display: block;
@@ -1565,8 +1565,8 @@ export default function BodasDestino() {
             }
             .bodas-sprinter-track { animation-duration: 30s; }
             .bodas-sprinter-group {
-              gap: 8px;
-              padding-right: 8px;
+              gap: 3px;
+              padding-right: 3px;
             }
             .bodas-sprinter-vehicle {
               width: 180px;
