@@ -509,7 +509,7 @@ export default function BodasDestino() {
           <div
             className="absolute inset-0 bg-cover bg-center opacity-60"
             style={{
-              backgroundImage: "url('/bodas/banner-01-portada.jpg')",
+              backgroundImage: "url('/bodas/seccion-servicios-banner.jpg')",
             }}
           />
 
@@ -554,68 +554,7 @@ export default function BodasDestino() {
           </div>
         </section>
 
-        {/* SECCIÓN NUEVA DESPUÉS DEL HERO: estructura preparada para imágenes.
-            Imagen horizontal: public/bodas/seccion-servicios-banner.jpg */}
-        <section className="bg-[#faf8f4] px-4 py-8 md:px-8 md:py-12">
-          <div className="mx-auto max-w-7xl">
-            {/* Banner horizontal conectado al archivo colocado en public/bodas/.
-                Ruta pública: /bodas/seccion-servicios-banner.jpg */}
-            <div className="relative aspect-[16/5] min-h-[150px] w-full overflow-hidden border border-[#e7ddce] bg-[#f5efe4] shadow-sm md:min-h-[260px]">
-              <img
-                src="/bodas/seccion-servicios-banner.jpg"
-                alt={idiomaPagina === "en" ? "Black passenger Sprinter for destination wedding guest transportation" : "Sprinter negra para transporte de invitados de bodas destino"}
-                width={1920}
-                height={600}
-                className="absolute inset-0 block h-full w-full object-cover"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
 
-            {/* Cuatro tarjetas de servicio inspiradas en la referencia.
-                Hover: elevación suave, sombra y línea dorada inferior. */}
-            <div className="relative z-10 -mt-5 grid grid-cols-1 gap-3 px-2 sm:grid-cols-2 lg:grid-cols-4 md:-mt-8 md:px-6">
-              {[
-                {
-                  icon: <FaGem />,
-                  title: idiomaPagina === "en" ? "Guest transportation" : "Transporte de invitados",
-                  description: idiomaPagina === "en" ? "Coordinated transfers between hotels, venues and events." : "Traslados coordinados entre hoteles, venue y eventos.",
-                },
-                {
-                  icon: <FaUsers />,
-                  title: idiomaPagina === "en" ? "Wedding couple transfers" : "Traslado para novios",
-                  description: idiomaPagina === "en" ? "Discreet, dedicated service for the couple and family." : "Servicio especial y discreto para la pareja y familiares.",
-                },
-                {
-                  icon: <FaPlane />,
-                  title: idiomaPagina === "en" ? "Airports and hotels" : "Aeropuertos y hoteles",
-                  description: idiomaPagina === "en" ? "Guest pickup and transfers from airports and hotels." : "Recepción y traslados desde aeropuertos y hoteles.",
-                },
-                {
-                  icon: <FaCalendarAlt />,
-                  title: idiomaPagina === "en" ? "Route coordination" : "Coordinación de rutas",
-                  description: idiomaPagina === "en" ? "Schedules, meeting points and event logistics." : "Planeación de horarios, puntos de encuentro y logística.",
-                },
-              ].map((servicio, index) => (
-                <article
-                  key={index}
-                  className="group relative flex min-h-[190px] flex-col items-center border border-[#e7ddce] bg-[#fffdf9] px-5 py-6 text-center shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:border-[#c6a04b] hover:shadow-[0_14px_30px_rgba(90,65,20,0.14)]"
-                >
-                  <span className="absolute bottom-0 left-1/2 h-[3px] w-0 -translate-x-1/2 bg-[#b58a35] transition-all duration-300 group-hover:w-full" />
-                  <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[#e4d2aa] bg-gradient-to-br from-[#fffdf8] to-[#f2e5c8] text-2xl text-[#a77b27] shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:shadow-md">
-                    {servicio.icon}
-                  </span>
-                  <h3 className="font-serif text-base font-semibold text-neutral-900 md:text-lg">
-                    {servicio.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-5 text-neutral-600">
-                    {servicio.description}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
 
  
         <section className="bg-[#faf8f4] px-4 pb-12 md:px-8 md:pb-16">
