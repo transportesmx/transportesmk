@@ -507,13 +507,13 @@ export default function BodasDestino() {
         {/* HERO PRINCIPAL */}
         <section className="relative flex min-h-[620px] items-center overflow-hidden bg-neutral-950">
           <div
-            className="absolute inset-0 bg-cover bg-center opacity-60"
+            className="absolute inset-0 bg-cover bg-center opacity-100"
             style={{
               backgroundImage: "url('/bodas/seccion-servicios-banner.jpg')",
             }}
           />
 
-          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/20" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/35 to-black/10" />
 
           <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-24 md:px-12">
             <div className="max-w-3xl">
