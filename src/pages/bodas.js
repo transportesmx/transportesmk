@@ -656,6 +656,42 @@ export default function BodasDestino() {
           </div>
         </section>
 
+        {/* NUEVA SECCIÓN EDITORIAL — IMAGEN A LA DERECHA. 
+            Imagen lista para insertar: public/bodas/seccion-invitados-imagen.jpg
+            El texto definitivo se agregará cuando lo proporciones. */}
+        <section className="bg-[#faf8f4] px-4 pb-12 md:px-8 md:pb-16">
+          <div className="mx-auto max-w-7xl">
+            <div className="mt-8 grid overflow-hidden border border-[#e7ddce] bg-white shadow-sm md:mt-12 md:grid-cols-2">
+              <div className="flex flex-col justify-center p-7 md:p-12">
+                <p className="mb-3 text-[10px] font-bold tracking-[0.28em] text-[#a77b27]">
+                  {idiomaPagina === "en" ? "TRANSPORTES MX · DESTINATION WEDDINGS" : "TRANSPORTES MX · BODAS DESTINO"}
+                </p>
+                <h2 className="font-serif text-2xl leading-tight text-neutral-900 md:text-4xl">
+                  {idiomaPagina === "en" ? "The art of celebrating, we take care of the journey" : "El arte de celebrar, nosotros nos encargamos del camino"}
+                </h2>
+                <p className="mt-4 text-sm leading-7 text-neutral-600 md:text-base">
+                  {idiomaPagina === "en"
+                    ? "Every wedding deserves logistics worthy of its story. At Transportes MX, we coordinate transportation for guests, family, and loved ones with comfortable vehicles, personalized attention, and organized routes, so every arrival and return becomes part of an unforgettable celebration."
+                    : "Cada boda merece una logística a la altura de su historia. En Transportes MX coordinamos el traslado de invitados, familiares y seres queridos con unidades cómodas, atención personalizada y recorridos organizados, para que cada llegada y cada regreso formen parte de una celebración inolvidable."}
+                </p>
+              </div>
+              <div className="relative min-h-[220px] overflow-hidden bg-[#eee5d4] md:min-h-[340px]">
+                <img
+                  src="/bodas/seccion-invitados-imagen.jpg"
+                  alt={idiomaPagina === "en" ? "Wedding guest transportation section image" : "Imagen de la sección de traslado de invitados"}
+                  width={1920}
+                  height={1080}
+                  className="absolute inset-0 block h-full min-h-[220px] w-full object-cover md:min-h-[340px]"
+                  loading="lazy"
+                  decoding="async"
+                  onError={(event) => { event.currentTarget.style.display = "none"; }}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+
         {/* NUEVA SECCIÓN EDITORIAL BODAS DESTINO — fotos para insertar manualmente */}
         <section className="bg-[#faf8f4] px-4 py-12 md:px-8 md:py-16">
           <div className="mx-auto max-w-7xl">
