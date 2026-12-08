@@ -550,87 +550,93 @@ export default function BodasDestino() {
           </div>
         </section>
 
-        {/* SECCIÓN EDITORIAL BODAS DESTINO — estructura con espacios para 2 imágenes */}
-        <section className="bg-[#faf8f4] px-4 py-10 md:px-8 md:py-14">
+        {/* NUEVA SECCIÓN EDITORIAL BODAS DESTINO — fotos para insertar manualmente */}
+        <section className="bg-[#faf8f4] px-4 py-12 md:px-8 md:py-16">
           <div className="mx-auto max-w-7xl">
-            {/* Cuatro servicios principales */}
-            <div className="grid grid-cols-2 overflow-hidden border border-[#e7ddce] bg-white md:grid-cols-4">
-              {[
-                {
-                  icon: "♧",
-                  title: idiomaPagina === "en" ? "Guest transportation" : "Transporte de invitados",
-                  text: idiomaPagina === "en" ? "Coordinated transfers between hotels, ceremony and reception." : "Traslados coordinados entre hoteles, ceremonia y recepción.",
-                },
-                {
-                  icon: "♙",
-                  title: idiomaPagina === "en" ? "Wedding couple" : "Traslado para novios",
-                  text: idiomaPagina === "en" ? "Special and discreet service for the couple and family." : "Servicio especial y discreto para la pareja y familiares.",
-                },
-                {
-                  icon: "✈",
-                  title: idiomaPagina === "en" ? "Airports and hotels" : "Aeropuertos y hoteles",
-                  text: idiomaPagina === "en" ? "Airport pickup and transfers from Querétaro, Bajío and León." : "Recepción y traslados desde Querétaro, Bajío y León.",
-                },
-                {
-                  icon: "▦",
-                  title: idiomaPagina === "en" ? "Route coordination" : "Coordinación de rutas",
-                  text: idiomaPagina === "en" ? "Schedules, meeting points and event logistics." : "Planeación de horarios, puntos de encuentro y logística del evento.",
-                },
-              ].map((servicio, index) => (
-                <article key={index} className={`flex min-h-[150px] flex-col items-center justify-center px-4 py-6 text-center ${index % 2 === 0 ? "border-r border-[#e7ddce]" : ""} ${index < 2 ? "border-b border-[#e7ddce] md:border-b-0" : ""} ${index === 1 ? "md:border-r" : ""} ${index === 2 ? "md:border-r" : ""}`}>
-                  <span aria-hidden="true" className="mb-3 text-3xl leading-none text-[#b58a35]">{servicio.icon}</span>
-                  <h3 className="font-serif text-base leading-snug text-neutral-900 md:text-lg">{servicio.title}</h3>
-                  <p className="mt-2 max-w-xs text-xs leading-5 text-neutral-600">{servicio.text}</p>
-                </article>
-              ))}
+            <div className="mb-8 grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
+              <div>
+                <p className="mb-2 text-[10px] font-bold tracking-[0.28em] text-yellow-700">
+                  TRANSPORTES MX · BODAS DESTINO
+                </p>
+                <h2 className="max-w-3xl font-serif text-3xl font-normal leading-tight text-neutral-900 md:text-4xl">
+                  Desde pequeños grupos hasta más de 500 invitados
+                </h2>
+                <p className="mt-3 max-w-2xl text-sm leading-6 text-neutral-600">
+                  Cada celebración merece una logística cuidada, un transporte
+                  cómodo y una experiencia extraordinaria para sus invitados.
+                </p>
+              </div>
+              <div aria-hidden="true" className="hidden select-none text-3xl text-fuchsia-700/70 md:block">
+                ✿ <span className="text-yellow-600">✧</span> ❀
+              </div>
             </div>
 
-            {/* Presentación editorial: dos espacios de imagen que el usuario completará.
-                Imagen 1: public/bodas/imagen-principal-01.jpg
-                Imagen 2: public/bodas/imagen-principal-02.jpg
-            */}
-            <div className="mt-5 grid items-stretch gap-5 lg:grid-cols-2">
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div className="relative min-h-[230px] overflow-hidden border border-[#e7ddce] bg-[#eee7dc] sm:min-h-[300px]">
-                  {/* ESPACIO PARA IMAGEN PRINCIPAL 1 — agregar tu imagen cuando la elijas */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="border border-[#b58a35]/50 px-4 py-2 text-xs tracking-widest text-[#9b762e]">IMAGEN 01</span>
-                  </div>
+            <div className="grid grid-cols-1 items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-12">
+              {/* Imagen manual: public/bodas/bloque-01.jpg */}
+              <article className="group overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-7">
+                <div className="relative aspect-video overflow-hidden bg-[#e9e2d8]">
+                  <img src="/bodas/bloque-01.jpg" alt="Transporte para bodas destino" className="absolute inset-0 h-full w-full object-contain" loading="lazy" decoding="async" />
+                  <span className="absolute left-3 top-3 z-10 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">01</span>
                 </div>
-                <div className="relative min-h-[230px] overflow-hidden border border-[#e7ddce] bg-[#eee7dc] sm:min-h-[300px]">
-                  {/* ESPACIO PARA IMAGEN PRINCIPAL 2 — agregar tu imagen cuando la elijas */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="border border-[#b58a35]/50 px-4 py-2 text-xs tracking-widest text-[#9b762e]">IMAGEN 02</span>
-                  </div>
+                <div className="p-4 md:p-5">
+                  <span className="mb-2 block text-lg text-[#b58a35]">✧</span>
+                  <h3 className="font-serif text-xl leading-snug text-neutral-900">El día más especial merece un transporte extraordinario</h3>
+                  <p className="mt-2 text-xs leading-5 text-neutral-600">Vehículos elegantes y cómodos para acompañar cada momento de tu celebración.</p>
                 </div>
-              </div>
+              </article>
 
-              <div className="flex flex-col justify-center bg-white px-6 py-8 md:px-9">
-                <p className="mb-2 text-[10px] font-bold tracking-[0.28em] text-[#b58a35]">
-                  {idiomaPagina === "en" ? "ABOUT TRANSPORTES MX" : "SOBRE TRANSPORTES MX"}
-                </p>
-                <h2 className="font-serif text-3xl font-normal leading-tight text-neutral-900 md:text-4xl">
-                  {idiomaPagina === "en" ? "Wedding transportation, thoughtfully coordinated" : "Experiencia en transporte para bodas destino"}
-                </h2>
-                <p className="mt-4 text-sm leading-6 text-neutral-600">
-                  {idiomaPagina === "en"
-                    ? "We are a company specializing in tourism and executive transportation in San Miguel de Allende and the surrounding region. We coordinate wedding transfers with the safety, punctuality and quality your celebration deserves."
-                    : "Somos una empresa especializada en transporte turístico y ejecutivo en San Miguel de Allende y la región. Coordinamos traslados para bodas con la seguridad, puntualidad y calidad que su evento merece."}
-                </p>
-                <div className="mt-6 grid grid-cols-2 gap-4 text-center sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
-                  {[
-                    { icon: "♙", label: idiomaPagina === "en" ? "Event experience" : "Experiencia en eventos" },
-                    { icon: "♧", label: idiomaPagina === "en" ? "Modern fleet" : "Flotilla moderna y cómoda" },
-                    { icon: "⌖", label: idiomaPagina === "en" ? "Regional coverage" : "Cobertura regional" },
-                    { icon: "◇", label: idiomaPagina === "en" ? "Personalized service" : "Atención personalizada" },
-                  ].map((item, index) => (
-                    <div key={index} className="flex flex-col items-center">
-                      <span aria-hidden="true" className="mb-2 text-2xl text-[#b58a35]">{item.icon}</span>
-                      <span className="text-[11px] leading-4 text-neutral-700">{item.label}</span>
-                    </div>
-                  ))}
+              {/* Imagen manual: public/bodas/bloque-02.jpg */}
+              <article className="overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-5">
+                <div className="relative aspect-video overflow-hidden bg-[#e9e2d8]">
+                  <img src="/bodas/bloque-02.jpg" alt="Traslado de invitados desde el aeropuerto" className="absolute inset-0 h-full w-full object-contain" loading="lazy" decoding="async" />
+                  <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">02</span>
                 </div>
-              </div>
+                <div className="p-4 md:p-5">
+                  <span className="mb-2 block text-lg text-[#b58a35]">♧</span>
+                  <h3 className="font-serif text-xl leading-snug text-neutral-900">Traslado del aeropuerto para tus invitados</h3>
+                  <p className="mt-2 text-xs leading-5 text-neutral-600">Recibimos a tus invitados desde su llegada al aeropuerto y coordinamos su traslado hasta el hotel, alojamiento o destino de celebración. Organizamos cada recorrido con atención a los horarios de vuelo, para que comiencen a disfrutar de tu boda desde el primer momento.</p>
+                </div>
+              </article>
+
+              {/* Imagen manual: public/bodas/bloque-03.jpg */}
+              <article className="overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-4">
+                <div className="relative aspect-video overflow-hidden bg-[#e9e2d8]">
+                  <img src="/bodas/bloque-03.jpg" alt="Boda en San Miguel de Allende" className="absolute inset-0 h-full w-full object-contain" loading="lazy" decoding="async" />
+                  <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">03</span>
+                </div>
+                <div className="p-4">
+                  <h3 className="font-serif text-lg leading-snug text-neutral-900">San Miguel de Allende, el escenario de tu historia</h3>
+                  <p className="mt-2 text-xs leading-5 text-neutral-600">Un destino encantador para celebrar el comienzo de una nueva historia.</p>
+                </div>
+              </article>
+
+              {/* Imagen manual: public/bodas/bloque-04.jpg */}
+              <article className="overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-4">
+                <div className="relative aspect-video overflow-hidden bg-[#e9e2d8]">
+                  <img src="/bodas/bloque-04.jpg" alt="Traslado de invitados para una celebración" className="absolute inset-0 h-full w-full object-contain" loading="lazy" decoding="async" />
+                  <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">04</span>
+                </div>
+                <div className="p-4">
+                  <h3 className="font-serif text-lg leading-snug text-neutral-900">Cada momento, cada destino, una experiencia inolvidable</h3>
+                  <p className="mt-2 text-xs leading-5 text-neutral-600">Del aeropuerto al último traslado de la noche, cuidamos cada recorrido.</p>
+                </div>
+              </article>
+
+              {/* Imagen manual: public/bodas/bloque-05.jpg */}
+              <article className="overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-4">
+                <div className="relative aspect-video overflow-hidden bg-[#e9e2d8]">
+                  <img src="/bodas/bloque-05.jpg" alt="Coordinación de transporte para bodas" className="absolute inset-0 h-full w-full object-contain" loading="lazy" decoding="async" />
+                  <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">05</span>
+                </div>
+                <div className="p-4">
+                  <h3 className="font-serif text-lg leading-snug text-neutral-900">Un equipo, muchas rutas y una celebración perfecta</h3>
+                  <p className="mt-2 text-xs leading-5 text-neutral-600">Planificamos unidades, horarios y recorridos de acuerdo con tu evento.</p>
+                </div>
+              </article>
+            </div>
+
+            <div aria-hidden="true" className="mt-5 text-right text-xl text-fuchsia-700/60">
+              ✿ <span className="text-yellow-600">✧</span> ✿
             </div>
           </div>
         </section>
