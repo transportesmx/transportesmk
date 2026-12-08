@@ -1525,7 +1525,7 @@ export default function BodasDestino() {
             width: 100vw;
             max-width: 100vw;
             margin-left: -50vw;
-            height: 165px;
+            height: 225px;
             padding: 0;
             background: transparent;
             display: flex;
@@ -1549,8 +1549,8 @@ export default function BodasDestino() {
           }
           .bodas-sprinter-vehicle {
             display: block;
-            width: clamp(125px, 11.5vw, 170px);
-            height: 145px;
+            width: clamp(200px, 18vw, 250px);
+            height: 205px;
             flex: 0 0 auto;
             object-fit: contain;
             object-position: center;
@@ -1559,7 +1559,7 @@ export default function BodasDestino() {
           }
           @media (max-width: 640px) {
             .bodas-sprinter-band {
-              height: 112px;
+              height: 155px;
               margin-top: 18px;
               margin-bottom: 24px;
             }
@@ -1569,8 +1569,8 @@ export default function BodasDestino() {
               padding-right: 8px;
             }
             .bodas-sprinter-vehicle {
-              width: 128px;
-              height: 105px;
+              width: 180px;
+              height: 145px;
             }
           }
           @media (prefers-reduced-motion: reduce) {
