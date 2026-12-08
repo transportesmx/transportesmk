@@ -657,7 +657,7 @@ export default function BodasDestino() {
         </section>
 
         {/* NUEVA SECCIÓN EDITORIAL — IMAGEN A LA DERECHA. 
-            Imagen lista para insertar: public/bodas/seccion-invitados-imagen.jpg
+            Imagen lista para insertar: public/bodas/seccion-celebracion-invitados.jpg
             El texto definitivo se agregará cuando lo proporciones. */}
         <section className="bg-[#faf8f4] px-4 pb-12 md:px-8 md:pb-16">
           <div className="mx-auto max-w-7xl">
@@ -677,7 +677,7 @@ export default function BodasDestino() {
               </div>
               <div className="relative min-h-[220px] overflow-hidden bg-[#eee5d4] md:min-h-[340px]">
                 <img
-                  src="/bodas/seccion-invitados-imagen.jpg"
+                  src="/bodas/seccion-celebracion-invitados.jpg"
                   alt={idiomaPagina === "en" ? "Wedding guest transportation section image" : "Imagen de la sección de traslado de invitados"}
                   width={1920}
                   height={1080}
