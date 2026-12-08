@@ -623,20 +623,16 @@ export default function BodasDestino() {
             {/* SEGUNDA IMAGEN + TEXTO. Imagen de referencia para colocar después:
                 public/bodas/seccion-historia-imagen.jpg */}
             <div className="mt-8 grid overflow-hidden border border-[#e7ddce] bg-white shadow-sm md:mt-12 md:grid-cols-2">
-              <div
-                className="relative aspect-[16/9] min-h-[220px] bg-gradient-to-br from-[#eee5d4] to-[#faf7f0] md:min-h-[340px]"
-                role="img"
-                aria-label={idiomaPagina === "en" ? "Reserved image beside wedding transportation text" : "Espacio reservado para imagen junto al texto"}
-              >
-                <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center">
-                  <FaImage className="mb-3 text-3xl text-[#b58a35]/70" />
-                  <p className="text-xs font-semibold tracking-[0.15em] text-[#8c6b2d]">
-                    {idiomaPagina === "en" ? "IMAGE PLACEHOLDER" : "ESPACIO PARA IMAGEN"}
-                  </p>
-                  <p className="mt-2 text-xs text-neutral-500">
-                    {idiomaPagina === "en" ? "Replace with your image later" : "Aquí se colocará la imagen posteriormente"}
-                  </p>
-                </div>
+              <div className="relative min-h-[220px] overflow-hidden bg-[#eee5d4] md:min-h-[340px]">
+                <img
+                  src="/bodas/seccion-historia-imagen.jpg"
+                  alt={idiomaPagina === "en" ? "Young newlyweds celebrating with a decorated burro and a traditional mojiganga in a colonial street" : "Novios celebrando con un burrito adornado y una mojiganga en una calle colonial"}
+                  width={1920}
+                  height={1080}
+                  className="absolute inset-0 block h-full min-h-[220px] w-full object-cover md:min-h-[340px]"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div className="flex flex-col justify-center p-7 md:p-12">
                 <p className="mb-3 text-[10px] font-bold tracking-[0.28em] text-[#a77b27]">
