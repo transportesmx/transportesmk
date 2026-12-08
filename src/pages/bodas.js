@@ -751,6 +751,33 @@ export default function BodasDestino() {
           </div>
         </section>
 
+        {/* ANIMACIÓN DE FLOTILLA: Sprinters blancas recorriendo la banda */}
+        <section
+          aria-label={idiomaPagina === "en" ? "White Sprinter vans in motion" : "Sprinters blancas de Transportes MX en movimiento"}
+          className="bodas-sprinter-band relative my-5 overflow-hidden border-y border-[#b58a35]/70 bg-[#1d1d1c] py-5 shadow-inner sm:my-7 md:my-9 md:py-7"
+        >
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e4c36b] to-transparent" />
+          <div className="bodas-sprinter-track" aria-hidden="true">
+            {[0, 1].map((group) => (
+              <div className="bodas-sprinter-group" key={group}>
+                {[0, 1, 2].map((van) => (
+                  <img
+                    key={van}
+                    src="/bodas/sprinter-blanca-animada.svg"
+                    alt=""
+                    width="450"
+                    height="165"
+                    className="bodas-sprinter-vehicle"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ))}
+              </div>
+            ))}
+          </div>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#e4c36b] to-transparent" />
+        </section>
+
         {/* FLOTILLA: fotografía a la izquierda y ficha del vehículo a la derecha */}
         <section className="bg-white px-5 py-16 md:px-10 md:py-20">
           <div className="mx-auto max-w-7xl">
@@ -1487,6 +1514,51 @@ export default function BodasDestino() {
             </aside>
           </>
         )}
+
+        <style jsx global>{`
+          @keyframes bodasSprinterTravel {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+          }
+          .bodas-sprinter-track {
+            display: flex;
+            width: max-content;
+            animation: bodasSprinterTravel 34s linear infinite;
+            will-change: transform;
+          }
+          .bodas-sprinter-group {
+            display: flex;
+            flex: 0 0 auto;
+            align-items: center;
+            gap: clamp(48px, 8vw, 132px);
+            padding-right: clamp(48px, 8vw, 132px);
+          }
+          .bodas-sprinter-vehicle {
+            display: block;
+            width: clamp(250px, 31vw, 430px);
+            height: clamp(100px, 13vw, 170px);
+            flex: 0 0 auto;
+            object-fit: contain;
+            filter: drop-shadow(0 8px 7px rgba(0, 0, 0, .42));
+          }
+          @media (max-width: 640px) {
+            .bodas-sprinter-track { animation-duration: 24s; }
+            .bodas-sprinter-group {
+              gap: 34px;
+              padding-right: 34px;
+            }
+            .bodas-sprinter-vehicle {
+              width: 250px;
+              height: 105px;
+            }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .bodas-sprinter-track {
+              animation: none;
+              transform: none;
+            }
+          }
+        `}</style>
 
         {/* FOOTER DE LA PÁGINA */}
         <footer className="bg-black px-6 py-8 text-center text-sm text-neutral-400">
