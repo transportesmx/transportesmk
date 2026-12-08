@@ -550,6 +550,119 @@ export default function BodasDestino() {
           </div>
         </section>
 
+        {/* NUEVA SECCIÓN EDITORIAL BODAS DESTINO — fotos para insertar manualmente */}
+        <section className="bg-[#faf8f4] px-4 py-12 md:px-8 md:py-16">
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-8 grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
+              <div>
+                <p className="mb-2 text-[10px] font-bold tracking-[0.28em] text-yellow-700">
+                  TRANSPORTES MX · BODAS DESTINO
+                </p>
+                <h2 className="max-w-3xl font-serif text-3xl font-normal leading-tight text-neutral-900 md:text-4xl">
+                  Desde pequeños grupos hasta más de 500 invitados
+                </h2>
+                <p className="mt-3 max-w-2xl text-sm leading-6 text-neutral-600">
+                  Cada celebración merece una logística cuidada, un transporte
+                  cómodo y una experiencia extraordinaria para sus invitados.
+                </p>
+              </div>
+              <div aria-hidden="true" className="hidden select-none text-3xl text-fuchsia-700/70 md:block">
+                ✿ <span className="text-yellow-600">✧</span> ❀
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-12">
+              {/* Imagen manual: public/bodas/bloque-01.jpg */}
+              <article className="group overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-7">
+                <div className="relative flex h-40 items-center justify-center overflow-hidden bg-[#e9e2d8] sm:h-44">
+                  <div className="absolute inset-0 flex flex-col items-center justify-center border-b border-dashed border-[#c8b99f] text-center text-[#9b8056]">
+                    <span className="text-3xl">✧</span>
+                    <span className="mt-1 text-xs font-medium">Insertar fotografía 01</span>
+                    <span className="mt-1 text-[10px]">/public/bodas/bloque-01.jpg</span>
+                  </div>
+                  {/* Sustituye el marcador por: <img src="/bodas/bloque-01.jpg" alt="..." className="absolute inset-0 h-full w-full object-cover" /> */}
+                  <span className="absolute left-3 top-3 z-10 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">01</span>
+                </div>
+                <div className="p-4 md:p-5">
+                  <span className="mb-2 block text-lg text-[#b58a35]">✧</span>
+                  <h3 className="font-serif text-xl leading-snug text-neutral-900">El día más especial merece un transporte extraordinario</h3>
+                  <p className="mt-2 text-xs leading-5 text-neutral-600">Vehículos elegantes y cómodos para acompañar cada momento de tu celebración.</p>
+                </div>
+              </article>
+
+              {/* Imagen manual: public/bodas/bloque-02.jpg */}
+              <article className="overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-5">
+                <div className="relative flex h-40 items-center justify-center bg-[#e9e2d8] sm:h-44">
+                  <div className="flex flex-col items-center text-center text-[#9b8056]">
+                    <span className="text-3xl">♧</span>
+                    <span className="mt-1 text-xs font-medium">Insertar fotografía 02</span>
+                    <span className="mt-1 text-[10px]">/public/bodas/bloque-02.jpg</span>
+                  </div>
+                  {/* Sustituye el marcador por la imagen bloque-02.jpg */}
+                  <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">02</span>
+                </div>
+                <div className="p-4 md:p-5">
+                  <span className="mb-2 block text-lg text-[#b58a35]">♧</span>
+                  <h3 className="font-serif text-xl leading-snug text-neutral-900">Tus invitados, siempre en buenas manos</h3>
+                  <p className="mt-2 text-xs leading-5 text-neutral-600">Coordinación de traslados entre hoteles, ceremonia y recepción.</p>
+                </div>
+              </article>
+
+              {/* Imagen manual: public/bodas/bloque-03.jpg */}
+              <article className="overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-4">
+                <div className="relative flex h-32 items-center justify-center bg-[#e9e2d8] sm:h-36">
+                  <div className="flex flex-col items-center text-center text-[#9b8056]">
+                    <span className="text-2xl">⌖</span>
+                    <span className="mt-1 text-xs font-medium">Insertar fotografía 03</span>
+                    <span className="mt-1 text-[10px]">/public/bodas/bloque-03.jpg</span>
+                  </div>
+                  <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">03</span>
+                </div>
+                <div className="p-4">
+                  <h3 className="font-serif text-lg leading-snug text-neutral-900">San Miguel de Allende, el escenario de tu historia</h3>
+                  <p className="mt-2 text-xs leading-5 text-neutral-600">Un destino encantador para celebrar el comienzo de una nueva historia.</p>
+                </div>
+              </article>
+
+              {/* Imagen manual: public/bodas/bloque-04.jpg */}
+              <article className="overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-4">
+                <div className="relative flex h-32 items-center justify-center bg-[#e9e2d8] sm:h-36">
+                  <div className="flex flex-col items-center text-center text-[#9b8056]">
+                    <span className="text-2xl">↗</span>
+                    <span className="mt-1 text-xs font-medium">Insertar fotografía 04</span>
+                    <span className="mt-1 text-[10px]">/public/bodas/bloque-04.jpg</span>
+                  </div>
+                  <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">04</span>
+                </div>
+                <div className="p-4">
+                  <h3 className="font-serif text-lg leading-snug text-neutral-900">Cada momento, cada destino, una experiencia inolvidable</h3>
+                  <p className="mt-2 text-xs leading-5 text-neutral-600">Del aeropuerto al último traslado de la noche, cuidamos cada recorrido.</p>
+                </div>
+              </article>
+
+              {/* Imagen manual: public/bodas/bloque-05.jpg */}
+              <article className="overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-4">
+                <div className="relative flex h-32 items-center justify-center bg-[#e9e2d8] sm:h-36">
+                  <div className="flex flex-col items-center text-center text-[#9b8056]">
+                    <span className="text-2xl">♧</span>
+                    <span className="mt-1 text-xs font-medium">Insertar fotografía 05</span>
+                    <span className="mt-1 text-[10px]">/public/bodas/bloque-05.jpg</span>
+                  </div>
+                  <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">05</span>
+                </div>
+                <div className="p-4">
+                  <h3 className="font-serif text-lg leading-snug text-neutral-900">Un equipo, muchas rutas y una celebración perfecta</h3>
+                  <p className="mt-2 text-xs leading-5 text-neutral-600">Planificamos unidades, horarios y recorridos de acuerdo con tu evento.</p>
+                </div>
+              </article>
+            </div>
+
+            <div aria-hidden="true" className="mt-5 text-right text-xl text-fuchsia-700/60">
+              ✿ <span className="text-yellow-600">✧</span> ✿
+            </div>
+          </div>
+        </section>
+
         {/* FLOTILLA: fotografía a la izquierda y ficha del vehículo a la derecha */}
         <section className="bg-white px-5 py-16 md:px-10 md:py-20">
           <div className="mx-auto max-w-7xl">
