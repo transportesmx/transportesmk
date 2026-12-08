@@ -17,9 +17,6 @@ import {
   FaChevronRight,
   FaImage,
   FaSuitcase,
-  FaGem,
-  FaHeart,
-  FaStar,
   FaHandshake,
 } from "react-icons/fa";
 import { AppContext } from "@/Context/AppContext";
@@ -607,7 +604,7 @@ export default function BodasDestino() {
         {/* BANDA: ASÍ ORGANIZAMOS SU TRANSPORTE. Sección independiente con separación del hero. */}
         <section
           aria-label={idiomaPagina === "en" ? "How we organize your transportation" : "Así organizamos su transporte"}
-          className="bg-[#faf8f4] px-4 py-8 md:px-8 md:py-12"
+          className="bg-white px-4 py-8 md:px-8 md:py-12"
         >
           <div className="mx-auto max-w-7xl">
             <div className="grid items-center gap-7 border-y-[5px] border-[#f5f1e9] bg-[#242322] px-5 py-7 text-white shadow-sm sm:px-8 md:grid-cols-[minmax(230px,0.9fr)_2.7fr] md:gap-8 md:px-10 md:py-8">
@@ -670,12 +667,12 @@ export default function BodasDestino() {
           </div>
         </section>
 
-        <section className="bg-[#faf8f4] px-4 pb-12 md:px-8 md:pb-16">
+        <section className="bg-white px-4 pb-12 md:px-8 md:pb-16">
           <div className="mx-auto max-w-7xl">
             {/* SEGUNDA IMAGEN + TEXTO. Imagen de referencia para colocar después:
                 public/bodas/seccion-historia-imagen.jpg */}
             <div className="mt-8 grid overflow-hidden border border-[#e7ddce] bg-white shadow-sm md:mt-12 md:grid-cols-2">
-              <div className="relative min-h-[220px] overflow-hidden bg-[#eee5d4] md:min-h-[340px]">
+              <div className="relative min-h-[220px] overflow-hidden bg-white md:min-h-[340px]">
                 <img
                   src="/bodas/seccion-historia-imagen.jpg"
                   alt={idiomaPagina === "en" ? "Young newlyweds celebrating with a decorated burro and a traditional mojiganga in a colonial street" : "Novios celebrando con un burrito adornado y una mojiganga en una calle colonial"}
@@ -706,7 +703,7 @@ export default function BodasDestino() {
         {/* NUEVA SECCIÓN EDITORIAL — IMAGEN A LA DERECHA. 
             Imagen lista para insertar: public/bodas/seccion-celebracion-invitados.jpg
             El texto definitivo se agregará cuando lo proporciones. */}
-        <section className="bg-[#faf8f4] px-4 pb-12 md:px-8 md:pb-16">
+        <section className="bg-white px-4 pb-12 md:px-8 md:pb-16">
           <div className="mx-auto max-w-7xl">
             <div className="mt-8 grid overflow-hidden border border-[#e7ddce] bg-white shadow-sm md:mt-12 md:grid-cols-2">
               <div className="flex flex-col justify-center p-7 md:p-12">
@@ -722,7 +719,7 @@ export default function BodasDestino() {
                     : "Cada boda merece una logística a la altura de su historia. En Transportes MX coordinamos el traslado de invitados, familiares y seres queridos con unidades cómodas, atención personalizada y recorridos organizados, para que cada llegada y cada regreso formen parte de una celebración inolvidable."}
                 </p>
               </div>
-              <div className="relative min-h-[220px] overflow-hidden bg-[#eee5d4] md:min-h-[340px]">
+              <div className="relative min-h-[220px] overflow-hidden bg-white md:min-h-[340px]">
                 <img
                   src="/bodas/seccion-celebracion-invitados.jpg"
                   alt={idiomaPagina === "en" ? "Wedding guest transportation section image" : "Imagen de la sección de traslado de invitados"}
@@ -740,7 +737,7 @@ export default function BodasDestino() {
 
 
         {/* NUEVA SECCIÓN EDITORIAL BODAS DESTINO — fotos para insertar manualmente */}
-        <section className="bg-[#faf8f4] px-4 py-12 md:px-8 md:py-16">
+        <section className="bg-white px-4 py-12 md:px-8 md:py-16">
           <div className="mx-auto max-w-7xl">
             <div className="mb-8 grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
               <div>
@@ -755,22 +752,16 @@ export default function BodasDestino() {
                   cómodo y una experiencia extraordinaria para sus invitados.
                 </p>
               </div>
-              <div aria-hidden="true" className="hidden items-center gap-3 text-2xl text-[#b58a35] md:flex">
-                <FaGem className="opacity-75" />
-                <FaHeart className="text-[#b58a35]" />
-                <FaStar className="opacity-75" />
-              </div>
             </div>
 
             <div className="grid grid-cols-1 items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-12">
               {/* Imagen manual: public/bodas/bloque-01.jpg */}
               <article className="group overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-7">
-                <div className="relative aspect-video overflow-hidden bg-[#e9e2d8]">
+                <div className="relative aspect-video overflow-hidden bg-white">
                   <img src="/bodas/bloque-01.jpg" alt="Transporte para bodas destino" className="absolute inset-0 h-full w-full object-contain" loading="lazy" decoding="async" />
                   <span className="absolute left-3 top-3 z-10 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">01</span>
                 </div>
                 <div className="p-4 md:p-5">
-                  <span aria-hidden="true" className="mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-[#e4d2aa] bg-[#fbf6eb] text-[#a77b27] shadow-sm"><FaGem /></span>
                   <h3 className="font-serif text-xl leading-snug text-neutral-900">El día más especial merece un transporte extraordinario</h3>
                   <p className="mt-2 text-xs leading-5 text-neutral-600">Vehículos elegantes y cómodos para acompañar cada momento de tu celebración.</p>
                 </div>
@@ -778,12 +769,11 @@ export default function BodasDestino() {
 
               {/* Imagen manual: public/bodas/bloque-02.jpg */}
               <article className="overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-5">
-                <div className="relative aspect-video overflow-hidden bg-[#e9e2d8]">
+                <div className="relative aspect-video overflow-hidden bg-white">
                   <img src="/bodas/bloque-02.jpg" alt="Traslado de invitados desde el aeropuerto" className="absolute inset-0 h-full w-full object-contain" loading="lazy" decoding="async" />
                   <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">02</span>
                 </div>
                 <div className="p-4 md:p-5">
-                  <span aria-hidden="true" className="mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-[#e4d2aa] bg-[#fbf6eb] text-[#a77b27] shadow-sm"><FaPlane /></span>
                   <h3 className="font-serif text-xl leading-snug text-neutral-900">Traslado del aeropuerto para tus invitados</h3>
                   <p className="mt-2 text-xs leading-5 text-neutral-600">Recibimos a tus invitados desde su llegada al aeropuerto y coordinamos su traslado hasta el hotel, alojamiento o destino de celebración. Organizamos cada recorrido con atención a los horarios de vuelo, para que comiencen a disfrutar de tu boda desde el primer momento.</p>
                 </div>
@@ -791,7 +781,7 @@ export default function BodasDestino() {
 
               {/* Imagen manual: public/bodas/bloque-03.jpg */}
               <article className="overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-4">
-                <div className="relative aspect-video overflow-hidden bg-[#e9e2d8]">
+                <div className="relative aspect-video overflow-hidden bg-white">
                   <img src="/bodas/bloque-03.jpg" alt="Boda en San Miguel de Allende" className="absolute inset-0 h-full w-full object-contain" loading="lazy" decoding="async" />
                   <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">03</span>
                 </div>
@@ -803,7 +793,7 @@ export default function BodasDestino() {
 
               {/* Imagen manual: public/bodas/bloque-04.jpg */}
               <article className="overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-4">
-                <div className="relative aspect-video overflow-hidden bg-[#e9e2d8]">
+                <div className="relative aspect-video overflow-hidden bg-white">
                   <img src="/bodas/bloque-04.jpg" alt="Traslado de invitados para una celebración" className="absolute inset-0 h-full w-full object-contain" loading="lazy" decoding="async" />
                   <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">04</span>
                 </div>
@@ -815,7 +805,7 @@ export default function BodasDestino() {
 
               {/* Imagen manual: public/bodas/bloque-05.jpg */}
               <article className="overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-4">
-                <div className="relative aspect-video overflow-hidden bg-[#e9e2d8]">
+                <div className="relative aspect-video overflow-hidden bg-white">
                   <img src="/bodas/bloque-05.jpg" alt="Coordinación de transporte para bodas" className="absolute inset-0 h-full w-full object-contain" loading="lazy" decoding="async" />
                   <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">05</span>
                 </div>
@@ -825,19 +815,13 @@ export default function BodasDestino() {
                 </div>
               </article>
             </div>
-
-            <div aria-hidden="true" className="mt-5 flex justify-end gap-3 text-lg text-[#b58a35]/75">
-              <FaGem />
-              <FaHeart />
-              <FaGem />
-            </div>
           </div>
         </section>
 
         {/* ANIMACIÓN DE FLOTILLA: Sprinters blancas recorriendo la banda */}
         <section
           aria-label={idiomaPagina === "en" ? "White Sprinter vans in motion" : "Sprinters blancas de Transportes MX en movimiento"}
-          className="bodas-sprinter-band relative my-5 overflow-hidden bg-transparent sm:my-7 md:my-9"
+          className="bodas-sprinter-band relative my-2 overflow-hidden bg-transparent sm:my-3 md:my-4"
         >
           <div className="bodas-sprinter-track" aria-hidden="true">
             {[0, 1].map((group) => (
@@ -860,7 +844,7 @@ export default function BodasDestino() {
         </section>
 
         {/* FLOTILLA: fotografía a la izquierda y ficha del vehículo a la derecha */}
-        <section className="bg-white px-5 py-16 md:px-10 md:py-20">
+        <section className="bg-white px-5 pt-6 pb-12 md:px-10 md:pt-8 md:pb-16">
           <div className="mx-auto max-w-7xl">
             <div className="mb-10 text-center">
               <p className="mb-3 text-xs font-semibold tracking-[0.28em] text-yellow-600">
@@ -1256,43 +1240,7 @@ export default function BodasDestino() {
           )}
         </section>
 
-        {/* SERVICIOS */}
-        <section className="mx-auto max-w-7xl px-6 py-20 md:px-12">
-          <div className="mx-auto mb-14 max-w-3xl text-center">
-            <p className="mb-3 text-sm tracking-[0.25em] text-yellow-600">
-              TRANSPORTES MX
-            </p>
-
-            <h2 className="text-3xl font-light md:text-4xl">
-              {t.serviciosTitulo}
-            </h2>
-
-            <p className="mt-5 text-neutral-600">
-              {t.serviciosSub}
-            </p>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {t.servicios.map((servicio, index) => (
-              <article
-                key={index}
-                className="group border border-neutral-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-yellow-500 hover:shadow-xl"
-              >
-                <div aria-hidden="true" className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl border border-[#e4d2aa] bg-gradient-to-br from-[#fffdf8] to-[#f5ead3] text-2xl text-[#a77b27] shadow-sm transition duration-300 group-hover:shadow-md">
-                  {iconos[servicio.icono]}
-                </div>
-
-                <h3 className="mb-3 text-xl font-semibold">
-                  {servicio.titulo}
-                </h3>
-
-                <p className="leading-7 text-neutral-600">
-                  {servicio.texto}
-                </p>
-              </article>
-            ))}
-          </div>
-        </section>
+        {/* Tarjetas SERVICIOS eliminadas a petición; el resto del contenido se conserva. */}
 
         {/* WEDDING PLANNERS */}
         <section className="bg-neutral-950 px-6 py-20 text-white md:px-12">
@@ -1608,7 +1556,7 @@ export default function BodasDestino() {
             width: 100%;
             max-width: 100%;
             margin-left: 0;
-            height: 250px;
+            height: 145px;
             padding: 0;
             background: transparent;
             display: flex;
@@ -1633,7 +1581,7 @@ export default function BodasDestino() {
           .bodas-sprinter-vehicle {
             display: block;
             width: clamp(225px, 18vw, 250px);
-            height: 220px;
+            height: 150px;
             flex: 0 0 auto;
             margin-right: -48px;
             object-fit: contain;
@@ -1643,9 +1591,9 @@ export default function BodasDestino() {
           }
           @media (max-width: 640px) {
             .bodas-sprinter-band {
-              height: 175px;
-              margin-top: 18px;
-              margin-bottom: 24px;
+              height: 125px;
+              margin-top: 8px;
+              margin-bottom: 12px;
             }
             .bodas-sprinter-track { animation-duration: 30s; }
             .bodas-sprinter-group {
@@ -1654,7 +1602,7 @@ export default function BodasDestino() {
             }
             .bodas-sprinter-vehicle {
               width: 205px;
-              height: 155px;
+              height: 120px;
               margin-right: -42px;
             }
           }
