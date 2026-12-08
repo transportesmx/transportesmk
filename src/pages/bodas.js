@@ -5,6 +5,9 @@ import {
   FaWhatsapp,
   FaEnvelope,
   FaCalendarAlt,
+  FaClipboardList,
+  FaBus,
+  FaGlassCheers,
   FaUsers,
   FaCar,
   FaPlane,
@@ -554,9 +557,72 @@ export default function BodasDestino() {
           </div>
         </section>
 
+        {/* BANDA: ASÍ ORGANIZAMOS SU TRANSPORTE. Sección independiente con separación del hero. */}
+        <section
+          aria-label={idiomaPagina === "en" ? "How we organize your transportation" : "Así organizamos su transporte"}
+          className="bg-[#faf8f4] px-4 py-8 md:px-8 md:py-12"
+        >
+          <div className="mx-auto max-w-7xl">
+            <div className="grid items-center gap-7 border-y-[5px] border-[#f5f1e9] bg-[#242322] px-5 py-7 text-white shadow-sm sm:px-8 md:grid-cols-[minmax(230px,0.9fr)_2.7fr] md:gap-8 md:px-10 md:py-8">
+              <div className="relative md:border-r-2 md:border-[#b58a35] md:pr-8">
+                <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.24em] text-[#e4c36b] sm:text-xs">
+                  {idiomaPagina === "en" ? "THIS IS HOW WE ORGANIZE YOUR TRANSPORT" : "ASÍ ORGANIZAMOS SU TRANSPORTE"}
+                </p>
+                <h2 className="font-serif text-2xl leading-tight text-white sm:text-3xl">
+                  {idiomaPagina === "en" ? "A simple process, without complications" : "Un proceso simple y sin complicaciones"}
+                </h2>
+              </div>
 
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+                {[
+                  {
+                    icon: <FaClipboardList />,
+                    title: idiomaPagina === "en" ? "Request your quote" : "Solicite su cotización",
+                    description: idiomaPagina === "en" ? "Tell us your event date and the transportation details you need." : "Cuéntenos la fecha y los detalles de transporte de su evento.",
+                  },
+                  {
+                    icon: <FaCalendarAlt />,
+                    title: idiomaPagina === "en" ? "Share the details" : "Comparta los detalles",
+                    description: idiomaPagina === "en" ? "Date, venue, guest count and the services you require." : "Fecha, venue, número de invitados y servicios requeridos.",
+                  },
+                  {
+                    icon: <FaBus />,
+                    title: idiomaPagina === "en" ? "We coordinate logistics" : "Coordinamos su logística",
+                    description: idiomaPagina === "en" ? "We assign vehicles, routes and schedules to your needs." : "Asignamos unidades, rutas y horarios según sus necesidades.",
+                  },
+                  {
+                    icon: <FaGlassCheers />,
+                    title: idiomaPagina === "en" ? "Enjoy your wedding" : "Disfrute su boda",
+                    description: idiomaPagina === "en" ? "We handle the transportation so you can focus on celebrating." : "Nos ocupamos del transporte para que usted se concentre en celebrar.",
+                  },
+                ].map((paso, index) => (
+                  <div key={index} className="relative flex flex-col items-center text-center">
+                    <div className="mb-2 flex w-full items-center justify-center gap-3 sm:justify-start lg:justify-center">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#d6ad4c] font-serif text-lg font-bold text-[#252321] shadow-sm">
+                        {index + 1}
+                      </span>
+                      <span className="text-2xl text-white sm:text-[28px]" aria-hidden="true">
+                        {paso.icon}
+                      </span>
+                    </div>
+                    <h3 className="max-w-[190px] text-sm font-semibold leading-tight text-white sm:text-base">
+                      {paso.title}
+                    </h3>
+                    <p className="mt-2 max-w-[220px] text-xs leading-5 text-[#e6e2dc] sm:text-[13px]">
+                      {paso.description}
+                    </p>
+                    {index < 3 && (
+                      <span className="absolute -right-2 top-3 hidden -translate-y-1/2 text-xl text-[#d6ad4c] lg:block" aria-hidden="true">
+                        <FaChevronRight />
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
 
- 
         <section className="bg-[#faf8f4] px-4 pb-12 md:px-8 md:pb-16">
           <div className="mx-auto max-w-7xl">
             {/* SEGUNDA IMAGEN + TEXTO. Imagen de referencia para colocar después:
