@@ -19,6 +19,8 @@ const Navbar = () => {
 
   const menuRef = useRef(null);
   const buttonRef = useRef(null);
+  const desktopServicesDropdownRef = useRef(null);
+  const mobileServicesDropdownRef = useRef(null);
 
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? "hidden" : "unset";
@@ -48,6 +50,36 @@ const Navbar = () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [isMenuOpen]);
+
+  // Cierra el desplegable de Servicios al hacer clic fuera o pulsar Escape.
+  useEffect(() => {
+    if (!isDropdownOpen) return;
+
+    const handleServicesClickOutside = (event) => {
+      const clickedInsideDesktop =
+        desktopServicesDropdownRef.current?.contains(event.target);
+      const clickedInsideMobile =
+        mobileServicesDropdownRef.current?.contains(event.target);
+
+      if (!clickedInsideDesktop && !clickedInsideMobile) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    const handleServicesEscape = (event) => {
+      if (event.key === "Escape") {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleServicesClickOutside);
+    document.addEventListener("keydown", handleServicesEscape);
+
+    return () => {
+      document.removeEventListener("mousedown", handleServicesClickOutside);
+      document.removeEventListener("keydown", handleServicesEscape);
+    };
+  }, [isDropdownOpen]);
 
   const handleCotizar = () => {
     const phoneNumber = "524151393219";
@@ -82,10 +114,10 @@ const Navbar = () => {
             {traduccion.navbar.about}
           </a>
 
-          <div className="relative">
+          <div className="relative" ref={desktopServicesDropdownRef}>
             <button
               type="button"
-              onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+              onClick={() => setIsDropdownOpen((open) => !open)}
               className="flex items-center hover:text-blue-500 transition"
             >
               {traduccion.navbar.services}
@@ -94,15 +126,15 @@ const Navbar = () => {
 
             {isDropdownOpen && (
               <div className="absolute top-8 left-0 bg-black shadow-md rounded-lg w-40 py-2">
-                <a href="/#Aeropuerto" className="block px-4 py-2 hover:bg-gray-600">
+                <a href="/#Aeropuerto" onClick={() => setIsDropdownOpen(false)} className="block px-4 py-2 hover:bg-gray-600">
                   {traduccion.navbar.airport_transfer}
                 </a>
 
-                <a href="/bodas" className="block px-4 py-2 hover:bg-gray-600">
+                <a href="/bodas" onClick={() => setIsDropdownOpen(false)} className="block px-4 py-2 hover:bg-gray-600">
                   {traduccion.navbar.wedding_transport}
                 </a>
 
-                <a href="/#Chofer" className="block px-4 py-2 hover:bg-gray-600">
+                <a href="/#Chofer" onClick={() => setIsDropdownOpen(false)} className="block px-4 py-2 hover:bg-gray-600">
                   {traduccion.navbar.private_driver}
                 </a>
               </div>
@@ -254,10 +286,10 @@ const Navbar = () => {
             {traduccion.navbar.about}
           </a>
 
-          <div className="relative">
+          <div className="relative" ref={mobileServicesDropdownRef}>
             <button
               type="button"
-              onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+              onClick={() => setIsDropdownOpen((open) => !open)}
               className="flex w-full px-4 py-2 justify-between hover:bg-gray-600"
               aria-expanded={isDropdownOpen}
             >
