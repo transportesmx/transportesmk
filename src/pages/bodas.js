@@ -36,6 +36,7 @@ export default function BodasDestino() {
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
   const [metodo, setMetodo] = useState("whatsapp");
   const [fotosVehiculos, setFotosVehiculos] = useState([0, 0, 0]);
+  const [fotosNoDisponibles, setFotosNoDisponibles] = useState({});
   const [fotoGaleriaActiva, setFotoGaleriaActiva] = useState(0);
   const [fotoGaleriaAmpliada, setFotoGaleriaAmpliada] = useState(false);
   const [galeriaDeslizamiento, setGaleriaDeslizamiento] = useState(0);
@@ -568,46 +569,56 @@ export default function BodasDestino() {
               {flotilla.map((vehiculo, indice) => (
                 <article
                   key={vehiculo.nombre}
-                  className="flex min-w-0 flex-row overflow-hidden border border-neutral-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-yellow-500 hover:shadow-lg"
+                  className="flex min-w-0 flex-row overflow-hidden border border-neutral-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-yellow-500 hover:shadow-lg min-h-[360px]"
                 >
                   {/* Fotografías reales del vehículo; se ajustan completas al marco. */}
-                  <div className="relative flex w-[52%] min-w-0 flex-col justify-between border-r border-neutral-200 bg-neutral-50 p-1.5 sm:p-2">
-                    <div className="relative flex min-h-[340px] flex-1 w-full items-stretch overflow-hidden bg-neutral-100 sm:min-h-[380px]">
-                      <img
-                        src={fotosFlotilla[indice][fotosVehiculos[indice]]}
-                        alt={`${vehiculo.nombre} — fotografía ${fotosVehiculos[indice] + 1}`}
-                        className="absolute inset-0 h-full w-full object-contain object-center"
-                        loading="lazy"
-                        data-ruta-original={fotosFlotilla[indice][fotosVehiculos[indice]]}
-                        data-intento-foto="0"
-                        onError={(e) => {
-                          const imagen = e.currentTarget;
-                          const rutaOriginal = imagen.dataset.rutaOriginal || imagen.src;
-                          const intentoActual = Number(imagen.dataset.intentoFoto || "0");
-                          const rutasAlternativas = variantesRutaFoto(rutaOriginal);
+                  <div className="relative flex w-[52%] min-w-0 flex-col border-r border-neutral-200 bg-neutral-50 p-1.5 sm:p-2 min-h-[360px]">
+                    <div className="relative flex-1 min-h-[260px] w-full overflow-hidden bg-neutral-100">
+                      {(() => {
+                        const rutaFotoActual = fotosFlotilla[indice][fotosVehiculos[indice]];
+                        const claveFoto = `${indice}:${rutaFotoActual}`;
+                        const fotoNoDisponible = Boolean(fotosNoDisponibles[claveFoto]);
+                        return (
+                          <>
+                            <img
+                              key={rutaFotoActual}
+                              src={rutaFotoActual}
+                              alt={`${vehiculo.nombre} — fotografía ${fotosVehiculos[indice] + 1}`}
+                              className={`absolute inset-0 block h-full w-full object-cover object-center ${fotoNoDisponible ? "hidden" : ""}`}
+                              loading="lazy"
+                              data-ruta-original={rutaFotoActual}
+                              data-intento-foto="0"
+                              onError={(e) => {
+                                const imagen = e.currentTarget;
+                                const rutaOriginal = imagen.dataset.rutaOriginal || rutaFotoActual;
+                                const intentoActual = Number(imagen.dataset.intentoFoto || "0");
+                                const rutasAlternativas = variantesRutaFoto(rutaOriginal);
 
-                          if (intentoActual + 1 < rutasAlternativas.length) {
-                            imagen.dataset.intentoFoto = String(intentoActual + 1);
-                            // Evita que el navegador reutilice una respuesta fallida en caché.
-                            imagen.src = `${rutasAlternativas[intentoActual + 1]}?img-retry=${intentoActual + 1}`;
-                            return;
-                          }
+                                if (intentoActual + 1 < rutasAlternativas.length) {
+                                  imagen.dataset.intentoFoto = String(intentoActual + 1);
+                                  imagen.src = `${rutasAlternativas[intentoActual + 1]}?img-retry=${intentoActual + 1}`;
+                                  return;
+                                }
 
-                          imagen.onerror = null;
-                          imagen.style.display = "none";
-                          const fallback = imagen.parentElement?.querySelector("[data-photo-fallback]");
-                          if (fallback) fallback.classList.remove("hidden");
-                        }}
-                      />
-                      <div
-                        data-photo-fallback
-                        className="absolute inset-0 hidden flex-col items-center justify-center bg-neutral-50 text-center"
-                      >
+                                imagen.onerror = null;
+                                setFotosNoDisponibles((actuales) => ({
+                                  ...actuales,
+                                  [claveFoto]: true,
+                                }));
+                              }}
+                            />
+                            <div
+                              data-photo-fallback
+                              className={`absolute inset-0 flex-col items-center justify-center bg-neutral-50 text-center ${fotoNoDisponible ? "flex" : "hidden"}`}
+                            >
                         <FaImage className="mb-2 text-2xl text-neutral-300 sm:text-3xl" />
                         <span className="text-xs sm:text-sm text-neutral-500">
                           {idiomaPagina === "en" ? "Photo unavailable" : "Foto no disponible"}
                         </span>
                       </div>
+                          </>
+                        );
+                      })()}
                     </div>
                     <div className="mt-2 flex items-center justify-between gap-1">
                       <button
