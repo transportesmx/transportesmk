@@ -14,6 +14,10 @@ import {
   FaChevronRight,
   FaImage,
   FaSuitcase,
+  FaGem,
+  FaHeart,
+  FaStar,
+  FaHandshake,
 } from "react-icons/fa";
 import { AppContext } from "@/Context/AppContext";
 
@@ -505,7 +509,7 @@ export default function BodasDestino() {
           <div
             className="absolute inset-0 bg-cover bg-center opacity-60"
             style={{
-              backgroundImage: "url('/assets/images/bodas.png')",
+              backgroundImage: "url('/bodas/banner-01-portada.jpg')",
             }}
           />
 
@@ -550,6 +554,20 @@ export default function BodasDestino() {
           </div>
         </section>
 
+        {/* Imagen inferior única, debajo del banner principal.
+            Archivo: public/bodas/banner-02-imagen-inferior.jpg */}
+        <section className="bg-[#faf8f4] px-4 py-5 md:px-8 md:py-8" aria-label={idiomaPagina === "en" ? "Wedding transportation image" : "Imagen de transporte para bodas"}>
+          <div className="mx-auto max-w-7xl overflow-hidden rounded-sm border border-[#e7ddce] bg-white">
+            <img
+              src="/bodas/banner-02-imagen-inferior.jpg"
+              alt={idiomaPagina === "en" ? "Destination wedding transportation and guest transfers" : "Transporte para bodas destino y traslado de invitados"}
+              className="block h-auto max-h-[680px] w-full object-contain"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </section>
+
         {/* NUEVA SECCIÓN EDITORIAL BODAS DESTINO — fotos para insertar manualmente */}
         <section className="bg-[#faf8f4] px-4 py-12 md:px-8 md:py-16">
           <div className="mx-auto max-w-7xl">
@@ -566,8 +584,10 @@ export default function BodasDestino() {
                   cómodo y una experiencia extraordinaria para sus invitados.
                 </p>
               </div>
-              <div aria-hidden="true" className="hidden select-none text-3xl text-fuchsia-700/70 md:block">
-                ✿ <span className="text-yellow-600">✧</span> ❀
+              <div aria-hidden="true" className="hidden items-center gap-3 text-2xl text-[#b58a35] md:flex">
+                <FaGem className="opacity-75" />
+                <FaHeart className="text-[#b58a35]" />
+                <FaStar className="opacity-75" />
               </div>
             </div>
 
@@ -579,7 +599,7 @@ export default function BodasDestino() {
                   <span className="absolute left-3 top-3 z-10 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">01</span>
                 </div>
                 <div className="p-4 md:p-5">
-                  <span className="mb-2 block text-lg text-[#b58a35]">✧</span>
+                  <span aria-hidden="true" className="mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-[#e4d2aa] bg-[#fbf6eb] text-[#a77b27] shadow-sm"><FaGem /></span>
                   <h3 className="font-serif text-xl leading-snug text-neutral-900">El día más especial merece un transporte extraordinario</h3>
                   <p className="mt-2 text-xs leading-5 text-neutral-600">Vehículos elegantes y cómodos para acompañar cada momento de tu celebración.</p>
                 </div>
@@ -592,7 +612,7 @@ export default function BodasDestino() {
                   <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">02</span>
                 </div>
                 <div className="p-4 md:p-5">
-                  <span className="mb-2 block text-lg text-[#b58a35]">♧</span>
+                  <span aria-hidden="true" className="mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-[#e4d2aa] bg-[#fbf6eb] text-[#a77b27] shadow-sm"><FaPlane /></span>
                   <h3 className="font-serif text-xl leading-snug text-neutral-900">Traslado del aeropuerto para tus invitados</h3>
                   <p className="mt-2 text-xs leading-5 text-neutral-600">Recibimos a tus invitados desde su llegada al aeropuerto y coordinamos su traslado hasta el hotel, alojamiento o destino de celebración. Organizamos cada recorrido con atención a los horarios de vuelo, para que comiencen a disfrutar de tu boda desde el primer momento.</p>
                 </div>
@@ -635,8 +655,10 @@ export default function BodasDestino() {
               </article>
             </div>
 
-            <div aria-hidden="true" className="mt-5 text-right text-xl text-fuchsia-700/60">
-              ✿ <span className="text-yellow-600">✧</span> ✿
+            <div aria-hidden="true" className="mt-5 flex justify-end gap-3 text-lg text-[#b58a35]/75">
+              <FaGem />
+              <FaHeart />
+              <FaGem />
             </div>
           </div>
         </section>
@@ -1058,9 +1080,9 @@ export default function BodasDestino() {
             {t.servicios.map((servicio, index) => (
               <article
                 key={index}
-                className="border border-neutral-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-yellow-500 hover:shadow-xl"
+                className="group border border-neutral-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-yellow-500 hover:shadow-xl"
               >
-                <div className="mb-6 text-3xl text-yellow-600">
+                <div aria-hidden="true" className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl border border-[#e4d2aa] bg-gradient-to-br from-[#fffdf8] to-[#f5ead3] text-2xl text-[#a77b27] shadow-sm transition duration-300 group-hover:shadow-md">
                   {iconos[servicio.icono]}
                 </div>
 
