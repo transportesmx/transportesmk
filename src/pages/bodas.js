@@ -336,16 +336,15 @@ export default function BodasDestino() {
   // Rutas de fotografías. En Next.js, todo lo que está en /public
   // se solicita desde la raíz del sitio; por eso NO se incluye "public".
   // Las imágenes de Suburban se mantienen aisladas de Hiace y Sprinter.
+  // Cada vehículo muestra únicamente 2 fotografías: exterior (1) e interior (2).
+  // Coloca estos archivos dentro de public/vehiculos con estos nombres exactos:
+  // suburban-01.jpg, suburban-02.jpg
+  // toyota-hiace-01.jpg, toyota-hiace-02.jpg
+  // sprinter-01.jpg, sprinter-02.jpg
   const fotosFlotilla = [
-    [
-      "/vehiculos/suburban-01.jpg",
-      "/vehiculos/suburban-02.jpg",
-      "/vehiculos/suburban-03.jpg",
-      "/vehiculos/suburban-04.png",
-      "/vehiculos/suburban-05.jpg",
-    ],
-    ["/hiace.png"],
-    ["/sprinter.png"],
+    ["/vehiculos/suburban-01.jpg", "/vehiculos/suburban-02.jpg"],
+    ["/vehiculos/toyota-hiace-01.jpg", "/vehiculos/toyota-hiace-02.jpg"],
+    ["/vehiculos/sprinter-01.jpg", "/vehiculos/sprinter-02.jpg"],
   ];
 
   // Si una fotografía tiene extensión distinta en el repositorio,
@@ -577,7 +576,7 @@ export default function BodasDestino() {
                       <img
                         src={fotosFlotilla[indice][fotosVehiculos[indice]]}
                         alt={`${vehiculo.nombre} — fotografía ${fotosVehiculos[indice] + 1}`}
-                        className="absolute inset-0 h-full w-full object-cover object-center"
+                        className="absolute inset-0 h-full w-full object-contain object-center"
                         loading="lazy"
                         data-ruta-original={fotosFlotilla[indice][fotosVehiculos[indice]]}
                         data-intento-foto="0"
@@ -605,7 +604,7 @@ export default function BodasDestino() {
                         className="absolute inset-0 hidden flex-col items-center justify-center bg-neutral-50 text-center"
                       >
                         <FaImage className="mb-2 text-2xl text-neutral-300 sm:text-3xl" />
-                        <span className="text-[10px] text-neutral-400">
+                        <span className="text-xs sm:text-sm text-neutral-500">
                           {idiomaPagina === "en" ? "Photo unavailable" : "Foto no disponible"}
                         </span>
                       </div>
@@ -615,18 +614,18 @@ export default function BodasDestino() {
                         type="button"
                         onClick={() => cambiarFotoVehiculo(indice, -1)}
                         aria-label={idiomaPagina === "en" ? "Previous photo" : "Foto anterior"}
-                        className="flex h-7 w-7 shrink-0 items-center justify-center border border-neutral-300 bg-white text-neutral-700 transition hover:border-yellow-500 hover:bg-yellow-500 hover:text-black"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center border border-neutral-300 bg-white text-neutral-800 transition hover:border-yellow-500 hover:bg-yellow-500 hover:text-black"
                       >
                         <FaChevronLeft className="text-xs" />
                       </button>
-                      <span className="whitespace-nowrap text-[9px] text-neutral-400 sm:text-[10px]">
+                      <span className="whitespace-nowrap text-xs font-medium text-neutral-600 sm:text-sm">
                         {fotosVehiculos[indice] + 1} / {fotosFlotilla[indice].length}
                       </span>
                       <button
                         type="button"
                         onClick={() => cambiarFotoVehiculo(indice, 1)}
                         aria-label={idiomaPagina === "en" ? "Next photo" : "Foto siguiente"}
-                        className="flex h-7 w-7 shrink-0 items-center justify-center border border-neutral-300 bg-white text-neutral-700 transition hover:border-yellow-500 hover:bg-yellow-500 hover:text-black"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center border border-neutral-300 bg-white text-neutral-800 transition hover:border-yellow-500 hover:bg-yellow-500 hover:text-black"
                       >
                         <FaChevronRight className="text-xs" />
                       </button>
@@ -635,31 +634,25 @@ export default function BodasDestino() {
 
                   {/* La información permanece a la derecha de la fotografía */}
                   <div className="flex min-w-0 flex-1 flex-col justify-center p-3 sm:p-4">
-                    <h3 className="break-words text-sm font-semibold leading-snug text-neutral-900 sm:text-base">
+                    <h3 className="break-words text-base font-semibold leading-snug text-neutral-900 sm:text-lg lg:text-xl">
                       {vehiculo.nombre}
                     </h3>
-                    <p className="mt-2 flex items-center gap-1.5 text-[11px] font-semibold text-yellow-700 sm:text-xs">
+                    <p className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-yellow-700 sm:text-base">
                       <FaUsers className="shrink-0" />
                       {vehiculo.capacidad}
                     </p>
-                    <p className="mt-3 text-[11px] leading-5 text-neutral-600 sm:text-xs sm:leading-5">
+                    <p className="mt-3 text-sm leading-6 text-neutral-700 sm:text-base sm:leading-7">
                       {vehiculo.descripcion}
                     </p>
                     <ul className="mt-3 space-y-1.5">
                       {vehiculo.detalles.map((detalle) => (
-                        <li key={detalle} className="flex items-start gap-1.5 text-[10px] leading-4 text-neutral-700 sm:text-xs">
+                        <li key={detalle} className="flex items-start gap-2 text-sm leading-5 text-neutral-800 sm:text-base sm:leading-6">
                           <FaCheckCircle className="mt-0.5 shrink-0 text-yellow-600" />
                           <span>{detalle}</span>
                         </li>
                       ))}
                     </ul>
-                    <button
-                      type="button"
-                      onClick={abrirFormulario}
-                      className="mt-4 self-start border border-neutral-900 px-3 py-2 text-[10px] font-semibold text-neutral-900 transition hover:border-yellow-500 hover:bg-yellow-500 hover:text-black sm:text-xs"
-                    >
-                      {idiomaPagina === "en" ? "Request a quote" : "Cotizar unidad"}
-                    </button>
+
                   </div>
                 </article>
               ))}
