@@ -569,11 +569,11 @@ export default function BodasDestino() {
               {flotilla.map((vehiculo, indice) => (
                 <article
                   key={vehiculo.nombre}
-                  className="flex min-w-0 flex-row overflow-hidden border border-neutral-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-yellow-500 hover:shadow-lg min-h-[360px]"
+                  className="flex min-w-0 flex-row overflow-hidden border border-neutral-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-yellow-500 hover:shadow-lg min-h-[420px]"
                 >
-                  {/* Fotografías reales del vehículo; se ajustan completas al marco. */}
-                  <div className="relative flex w-[52%] min-w-0 flex-col border-r border-neutral-200 bg-neutral-50 p-1.5 sm:p-2 min-h-[360px]">
-                    <div className="relative flex-1 min-h-[260px] w-full overflow-hidden bg-neutral-100">
+                  {/* La fotografía llena el panel, sin márgenes grises ni bandas vacías. */}
+                  <div className="relative flex w-[52%] min-w-0 flex-col border-r border-neutral-200 bg-neutral-100 p-0 min-h-[420px]">
+                    <div className="relative flex-1 min-h-[360px] w-full overflow-hidden bg-neutral-100">
                       {(() => {
                         const rutaFotoActual = fotosFlotilla[indice][fotosVehiculos[indice]];
                         const claveFoto = `${indice}:${rutaFotoActual}`;
@@ -585,6 +585,7 @@ export default function BodasDestino() {
                               src={rutaFotoActual}
                               alt={`${vehiculo.nombre} — fotografía ${fotosVehiculos[indice] + 1}`}
                               className={`absolute inset-0 block h-full w-full object-cover object-center ${fotoNoDisponible ? "hidden" : ""}`}
+                              style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }}
                               loading="lazy"
                               data-ruta-original={rutaFotoActual}
                               data-intento-foto="0"
