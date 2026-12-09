@@ -156,7 +156,7 @@ export default async function handler(req, res) {
     const adminResult = await resend.emails.send({
       from: FROM_EMAIL,
       to: [ADMIN_EMAIL],
-      replyTo: { email: data.email, name: data.nombre },
+      replyTo: data.email,
       subject: `💍💍 Nueva solicitud de boda - ${data.nombre}`,
       html: buildAdminEmail(data),
       text: [
@@ -184,7 +184,7 @@ export default async function handler(req, res) {
     const customerResult = await resend.emails.send({
       from: FROM_EMAIL,
       to: [data.email],
-      replyTo: { email: ADMIN_EMAIL, name: "Transportes MX" },
+      replyTo: ADMIN_EMAIL,
       subject: customer.subject,
       html: customer.html,
       text: customer.text,
