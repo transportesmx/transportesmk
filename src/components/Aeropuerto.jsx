@@ -32,18 +32,21 @@ function Aeropuerto() {
         name: es
           ? "Aeropuerto Internacional del Bajío"
           : "Guanajuato International Airport",
-        route: es
-          ? "León / Guanajuato ↔ San Miguel de Allende"
-          : "León / Guanajuato ↔ San Miguel de Allende",
+        route: "León / Guanajuato ↔ San Miguel de Allende",
       },
       {
         code: "MEX",
         name: es
           ? "Aeropuerto Internacional de Ciudad de México"
           : "Mexico City International Airport",
-        route: es
-          ? "Ciudad de México ↔ San Miguel de Allende"
-          : "Mexico City ↔ San Miguel de Allende",
+        route: "Ciudad de México ↔ San Miguel de Allende",
+      },
+      {
+        code: "GDL",
+        name: es
+          ? "Aeropuerto Internacional de Guadalajara"
+          : "Guadalajara International Airport",
+        route: "Guadalajara ↔ San Miguel de Allende",
       },
     ],
 
@@ -100,49 +103,64 @@ function Aeropuerto() {
       viewport={{ once: true, amount: 0.15 }}
       variants={containerVariants}
     >
-      {/* Sombra neutral y ligera, sin filtro azul */}
+      {/* Sombra neutral ligera */}
       <div className="absolute inset-0 -z-10 bg-black/30" />
 
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 md:py-20 lg:px-12 lg:py-24">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
 
-          {/* Lado izquierdo */}
+          {/* LADO IZQUIERDO: título y cuatro aeropuertos */}
           <motion.div variants={itemVariants}>
-
-            <h2 className="mb-5 text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl drop-shadow-lg">
+            <h2 className="mb-5 text-4xl font-bold leading-tight drop-shadow-lg sm:text-5xl lg:text-6xl">
               {contenido.title}
             </h2>
 
-            <p className="mb-7 max-w-xl text-base leading-8 text-white sm:text-lg drop-shadow-md">
+            <p className="mb-6 max-w-xl text-base leading-8 text-white drop-shadow-md sm:text-lg">
               {contenido.description}
             </p>
 
-            <h3 className="mb-5 text-lg font-semibold text-white sm:text-xl drop-shadow-md">
+            <h3 className="mb-5 text-lg font-semibold text-white drop-shadow-md sm:text-xl">
               {contenido.subtitle}
             </h3>
 
-            <div className="mb-8 space-y-4">
+            <div className="space-y-3">
               {contenido.airports.map((airport) => (
                 <div
                   key={airport.code}
-                  className="flex items-center gap-4 rounded-xl border border-white/30 bg-black/25 p-4 backdrop-blur-[2px] transition duration-300 hover:bg-black/35"
+                  className="flex items-center gap-4 rounded-xl border border-white/30 bg-black/25 p-3.5 backdrop-blur-[2px] transition duration-300 hover:bg-black/35 sm:p-4"
                 >
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-white text-sm font-extrabold tracking-wide text-gray-800">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white text-sm font-extrabold tracking-wide text-gray-800 sm:h-14 sm:w-14">
                     {airport.code}
                   </div>
 
                   <div>
-                    <p className="font-semibold text-white drop-shadow">
+                    <p className="text-sm font-semibold text-white drop-shadow sm:text-base">
                       {airport.name}
                     </p>
 
-                    <p className="mt-1 text-sm text-white/90">
+                    <p className="mt-1 text-xs text-white/90 sm:text-sm">
                       {airport.route}
                     </p>
                   </div>
                 </div>
               ))}
             </div>
+          </motion.div>
+
+          {/* LADO DERECHO: texto, botón y servicios */}
+          <motion.div
+            variants={itemVariants}
+            className="lg:pl-10"
+          >
+            <h3 className="mb-5 text-3xl font-semibold leading-tight text-white drop-shadow-lg sm:text-4xl">
+              {contenido.cityTitle}
+            </h3>
+
+            <div className="mb-6 h-1 w-16 rounded-full bg-white/80" />
+
+            <p className="mb-8 max-w-lg text-base leading-8 text-white drop-shadow-md sm:text-lg">
+              {contenido.cityDescription}
+            </p>
 
             <Link
               href="/reservar"
@@ -154,24 +172,8 @@ function Aeropuerto() {
               </span>
             </Link>
 
-            <p className="mt-5 text-xs leading-6 text-white sm:text-sm drop-shadow-md">
+            <p className="mt-5 text-xs leading-6 text-white drop-shadow-md sm:text-sm">
               {contenido.note}
-            </p>
-          </motion.div>
-
-          {/* Lado derecho: texto sencillo, sin recuadros */}
-          <motion.div
-            variants={itemVariants}
-            className="lg:pl-10"
-          >
-            <h3 className="mb-5 text-3xl font-semibold leading-tight text-white sm:text-4xl drop-shadow-lg">
-              {contenido.cityTitle}
-            </h3>
-
-            <div className="mb-6 h-1 w-16 rounded-full bg-white/80" />
-
-            <p className="max-w-lg text-base leading-8 text-white sm:text-lg drop-shadow-md">
-              {contenido.cityDescription}
             </p>
           </motion.div>
 
