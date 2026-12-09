@@ -174,7 +174,7 @@ export default async function handler(req, res) {
       from: FROM_EMAIL,
       to: [ADMIN_EMAIL],
       replyTo: data.email,
-      subject: `Nueva solicitud de boda - ${data.nombre}`,
+      subject: `💍Nueva solicitud de traslado boda💍 - ${data.nombre}`,
       html: buildAdminEmail(data),
       text: [
         "NUEVA SOLICITUD DE BODA - TRANSPORTES MX",
