@@ -497,6 +497,8 @@ export default function BodasDestino() {
     setEnviandoSolicitud(true);
 
     try {
+      // API instalada en el proyecto: pages/api/bodas-contacto.js (Resend).
+      // Envía siempre la solicitud al administrador y el acuse al cliente.
       const response = await fetch("/api/bodas-contacto", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -517,19 +519,9 @@ export default function BodasDestino() {
         ? "Thank you! Your wedding inquiry was sent. A confirmation email has been sent to you."
         : "¡Gracias! Su solicitud de boda fue enviada. Recibirá un correo de confirmación.");
 
-      if (metodo === "whatsapp") {
-        if (WHATSAPP_NUMBER) {
-          window.open(
-            `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(prepararMensaje())}`,
-            "_blank",
-            "noopener,noreferrer"
-          );
-        } else {
-          alert(idiomaPagina === "en"
-            ? "The inquiry and confirmation emails were sent. WhatsApp is not configured yet."
-            : "La solicitud y los correos se enviaron. WhatsApp aún no está configurado.");
-        }
-      }
+      // La preferencia WhatsApp/Correo solo se registra en la solicitud enviada
+      // a /api/bodas-contacto. No abrimos WhatsApp automáticamente ni condicionamos
+      // el envío de correos a la opción elegida por el cliente.
     } catch (error) {
       alert(error?.message || (idiomaPagina === "en"
         ? "An error occurred while sending. Please try again."
