@@ -20,6 +20,7 @@ import {
   FaHandshake,
 } from "react-icons/fa";
 import { AppContext } from "@/Context/AppContext";
+import { getCountries, getCountryCallingCode } from "libphonenumber-js";
 
 // CONFIGURACIÓN
 // WhatsApp: número con código de país, sin +, espacios ni guiones.
@@ -29,61 +30,37 @@ const WHATSAPP_NUMBER = "";
 
 
 
-const PAISES_LADA = [
-  { iso: "MX", lada: "+52", nombre: "México" },
-  { iso: "US", lada: "+1", nombre: "Estados Unidos" },
-  { iso: "CA", lada: "+1", nombre: "Canadá" },
-  { iso: "GB", lada: "+44", nombre: "Reino Unido" },
-  { iso: "ES", lada: "+34", nombre: "España" },
-];
+// Catálogo internacional completo de países y códigos telefónicos.
+const nombrePais = (iso, idioma = "es") => {
+  try {
+    return new Intl.DisplayNames([idioma], { type: "region" }).of(iso) || iso;
+  } catch {
+    return iso;
+  }
+};
+
+const emojiBandera = (iso = "MX") =>
+  iso.toUpperCase().replace(/[A-Z]/g, (letter) =>
+    String.fromCodePoint(127397 + letter.charCodeAt(0))
+  );
+
+const PAISES_LADA = (() => {
+  const lista = getCountries().map((iso) => {
+    try {
+      return { iso, lada: `+${getCountryCallingCode(iso)}`, nombre: nombrePais(iso, "es") };
+    } catch {
+      return null;
+    }
+  }).filter(Boolean).sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+  const mexico = lista.find((pais) => pais.iso === "MX");
+  return [mexico, ...lista.filter((pais) => pais.iso !== "MX")].filter(Boolean);
+})();
 
 function BanderaLada({ iso }) {
-  const base = {
-    width: 22,
-    height: 15,
-    viewBox: "0 0 22 15",
-    className: "shrink-0 overflow-hidden rounded-[2px] ring-1 ring-black/10",
-    "aria-hidden": true,
-  };
-
-  if (iso === "MX") return (
-    <svg {...base}>
-      <rect width="7.34" height="15" fill="#006847" />
-      <rect x="7.34" width="7.33" height="15" fill="#fff" />
-      <rect x="14.67" width="7.33" height="15" fill="#ce1126" />
-      <circle cx="11" cy="7.5" r="1.15" fill="#8b6b35" />
-    </svg>
-  );
-  if (iso === "US") return (
-    <svg {...base}>
-      {Array.from({ length: 7 }, (_, i) => <rect key={i} y={i * 2.15} width="22" height="1.08" fill="#b22234" />)}
-      <rect width="9.5" height="8" fill="#3c3b6e" />
-      {Array.from({ length: 6 }, (_, i) => <circle key={i} cx={1.5 + (i % 3) * 3} cy={1.5 + Math.floor(i / 3) * 3.5} r=".45" fill="#fff" />)}
-    </svg>
-  );
-  if (iso === "CA") return (
-    <svg {...base}>
-      <rect width="5" height="15" fill="#d80621" />
-      <rect x="5" width="12" height="15" fill="#fff" />
-      <rect x="17" width="5" height="15" fill="#d80621" />
-      <path d="M11 3 9.8 5.2 8.4 4.8 9.2 7 7.6 8.2 10 8.5 10.3 11.5 11.7 11.5 12 8.5 14.4 8.2 12.8 7 13.6 4.8 12.2 5.2Z" fill="#d80621" />
-    </svg>
-  );
-  if (iso === "GB") return (
-    <svg {...base}>
-      <rect width="22" height="15" fill="#012169" />
-      <path d="M0 0 22 15M22 0 0 15" stroke="#fff" strokeWidth="3.5" />
-      <path d="M0 0 22 15M22 0 0 15" stroke="#c8102e" strokeWidth="1.5" />
-      <path d="M11 0V15M0 7.5H22" stroke="#fff" strokeWidth="5" />
-      <path d="M11 0V15M0 7.5H22" stroke="#c8102e" strokeWidth="2.5" />
-    </svg>
-  );
   return (
-    <svg {...base}>
-      <rect width="22" height="5" fill="#aa151b" />
-      <rect y="5" width="22" height="5" fill="#f1bf00" />
-      <rect y="10" width="22" height="5" fill="#aa151b" />
-    </svg>
+    <span aria-hidden="true" className="inline-flex w-6 shrink-0 items-center justify-center text-[21px] leading-none">
+      {emojiBandera(iso)}
+    </span>
   );
 }
 
@@ -94,6 +71,8 @@ export default function BodasDestino() {
 
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
   const [mostrarSelectorPais, setMostrarSelectorPais] = useState(false);
+  const [busquedaPais, setBusquedaPais] = useState("");
+  const [enviandoSolicitud, setEnviandoSolicitud] = useState(false);
   const fechaBodaRef = useRef(null);
   const [progresoPagina, setProgresoPagina] = useState(0);
 
@@ -503,47 +482,61 @@ export default function BodasDestino() {
   };
 
   const validarFormulario = () => {
-    if (
-      !formulario.nombre.trim() ||
-      (!formulario.telefono.trim() && !formulario.email.trim())
-    ) {
-      alert(t.requerido);
+    const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formulario.email.trim());
+    if (!formulario.nombre.trim() || !emailValido) {
+      alert(idiomaPagina === "en"
+        ? "Please enter your name and a valid email address so we can send your confirmation."
+        : "Por favor indique su nombre y un correo electrónico válido para recibir la confirmación.");
       return false;
     }
-
     return true;
   };
 
-  // La solicitud siempre se prepara para el correo administrativo.
-  // mailto abre un borrador en el correo del visitante; no es un envío servidor.
-  const enviarSolicitud = () => {
-    if (!validarFormulario()) return;
+  const enviarSolicitud = async () => {
+    if (!validarFormulario() || enviandoSolicitud) return;
+    setEnviandoSolicitud(true);
 
-    const asunto = encodeURIComponent(
-      "Solicitud de cotización para boda - Transportes MX"
-    );
-    const cuerpo = encodeURIComponent(prepararMensaje());
-    const correoAdmin =
-      `mailto:contacto@transportesmx.org?subject=${asunto}&body=${cuerpo}`;
-
-    if (metodo === "whatsapp") {
-      if (!WHATSAPP_NUMBER) {
-        alert(
-          "Para abrir WhatsApp, primero configura WHATSAPP_NUMBER en bodas.js. La solicitud también se prepara para el correo administrativo."
-        );
-      } else {
-        const mensaje = encodeURIComponent(prepararMensaje());
-        window.open(
-          `https://wa.me/${WHATSAPP_NUMBER}?text=${mensaje}`,
-          "_blank",
-          "noopener,noreferrer"
-        );
+    try {
+      const response = await fetch("/api/bodas-contacto", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...formulario,
+          idioma: idiomaPagina,
+          metodoContacto: metodo,
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.error || (idiomaPagina === "en"
+          ? "We couldn't send your inquiry. Please try again."
+          : "No fue posible enviar su solicitud. Inténtelo de nuevo."));
       }
-    }
 
-    // Siempre se dirige la solicitud al administrador, cualquiera que sea
-    // el canal preferido de contacto seleccionado.
-    window.location.href = correoAdmin;
+      alert(idiomaPagina === "en"
+        ? "Thank you! Your wedding inquiry was sent. A confirmation email has been sent to you."
+        : "¡Gracias! Su solicitud de boda fue enviada. Recibirá un correo de confirmación.");
+
+      if (metodo === "whatsapp") {
+        if (WHATSAPP_NUMBER) {
+          window.open(
+            `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(prepararMensaje())}`,
+            "_blank",
+            "noopener,noreferrer"
+          );
+        } else {
+          alert(idiomaPagina === "en"
+            ? "The inquiry and confirmation emails were sent. WhatsApp is not configured yet."
+            : "La solicitud y los correos se enviaron. WhatsApp aún no está configurado.");
+        }
+      }
+    } catch (error) {
+      alert(error?.message || (idiomaPagina === "en"
+        ? "An error occurred while sending. Please try again."
+        : "Ocurrió un error al enviar. Inténtelo nuevamente."));
+    } finally {
+      setEnviandoSolicitud(false);
+    }
   };
 
   const abrirFormulario = () => {
@@ -1360,7 +1353,7 @@ export default function BodasDestino() {
                   onSubmit={(e) => {
                     e.preventDefault();
 
-                    enviarSolicitud();
+                    void enviarSolicitud();
                   }}
                   className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-12"
                 >
@@ -1404,7 +1397,7 @@ export default function BodasDestino() {
                         type="button"
                         aria-label={idiomaPagina === "en" ? "Choose country calling code" : "Elegir país y lada"}
                         aria-expanded={mostrarSelectorPais}
-                        onClick={() => setMostrarSelectorPais((visible) => !visible)}
+                        onClick={() => { setMostrarSelectorPais((visible) => !visible); setBusquedaPais(""); }}
                         className="flex h-[42px] w-[118px] shrink-0 items-center justify-center gap-1.5 rounded-l-sm border border-neutral-300 bg-white px-2 text-xs text-neutral-800 transition hover:border-blue-500 hover:bg-blue-50"
                       >
                         <BanderaLada iso={(formulario.codigoPais.split("|")[0] || "MX")} />
@@ -1413,30 +1406,45 @@ export default function BodasDestino() {
                       </button>
 
                       {mostrarSelectorPais && (
-                        <div className="absolute left-0 top-full z-30 mt-1 w-52 overflow-hidden rounded-sm border border-neutral-200 bg-white shadow-xl">
-                          {PAISES_LADA.map((pais) => (
-                            <button
-                              key={pais.iso}
-                              type="button"
-                              onClick={() => {
-                                setFormulario((actual) => ({
-                                  ...actual,
-                                  codigoPais: `${pais.iso}|${pais.lada}`,
-                                }));
-                                setMostrarSelectorPais(false);
-                              }}
-                              className={`flex w-full items-center gap-2 px-3 py-2 text-left text-sm transition hover:bg-blue-50 ${
-                                formulario.codigoPais.startsWith(`${pais.iso}|`)
-                                  ? "bg-blue-100 text-blue-800"
-                                  : "text-neutral-800"
-                              }`}
-                            >
-                              <BanderaLada iso={pais.iso} />
-                              <span className="w-7 font-semibold">{pais.iso}</span>
-                              <span>{pais.lada}</span>
-                              <span className="ml-auto text-xs text-neutral-500">{pais.nombre}</span>
-                            </button>
-                          ))}
+                        <div className="absolute left-0 top-full z-50 mt-1 w-[min(340px,calc(100vw-2rem))] overflow-hidden rounded-sm border border-neutral-200 bg-white shadow-xl">
+                          <input
+                            type="search"
+                            value={busquedaPais}
+                            onChange={(e) => setBusquedaPais(e.target.value)}
+                            placeholder={idiomaPagina === "en" ? "Search country or calling code..." : "Buscar país o lada..."}
+                            aria-label={idiomaPagina === "en" ? "Search countries" : "Buscar países"}
+                            className="w-full border-b border-neutral-200 px-3 py-3 text-base text-neutral-900 outline-none focus:border-blue-500"
+                          />
+                          <div className="max-h-[min(55vh,420px)] overflow-y-auto overscroll-contain">
+                            {PAISES_LADA.filter((pais) => {
+                              const query = busquedaPais.trim().toLocaleLowerCase();
+                              return !query ||
+                                pais.nombre.toLocaleLowerCase().includes(query) ||
+                                nombrePais(pais.iso, idiomaPagina).toLocaleLowerCase().includes(query) ||
+                                pais.iso.toLowerCase().includes(query) ||
+                                pais.lada.includes(query);
+                            }).map((pais) => (
+                              <button
+                                key={pais.iso}
+                                type="button"
+                                onClick={() => {
+                                  setFormulario((actual) => ({ ...actual, codigoPais: `${pais.iso}|${pais.lada}` }));
+                                  setMostrarSelectorPais(false);
+                                  setBusquedaPais("");
+                                }}
+                                className={`flex min-h-[48px] w-full items-center gap-2 px-3 py-2 text-left text-sm transition hover:bg-blue-50 ${
+                                  formulario.codigoPais.startsWith(`${pais.iso}|`)
+                                    ? "bg-blue-100 text-blue-800"
+                                    : "text-neutral-800"
+                                }`}
+                              >
+                                <BanderaLada iso={pais.iso} />
+                                <span className="w-8 shrink-0 font-semibold">{pais.iso}</span>
+                                <span className="shrink-0">{pais.lada}</span>
+                                <span className="ml-auto truncate text-xs text-neutral-500">{nombrePais(pais.iso, idiomaPagina)}</span>
+                              </button>
+                            ))}
+                          </div>
                         </div>
                       )}
 
@@ -1452,14 +1460,16 @@ export default function BodasDestino() {
                   </div>
 
                   {/* Correo */}
-                  <label className="block min-w-0 sm:col-span-8">
+                  <label className="block min-w-0 max-w-[360px] sm:col-span-6 md:col-span-4">
                     <span className="mb-1.5 block text-sm font-medium">
-                      {t.email}
+                      {t.email} *
                     </span>
 
                     <input
                       name="email"
                       type="email"
+                      required
+                      autoComplete="email"
                       value={formulario.email}
                       onChange={cambiarCampo}
                       className="bodas-form-field w-full rounded-sm border border-neutral-300 bg-white px-3 py-2.5 text-sm outline-none"
@@ -1480,7 +1490,7 @@ export default function BodasDestino() {
                         type="date"
                         value={formulario.fecha}
                         onChange={cambiarCampo}
-                        className="bodas-form-field w-full rounded-sm border border-neutral-300 bg-white py-2.5 pl-3 pr-11 text-sm text-neutral-800 [color-scheme:light] outline-none"
+                        className="bodas-form-field bodas-date-field block h-[46px] min-h-[46px] w-full min-w-0 box-border appearance-none rounded-sm border border-neutral-300 bg-white py-0 pl-3 pr-11 text-base text-neutral-800 [color-scheme:light] outline-none"
                       />
                       <button
                         type="button"
@@ -1501,7 +1511,7 @@ export default function BodasDestino() {
                             campoFecha.click();
                           }
                         }}
-                        className="absolute right-1.5 flex h-8 w-8 items-center justify-center rounded text-blue-600 transition hover:bg-blue-50 hover:text-blue-800"
+                        className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded text-blue-600 transition hover:bg-blue-50 hover:text-blue-800"
                       >
                         <FaCalendarAlt className="text-base" />
                       </button>
@@ -1620,11 +1630,14 @@ export default function BodasDestino() {
                   {/* Enviar */}
                   <button
                     type="submit"
-                    className="mt-1 flex items-center justify-center gap-3 rounded-sm bg-black px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 sm:col-span-12"
+                    disabled={enviandoSolicitud}
+                    className="mt-1 flex items-center justify-center gap-3 rounded-sm bg-black px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-wait disabled:opacity-60 sm:col-span-12"
                   >
-                    {metodo === "whatsapp"
-                      ? t.enviarWhatsapp
-                      : t.enviarEmail}
+                    {enviandoSolicitud
+                      ? (idiomaPagina === "en" ? "Sending..." : "Enviando...")
+                      : metodo === "whatsapp"
+                        ? t.enviarWhatsapp
+                        : t.enviarEmail}
                   </button>
                 </form>
                 </div>
@@ -1644,6 +1657,24 @@ export default function BodasDestino() {
           }
           .bodas-form-field {
             transition: border-color 180ms ease, box-shadow 220ms ease, background-color 180ms ease;
+          }
+          .bodas-date-field {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            height: 46px;
+            min-height: 46px;
+            box-sizing: border-box;
+            font-size: 16px;
+            -webkit-appearance: none;
+            appearance: none;
+          }
+          .bodas-date-field::-webkit-date-and-time-value {
+            text-align: left;
+            min-height: 1.4em;
+          }
+          @media (max-width: 640px) {
+            .bodas-date-field { width: 100%; height: 46px; min-height: 46px; font-size: 16px; }
           }
           .bodas-form-field:hover {
             border-color: rgba(37, 99, 235, 0.72);
