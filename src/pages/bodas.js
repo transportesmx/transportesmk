@@ -24,13 +24,68 @@ import { AppContext } from "@/Context/AppContext";
 // CONFIGURACIÓN
 // WhatsApp: número con código de país, sin +, espacios ni guiones.
 const WHATSAPP_NUMBER = "";
-
-// Después colocaremos aquí el enlace exacto de tu sistema de reservaciones.
-const BOOKING_URL = "/";
-
 // La galería se carga automáticamente desde public/galeria-bodas vía API.
 // Admite JPG, JPEG, PNG, WebP, GIF, HEIC y HEIF.
 
+
+
+const PAISES_LADA = [
+  { iso: "MX", lada: "+52", nombre: "México" },
+  { iso: "US", lada: "+1", nombre: "Estados Unidos" },
+  { iso: "CA", lada: "+1", nombre: "Canadá" },
+  { iso: "GB", lada: "+44", nombre: "Reino Unido" },
+  { iso: "ES", lada: "+34", nombre: "España" },
+];
+
+function BanderaLada({ iso }) {
+  const base = {
+    width: 22,
+    height: 15,
+    viewBox: "0 0 22 15",
+    className: "shrink-0 overflow-hidden rounded-[2px] ring-1 ring-black/10",
+    "aria-hidden": true,
+  };
+
+  if (iso === "MX") return (
+    <svg {...base}>
+      <rect width="7.34" height="15" fill="#006847" />
+      <rect x="7.34" width="7.33" height="15" fill="#fff" />
+      <rect x="14.67" width="7.33" height="15" fill="#ce1126" />
+      <circle cx="11" cy="7.5" r="1.15" fill="#8b6b35" />
+    </svg>
+  );
+  if (iso === "US") return (
+    <svg {...base}>
+      {Array.from({ length: 7 }, (_, i) => <rect key={i} y={i * 2.15} width="22" height="1.08" fill="#b22234" />)}
+      <rect width="9.5" height="8" fill="#3c3b6e" />
+      {Array.from({ length: 6 }, (_, i) => <circle key={i} cx={1.5 + (i % 3) * 3} cy={1.5 + Math.floor(i / 3) * 3.5} r=".45" fill="#fff" />)}
+    </svg>
+  );
+  if (iso === "CA") return (
+    <svg {...base}>
+      <rect width="5" height="15" fill="#d80621" />
+      <rect x="5" width="12" height="15" fill="#fff" />
+      <rect x="17" width="5" height="15" fill="#d80621" />
+      <path d="M11 3 9.8 5.2 8.4 4.8 9.2 7 7.6 8.2 10 8.5 10.3 11.5 11.7 11.5 12 8.5 14.4 8.2 12.8 7 13.6 4.8 12.2 5.2Z" fill="#d80621" />
+    </svg>
+  );
+  if (iso === "GB") return (
+    <svg {...base}>
+      <rect width="22" height="15" fill="#012169" />
+      <path d="M0 0 22 15M22 0 0 15" stroke="#fff" strokeWidth="3.5" />
+      <path d="M0 0 22 15M22 0 0 15" stroke="#c8102e" strokeWidth="1.5" />
+      <path d="M11 0V15M0 7.5H22" stroke="#fff" strokeWidth="5" />
+      <path d="M11 0V15M0 7.5H22" stroke="#c8102e" strokeWidth="2.5" />
+    </svg>
+  );
+  return (
+    <svg {...base}>
+      <rect width="22" height="5" fill="#aa151b" />
+      <rect y="5" width="22" height="5" fill="#f1bf00" />
+      <rect y="10" width="22" height="5" fill="#aa151b" />
+    </svg>
+  );
+}
 
 export default function BodasDestino() {
   const { idioma: idiomaGlobal } = useContext(AppContext);
@@ -38,6 +93,8 @@ export default function BodasDestino() {
   const idiomaPagina = idiomaGlobal?.nombre === "EN" ? "en" : "es";
 
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
+  const [mostrarSelectorPais, setMostrarSelectorPais] = useState(false);
+  const fechaBodaRef = useRef(null);
   const [progresoPagina, setProgresoPagina] = useState(0);
 
   // Barra de progreso multicolor: acompaña el desplazamiento de la página.
@@ -173,7 +230,6 @@ export default function BodasDestino() {
       descripcion:
         "Coordinamos el transporte de sus invitados, familiares y pareja para que cada traslado forme parte de una experiencia extraordinaria.",
       cotizar: "Solicitar cotización",
-      reservar: "Reservar transporte",
       serviciosTitulo: "Cada traslado, perfectamente coordinado",
       serviciosSub:
         "Diseñamos soluciones de transporte para bodas, celebraciones y eventos especiales.",
@@ -249,7 +305,6 @@ export default function BodasDestino() {
       descripcion:
         "We coordinate transportation for your guests, family and wedding couple, making every transfer part of an exceptional experience.",
       cotizar: "Request a quote",
-      reservar: "Book transportation",
       serviciosTitulo: "Every transfer, perfectly coordinated",
       serviciosSub:
         "Transportation solutions for weddings, celebrations and special events.",
@@ -589,12 +644,7 @@ export default function BodasDestino() {
                   {t.cotizar}
                 </button>
 
-                <a
-                  href={BOOKING_URL}
-                  className="px-7 py-4 font-semibold text-white transition hover:text-yellow-300"
-                >
-                  {t.reservar}
-                </a>
+
               </div>
             </div>
           </div>
@@ -756,9 +806,8 @@ export default function BodasDestino() {
             <div className="grid grid-cols-1 items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-12">
               {/* Imagen manual: public/bodas/bloque-01.jpg */}
               <article className="group overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-7">
-                <div className="relative aspect-video overflow-hidden bg-white">
-                  <img src="/bodas/bloque-01.jpg" alt="Transporte para bodas destino" className="absolute inset-0 h-full w-full object-contain" loading="lazy" decoding="async" />
-                  <span className="absolute left-3 top-3 z-10 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">01</span>
+                <div className="relative aspect-video w-full overflow-hidden bg-neutral-100">
+                  <img src="/bodas/bloque-01.jpg" alt="Transporte para bodas destino" className="absolute inset-0 h-full w-full object-cover object-center scale-[1.04]" loading="lazy" decoding="async" />
                 </div>
                 <div className="p-4 md:p-5">
                   <h3 className="font-serif text-xl leading-snug text-neutral-900">El día más especial merece un transporte extraordinario</h3>
@@ -768,9 +817,8 @@ export default function BodasDestino() {
 
               {/* Imagen manual: public/bodas/bloque-02.jpg */}
               <article className="overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-5">
-                <div className="relative aspect-video overflow-hidden bg-white">
-                  <img src="/bodas/bloque-02.jpg" alt="Traslado de invitados desde el aeropuerto" className="absolute inset-0 h-full w-full object-contain" loading="lazy" decoding="async" />
-                  <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">02</span>
+                <div className="relative aspect-video w-full overflow-hidden bg-neutral-100">
+                  <img src="/bodas/bloque-02.jpg" alt="Traslado de invitados desde el aeropuerto" className="absolute inset-0 h-full w-full object-cover object-center scale-[1.04]" loading="lazy" decoding="async" />
                 </div>
                 <div className="p-4 md:p-5">
                   <h3 className="font-serif text-xl leading-snug text-neutral-900">Traslado del aeropuerto para tus invitados</h3>
@@ -780,9 +828,8 @@ export default function BodasDestino() {
 
               {/* Imagen manual: public/bodas/bloque-03.jpg */}
               <article className="overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-4">
-                <div className="relative aspect-video overflow-hidden bg-white">
-                  <img src="/bodas/bloque-03.jpg" alt="Boda en San Miguel de Allende" className="absolute inset-0 h-full w-full object-contain" loading="lazy" decoding="async" />
-                  <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">03</span>
+                <div className="relative aspect-video w-full overflow-hidden bg-neutral-100">
+                  <img src="/bodas/bloque-03.jpg" alt="Boda en San Miguel de Allende" className="absolute inset-0 h-full w-full object-cover object-center scale-[1.04]" loading="lazy" decoding="async" />
                 </div>
                 <div className="p-4">
                   <h3 className="font-serif text-lg leading-snug text-neutral-900">San Miguel de Allende, el escenario de tu historia</h3>
@@ -792,9 +839,8 @@ export default function BodasDestino() {
 
               {/* Imagen manual: public/bodas/bloque-04.jpg */}
               <article className="overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-4">
-                <div className="relative aspect-video overflow-hidden bg-white">
-                  <img src="/bodas/bloque-04.jpg" alt="Traslado de invitados para una celebración" className="absolute inset-0 h-full w-full object-contain" loading="lazy" decoding="async" />
-                  <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">04</span>
+                <div className="relative aspect-video w-full overflow-hidden bg-neutral-100">
+                  <img src="/bodas/bloque-04.jpg" alt="Traslado de invitados para una celebración" className="absolute inset-0 h-full w-full object-cover object-center scale-[1.04]" loading="lazy" decoding="async" />
                 </div>
                 <div className="p-4">
                   <h3 className="font-serif text-lg leading-snug text-neutral-900">Cada momento, cada destino, una experiencia inolvidable</h3>
@@ -804,9 +850,8 @@ export default function BodasDestino() {
 
               {/* Imagen manual: public/bodas/bloque-05.jpg */}
               <article className="overflow-hidden rounded-sm border border-[#e7ddce] bg-white lg:col-span-4">
-                <div className="relative aspect-video overflow-hidden bg-white">
-                  <img src="/bodas/bloque-05.jpg" alt="Coordinación de transporte para bodas" className="absolute inset-0 h-full w-full object-contain" loading="lazy" decoding="async" />
-                  <span className="absolute left-3 top-3 rounded-full bg-[#b58a35] px-2.5 py-1 text-[10px] text-white">05</span>
+                <div className="relative aspect-video w-full overflow-hidden bg-neutral-100">
+                  <img src="/bodas/bloque-05.jpg" alt="Coordinación de transporte para bodas" className="absolute inset-0 h-full w-full object-cover object-center scale-[1.04]" loading="lazy" decoding="async" />
                 </div>
                 <div className="p-4">
                   <h3 className="font-serif text-lg leading-snug text-neutral-900">Un equipo, muchas rutas y una celebración perfecta</h3>
@@ -852,7 +897,7 @@ export default function BodasDestino() {
               <h2 className="text-3xl font-light text-neutral-900 md:text-4xl">
                 {idiomaPagina === "en" ? "Our event fleet" : "Nuestra flotilla para eventos"}
               </h2>
-              <p className="mt-3 text-neutral-600">
+              <p className="mt-1.5 text-sm text-neutral-600">
                 {idiomaPagina === "en" ? "Comfortable vehicles for your celebration" : "Vehículos cómodos para cada celebración"}
               </p>
             </div>
@@ -1286,17 +1331,17 @@ export default function BodasDestino() {
               className="fixed inset-0 z-[101] flex items-center justify-center bg-black/60 p-3 sm:p-5"
             >
               <div
-                className="relative mx-auto max-h-[calc(100dvh-1.5rem)] w-[min(96vw,1100px)] overflow-y-auto bg-white shadow-2xl sm:max-h-[calc(100dvh-2.5rem)]"
+                className="relative mx-auto max-h-[calc(100dvh-1.5rem)] w-[min(94vw,680px)] overflow-y-auto bg-white shadow-2xl sm:max-h-[calc(100dvh-2.5rem)]"
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="w-full bg-white p-4 sm:p-6 lg:p-8">
-                <div className="mb-8 flex items-start justify-between gap-5">
+                <div className="w-full bg-white p-4 sm:p-5">
+                <div className="mb-3 flex items-start justify-between gap-3">
                   <div>
-                    <h2 id="titulo-formulario-cotizacion" className="text-2xl font-semibold md:text-3xl">
+                    <h2 id="titulo-formulario-cotizacion" className="text-xl font-semibold sm:text-2xl">
                       {t.formularioTitulo}
                     </h2>
 
-                    <p className="mt-3 text-neutral-600">
+                    <p className="mt-1.5 text-sm text-neutral-600">
                       {t.formularioSub}
                     </p>
                   </div>
@@ -1317,11 +1362,11 @@ export default function BodasDestino() {
 
                     enviarSolicitud();
                   }}
-                  className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3"
+                  className="grid grid-cols-1 gap-3"
                 >
                   {/* Nombre */}
                   <label className="block">
-                    <span className="mb-2 block text-sm font-medium">
+                    <span className="mb-1.5 block text-sm font-medium">
                       {t.nombre} *
                     </span>
 
@@ -1330,13 +1375,13 @@ export default function BodasDestino() {
                       value={formulario.nombre}
                       onChange={cambiarCampo}
                       required
-                      className="w-full border border-neutral-300 px-4 py-3 outline-none focus:border-yellow-500"
+                      className="bodas-form-field w-full rounded-sm border border-neutral-300 bg-white px-3 py-2.5 text-sm outline-none"
                     />
                   </label>
 
                   {/* Wedding planner */}
                   <label className="block">
-                    <span className="mb-2 block text-sm font-medium">
+                    <span className="mb-1.5 block text-sm font-medium">
                       {t.planner}
                     </span>
 
@@ -1344,31 +1389,56 @@ export default function BodasDestino() {
                       name="planner"
                       value={formulario.planner}
                       onChange={cambiarCampo}
-                      className="w-full border border-neutral-300 px-4 py-3 outline-none focus:border-yellow-500"
+                      className="bodas-form-field w-full rounded-sm border border-neutral-300 bg-white px-3 py-2.5 text-sm outline-none"
                     />
                   </label>
 
                   {/* Teléfono */}
                   <div>
-                    <span className="mb-2 block text-sm font-medium">
+                    <span className="mb-1.5 block text-sm font-medium">
                       {t.telefono}
                     </span>
 
-                    <div className="flex">
-                      <select
-                        name="codigoPais"
-                        value={formulario.codigoPais}
-                        onChange={cambiarCampo}
-                        aria-label="País y lada"
-                        title="Selecciona país y lada"
-                        className="w-[112px] shrink-0 border border-neutral-300 bg-white px-1.5 text-sm text-neutral-800"
+                    <div className="relative flex">
+                      <button
+                        type="button"
+                        aria-label={idiomaPagina === "en" ? "Choose country calling code" : "Elegir país y lada"}
+                        aria-expanded={mostrarSelectorPais}
+                        onClick={() => setMostrarSelectorPais((visible) => !visible)}
+                        className="flex w-[118px] shrink-0 items-center justify-center gap-1.5 rounded-l-sm border border-neutral-300 bg-white px-2 text-xs text-neutral-800 transition hover:border-blue-500 hover:bg-blue-50"
                       >
-                        <option value="MX|+52">🇲🇽 MX +52</option>
-                        <option value="US|+1">🇺🇸 US +1</option>
-                        <option value="CA|+1">🇨🇦 CA +1</option>
-                        <option value="GB|+44">🇬🇧 GB +44</option>
-                        <option value="ES|+34">🇪🇸 ES +34</option>
-                      </select>
+                        <BanderaLada iso={(formulario.codigoPais.split("|")[0] || "MX")} />
+                        <span>{formulario.codigoPais.split("|")[0] || "MX"}</span>
+                        <span>{formulario.codigoPais.split("|")[1] || "+52"}</span>
+                      </button>
+
+                      {mostrarSelectorPais && (
+                        <div className="absolute left-0 top-full z-30 mt-1 w-52 overflow-hidden rounded-sm border border-neutral-200 bg-white shadow-xl">
+                          {PAISES_LADA.map((pais) => (
+                            <button
+                              key={pais.iso}
+                              type="button"
+                              onClick={() => {
+                                setFormulario((actual) => ({
+                                  ...actual,
+                                  codigoPais: `${pais.iso}|${pais.lada}`,
+                                }));
+                                setMostrarSelectorPais(false);
+                              }}
+                              className={`flex w-full items-center gap-2 px-3 py-2 text-left text-sm transition hover:bg-blue-50 ${
+                                formulario.codigoPais.startsWith(`${pais.iso}|`)
+                                  ? "bg-blue-100 text-blue-800"
+                                  : "text-neutral-800"
+                              }`}
+                            >
+                              <BanderaLada iso={pais.iso} />
+                              <span className="w-7 font-semibold">{pais.iso}</span>
+                              <span>{pais.lada}</span>
+                              <span className="ml-auto text-xs text-neutral-500">{pais.nombre}</span>
+                            </button>
+                          ))}
+                        </div>
+                      )}
 
                       <input
                         name="telefono"
@@ -1376,14 +1446,14 @@ export default function BodasDestino() {
                         value={formulario.telefono}
                         onChange={cambiarCampo}
                         placeholder={t.telefonoPlaceholder}
-                        className="min-w-0 flex-1 border border-neutral-300 px-3 py-3 outline-none focus:border-yellow-500"
+                        className="bodas-form-field min-w-0 flex-1 rounded-r-sm border border-l-0 border-neutral-300 bg-white px-3 py-2.5 text-sm outline-none"
                       />
                     </div>
                   </div>
 
                   {/* Correo */}
                   <label className="block">
-                    <span className="mb-2 block text-sm font-medium">
+                    <span className="mb-1.5 block text-sm font-medium">
                       {t.email}
                     </span>
 
@@ -1392,28 +1462,55 @@ export default function BodasDestino() {
                       type="email"
                       value={formulario.email}
                       onChange={cambiarCampo}
-                      className="w-full border border-neutral-300 px-4 py-3 outline-none focus:border-yellow-500"
+                      className="bodas-form-field w-full rounded-sm border border-neutral-300 bg-white px-3 py-2.5 text-sm outline-none"
                     />
                   </label>
 
                   {/* Fecha */}
                   <label className="block">
-                    <span className="mb-2 block text-sm font-medium">
+                    <span className="mb-1.5 block text-sm font-medium">
                       {t.fecha}
                     </span>
 
-                    <input
-                      name="fecha"
-                      type="date"
-                      value={formulario.fecha}
-                      onChange={cambiarCampo}
-                      className="w-full appearance-none border border-neutral-300 bg-white px-4 py-3 text-neutral-800 [color-scheme:light] outline-none focus:border-yellow-500"
-                    />
+                    <div className="relative flex items-center">
+                      <input
+                        ref={fechaBodaRef}
+                        id="fecha-boda-destino"
+                        name="fecha"
+                        type="date"
+                        value={formulario.fecha}
+                        onChange={cambiarCampo}
+                        className="bodas-form-field w-full rounded-sm border border-neutral-300 bg-white py-2.5 pl-3 pr-11 text-sm text-neutral-800 [color-scheme:light] outline-none"
+                      />
+                      <button
+                        type="button"
+                        aria-label={idiomaPagina === "en" ? "Open wedding date calendar" : "Abrir calendario de fecha de boda"}
+                        title={idiomaPagina === "en" ? "Choose date" : "Elegir fecha"}
+                        onClick={() => {
+                          const campoFecha = fechaBodaRef.current;
+                          if (!campoFecha) return;
+                          try {
+                            if (typeof campoFecha.showPicker === "function") {
+                              campoFecha.showPicker();
+                            } else {
+                              campoFecha.focus();
+                              campoFecha.click();
+                            }
+                          } catch {
+                            campoFecha.focus();
+                            campoFecha.click();
+                          }
+                        }}
+                        className="absolute right-1.5 flex h-8 w-8 items-center justify-center rounded text-blue-600 transition hover:bg-blue-50 hover:text-blue-800"
+                      >
+                        <FaCalendarAlt className="text-base" />
+                      </button>
+                    </div>
                   </label>
 
                   {/* Invitados */}
                   <label className="block">
-                    <span className="mb-2 block text-sm font-medium">
+                    <span className="mb-1.5 block text-sm font-medium">
                       {t.invitados}
                     </span>
 
@@ -1423,13 +1520,13 @@ export default function BodasDestino() {
                       min="1"
                       value={formulario.invitados}
                       onChange={cambiarCampo}
-                      className="w-full border border-neutral-300 px-4 py-3 outline-none focus:border-yellow-500"
+                      className="bodas-form-field w-full rounded-sm border border-neutral-300 bg-white px-3 py-2.5 text-sm outline-none"
                     />
                   </label>
 
                   {/* Lugar */}
                   <label className="block">
-                    <span className="mb-2 block text-sm font-medium">
+                    <span className="mb-1.5 block text-sm font-medium">
                       {t.lugar}
                     </span>
 
@@ -1437,38 +1534,41 @@ export default function BodasDestino() {
                       name="lugar"
                       value={formulario.lugar}
                       onChange={cambiarCampo}
-                      className="w-full border border-neutral-300 px-4 py-3 outline-none focus:border-yellow-500"
+                      className="bodas-form-field w-full rounded-sm border border-neutral-300 bg-white px-3 py-2.5 text-sm outline-none"
                     />
                   </label>
 
                   {/* Servicios */}
                   <div className="sm:col-span-2 xl:col-span-3">
-                    <p className="mb-3 text-sm font-medium">
+                    <p className="mb-2 text-sm font-medium">
                       {t.serviciosLabel}
                     </p>
 
-                    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-2">
                       {t.opciones.map((opcion) => (
                         <label
                           key={opcion}
-                          className="flex cursor-pointer items-center gap-3 border border-neutral-200 p-3"
+                          className={`bodas-service-option flex cursor-pointer items-center gap-3 rounded-sm border px-3 py-2.5 text-sm transition-all duration-200 ${
+                            formulario.servicios.includes(opcion)
+                              ? "is-selected border-blue-600 bg-blue-600 text-white shadow-[0_0_12px_rgba(37,99,235,0.32)]"
+                              : "border-neutral-200 bg-white text-neutral-800 hover:border-blue-400 hover:shadow-[0_0_8px_rgba(37,99,235,0.16)]"
+                          }`}
                         >
                           <input
                             type="checkbox"
                             checked={formulario.servicios.includes(opcion)}
                             onChange={() => cambiarServicio(opcion)}
-                            className="accent-yellow-600"
+                            className="sr-only"
                           />
-
-                          <span className="text-sm">{opcion}</span>
+                          <span>{opcion}</span>
                         </label>
                       ))}
                     </div>
                   </div>
 
                   {/* Detalles */}
-                  <label className="block sm:col-span-2 xl:col-span-3">
-                    <span className="mb-2 block text-sm font-medium">
+                  <label className="block">
+                    <span className="mb-1.5 block text-sm font-medium">
                       {t.detalles}
                     </span>
 
@@ -1476,9 +1576,9 @@ export default function BodasDestino() {
                       name="detalles"
                       value={formulario.detalles}
                       onChange={cambiarCampo}
-                      rows={5}
+                      rows={2}
                       placeholder={t.detallesPlaceholder}
-                      className="w-full border border-neutral-300 px-4 py-3 outline-none focus:border-yellow-500"
+                      className="bodas-form-field w-full rounded-sm border border-neutral-300 bg-white px-3 py-2.5 text-sm outline-none"
                     />
                   </label>
 
@@ -1520,7 +1620,7 @@ export default function BodasDestino() {
                   {/* Enviar */}
                   <button
                     type="submit"
-                    className="mt-2 flex items-center justify-center gap-3 bg-black px-7 py-4 font-semibold text-white transition hover:bg-yellow-600 sm:col-span-2 xl:col-span-3"
+                    className="mt-1 flex items-center justify-center gap-3 rounded-sm bg-black px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
                   >
                     {metodo === "whatsapp"
                       ? t.enviarWhatsapp
@@ -1538,6 +1638,40 @@ export default function BodasDestino() {
             from { transform: translate3d(0, 0, 0); }
             to { transform: translate3d(-50%, 0, 0); }
           }
+          @keyframes bodasFormBlueGlow {
+            0%, 100% { box-shadow: 0 0 0 rgba(37, 99, 235, 0); }
+            50% { box-shadow: 0 0 13px rgba(37, 99, 235, 0.28); }
+          }
+          .bodas-form-field {
+            transition: border-color 180ms ease, box-shadow 220ms ease, background-color 180ms ease;
+          }
+          .bodas-form-field:hover {
+            border-color: rgba(37, 99, 235, 0.72);
+            box-shadow: 0 0 8px rgba(37, 99, 235, 0.15);
+          }
+          .bodas-form-field:focus,
+          .bodas-form-field:focus-visible {
+            border-color: #2563eb;
+            outline: 2px solid rgba(37, 99, 235, 0.2);
+            outline-offset: 1px;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.08), 0 0 14px rgba(37, 99, 235, 0.28);
+            animation: bodasFormBlueGlow 900ms ease-in-out 1;
+          }
+          .bodas-service-option:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 0 10px rgba(37, 99, 235, 0.2);
+          }
+          .bodas-service-option.is-selected {
+            border-color: #2563eb;
+            background: #2563eb;
+            color: #fff;
+            box-shadow: 0 0 13px rgba(37, 99, 235, 0.3);
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .bodas-form-field:focus { animation: none; }
+            .bodas-service-option { transition: none; }
+          }
+
           /* Banda a todo lo ancho de la ventana, aunque el contenido padre tenga max-width. */
           .bodas-sprinter-band {
             position: relative;
