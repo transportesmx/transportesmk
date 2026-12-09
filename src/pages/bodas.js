@@ -2,8 +2,6 @@
 import Head from "next/head";
 import { useState, useContext, useEffect, useRef } from "react";
 import {
-  FaWhatsapp,
-  FaEnvelope,
   FaCalendarAlt,
   FaClipboardList,
   FaBus,
@@ -102,7 +100,7 @@ export default function BodasDestino() {
       window.removeEventListener("resize", actualizarProgreso);
     };
   }, []);
-  const [metodo, setMetodo] = useState("whatsapp");
+  const [metodo] = useState("email");
   const [fotosVehiculos, setFotosVehiculos] = useState([0, 0, 0]);
   const [fotosNoDisponibles, setFotosNoDisponibles] = useState({});
   const [fotoGaleriaActiva, setFotoGaleriaActiva] = useState(0);
@@ -267,9 +265,6 @@ export default function BodasDestino() {
       detalles: "Detalles adicionales",
       detallesPlaceholder:
         "Horarios, puntos de encuentro, rutas o cualquier información importante...",
-      metodoTitulo: "Elige por qué medio te gustaría ser contactado",
-      enviarWhatsapp: "Enviar por WhatsApp",
-      enviarEmail: "Enviar solicitud",
       requerido:
         "Por favor complete su nombre y al menos un medio de contacto.",
       telefonoPlaceholder: "Número de teléfono",
@@ -342,9 +337,6 @@ export default function BodasDestino() {
       detalles: "Additional details",
       detallesPlaceholder:
         "Schedules, meeting points, routes or any important information...",
-      metodoTitulo: "How would you prefer us to contact you?",
-      enviarWhatsapp: "Send via WhatsApp",
-      enviarEmail: "Send request",
       requerido:
         "Please enter your name and at least one contact method.",
       telefonoPlaceholder: "Phone number",
@@ -497,15 +489,13 @@ export default function BodasDestino() {
     setEnviandoSolicitud(true);
 
     try {
-      // API instalada en el proyecto: pages/api/bodas-contacto.js (Resend).
-      // Envía siempre la solicitud al administrador y el acuse al cliente.
       const response = await fetch("/api/bodas-contacto", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formulario,
           idioma: idiomaPagina,
-          metodoContacto: metodo,
+          metodoContacto: "email",
         }),
       });
       const data = await response.json().catch(() => ({}));
@@ -518,10 +508,6 @@ export default function BodasDestino() {
       alert(idiomaPagina === "en"
         ? "Thank you! Your wedding inquiry was sent. A confirmation email has been sent to you."
         : "¡Gracias! Su solicitud de boda fue enviada. Recibirá un correo de confirmación.");
-
-      // La preferencia WhatsApp/Correo solo se registra en la solicitud enviada
-      // a /api/bodas-contacto. No abrimos WhatsApp automáticamente ni condicionamos
-      // el envío de correos a la opción elegida por el cliente.
     } catch (error) {
       alert(error?.message || (idiomaPagina === "en"
         ? "An error occurred while sending. Please try again."
@@ -1584,52 +1570,15 @@ export default function BodasDestino() {
                     />
                   </label>
 
-                  {/* Método de envío */}
-                  <div className="sm:col-span-12">
-                    <p className="mb-3 text-sm font-medium">
-                      {t.metodoTitulo}
-                    </p>
-
-                    <div className="flex flex-wrap gap-3">
-                      <button
-                        type="button"
-                        onClick={() => setMetodo("whatsapp")}
-                        className={`flex items-center gap-2 border px-5 py-3 ${
-                          metodo === "whatsapp"
-                            ? "border-green-600 bg-green-600 text-white"
-                            : "border-neutral-300"
-                        }`}
-                      >
-                        <FaWhatsapp />
-                        WhatsApp
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => setMetodo("email")}
-                        className={`flex items-center gap-2 border px-5 py-3 ${
-                          metodo === "email"
-                            ? "border-blue-600 bg-blue-600 text-white"
-                            : "border-neutral-300"
-                        }`}
-                      >
-                        <FaEnvelope />
-                        Email
-                      </button>
-                    </div>
-                  </div>
-
                   {/* Enviar */}
                   <button
                     type="submit"
                     disabled={enviandoSolicitud}
-                    className="mt-1 flex items-center justify-center gap-3 rounded-sm bg-black px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-wait disabled:opacity-60 sm:col-span-12"
+                    className="mt-1 flex items-center justify-center gap-3 rounded-sm bg-green-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-green-700 disabled:cursor-wait disabled:opacity-60 sm:col-span-12"
                   >
                     {enviandoSolicitud
                       ? (idiomaPagina === "en" ? "Sending..." : "Enviando...")
-                      : metodo === "whatsapp"
-                        ? t.enviarWhatsapp
-                        : t.enviarEmail}
+                      : (idiomaPagina === "en" ? "Send inquiry" : "Enviar solicitud")}
                   </button>
                 </form>
                 </div>
