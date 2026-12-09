@@ -156,7 +156,7 @@ export default function BodasDestino() {
     nombre: "",
     planner: "",
     telefono: "",
-    codigoPais: "+52",
+    codigoPais: "MX|+52",
     email: "",
     fecha: "",
     lugar: "",
@@ -181,25 +181,25 @@ export default function BodasDestino() {
         {
           titulo: "Transporte de invitados",
           texto:
-            "Traslados cómodos entre hoteles, ceremonia y recepción.",
+            "Distribución de grupos y unidades según el itinerario de la celebración.",
           icono: "users",
         },
         {
           titulo: "Servicio para novios",
           texto:
-            "Atención especial para la pareja y familiares cercanos.",
+            "Un vehículo reservado para la pareja, con atención discreta y personalizada.",
           icono: "car",
         },
         {
           titulo: "Traslados aeropuerto",
           texto:
-            "Recepción y traslado de invitados desde aeropuertos.",
+            "Organización de llegadas y conexión inicial con el alojamiento del evento.",
           icono: "plane",
         },
         {
           titulo: "Rutas y horarios",
           texto:
-            "Coordinación de horarios, puntos de encuentro y regresos.",
+            "Puntos de reunión y horarios definidos para cada etapa del itinerario.",
           icono: "calendar",
         },
       ],
@@ -223,19 +223,18 @@ export default function BodasDestino() {
       invitados: "Número aproximado de invitados",
       serviciosLabel: "¿Qué servicios necesita?",
       opciones: [
-        "Transporte de invitados",
+        "Transporte para invitados",
         "Traslados aeropuerto",
-        "Servicio para novios o VIP",
-        "Traslados entre hoteles y venue",
-        "Servicio de regreso",
+        "Servicio para novios VIP",
+        "Traslado entre hoteles y venue",
         "Otro servicio",
       ],
       detalles: "Detalles adicionales",
       detallesPlaceholder:
-        "Horarios, hoteles, aeropuertos, rutas o cualquier información importante...",
-      metodoTitulo: "Elija cómo enviar su solicitud",
+        "Horarios, puntos de encuentro, rutas o cualquier información importante...",
+      metodoTitulo: "Elige por qué medio te gustaría ser contactado",
       enviarWhatsapp: "Enviar por WhatsApp",
-      enviarEmail: "Enviar por correo",
+      enviarEmail: "Enviar solicitud",
       requerido:
         "Por favor complete su nombre y al menos un medio de contacto.",
       telefonoPlaceholder: "Número de teléfono",
@@ -258,25 +257,25 @@ export default function BodasDestino() {
         {
           titulo: "Guest transportation",
           texto:
-            "Comfortable transfers between hotels, ceremony and reception.",
+            "Group and vehicle planning according to the celebration itinerary.",
           icono: "users",
         },
         {
           titulo: "Wedding couple service",
           texto:
-            "Special transportation for the couple and close family.",
+            "A dedicated vehicle for the couple, with discreet and personalized attention.",
           icono: "car",
         },
         {
           titulo: "Airport transfers",
           texto:
-            "Airport pickup and transportation for wedding guests.",
+            "Arrival coordination and the initial connection to event accommodation.",
           icono: "plane",
         },
         {
           titulo: "Routes and schedules",
           texto:
-            "Coordination of schedules, meeting points and return trips.",
+            "Meeting points and departure times arranged for each itinerary stage.",
           icono: "calendar",
         },
       ],
@@ -302,17 +301,16 @@ export default function BodasDestino() {
       opciones: [
         "Guest transportation",
         "Airport transfers",
-        "Wedding couple or VIP service",
-        "Hotel and venue transfers",
-        "Return transportation",
+        "VIP transportation for the couple",
+        "Transfers between hotels and venue",
         "Other service",
       ],
       detalles: "Additional details",
       detallesPlaceholder:
-        "Schedules, hotels, airports, routes or any important information...",
-      metodoTitulo: "Choose how to send your request",
+        "Schedules, meeting points, routes or any important information...",
+      metodoTitulo: "How would you prefer us to contact you?",
       enviarWhatsapp: "Send via WhatsApp",
-      enviarEmail: "Send by email",
+      enviarEmail: "Send request",
       requerido:
         "Please enter your name and at least one contact method.",
       telefonoPlaceholder: "Phone number",
@@ -434,8 +432,9 @@ export default function BodasDestino() {
       "",
       `Nombre: ${formulario.nombre}`,
       `Wedding planner: ${formulario.planner || "No indicado"}`,
-      `Teléfono: ${formulario.codigoPais} ${formulario.telefono}`,
+      `Teléfono: ${formulario.codigoPais.split("|")[1] || formulario.codigoPais} ${formulario.telefono}`,
       `Correo: ${formulario.email || "No indicado"}`,
+      `Medio preferido de contacto: ${metodo === "whatsapp" ? "WhatsApp" : "Correo electrónico"}`,
       `Fecha: ${formulario.fecha || "Por confirmar"}`,
       `Lugar: ${formulario.lugar || "Por confirmar"}`,
       `Invitados: ${formulario.invitados || "Por confirmar"}`,
@@ -460,36 +459,36 @@ export default function BodasDestino() {
     return true;
   };
 
-  const enviarWhatsApp = () => {
-    if (!validarFormulario()) return;
-
-    if (!WHATSAPP_NUMBER) {
-      alert(
-        "Falta configurar el número de WhatsApp de Transportes MX en bodas.js."
-      );
-      return;
-    }
-
-    const mensaje = encodeURIComponent(prepararMensaje());
-
-    window.open(
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${mensaje}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
-  };
-
-  const enviarEmail = () => {
+  // La solicitud siempre se prepara para el correo administrativo.
+  // mailto abre un borrador en el correo del visitante; no es un envío servidor.
+  const enviarSolicitud = () => {
     if (!validarFormulario()) return;
 
     const asunto = encodeURIComponent(
       "Solicitud de cotización para boda - Transportes MX"
     );
-
     const cuerpo = encodeURIComponent(prepararMensaje());
-
-    window.location.href =
+    const correoAdmin =
       `mailto:contacto@transportesmx.org?subject=${asunto}&body=${cuerpo}`;
+
+    if (metodo === "whatsapp") {
+      if (!WHATSAPP_NUMBER) {
+        alert(
+          "Para abrir WhatsApp, primero configura WHATSAPP_NUMBER en bodas.js. La solicitud también se prepara para el correo administrativo."
+        );
+      } else {
+        const mensaje = encodeURIComponent(prepararMensaje());
+        window.open(
+          `https://wa.me/${WHATSAPP_NUMBER}?text=${mensaje}`,
+          "_blank",
+          "noopener,noreferrer"
+        );
+      }
+    }
+
+    // Siempre se dirige la solicitud al administrador, cualquiera que sea
+    // el canal preferido de contacto seleccionado.
+    window.location.href = correoAdmin;
   };
 
   const abrirFormulario = () => {
@@ -510,7 +509,7 @@ export default function BodasDestino() {
 
         <meta
           name="description"
-          content="Transporte para bodas destino en San Miguel de Allende. Traslados de invitados, novios, aeropuertos, hoteles y venues con Transportes MX."
+          content="Flotilla y coordinación de transporte para bodas y eventos en San Miguel de Allende: movilidad de invitados, pareja y conexiones entre hoteles y venue con Transportes MX."
         />
 
         <meta
@@ -592,7 +591,7 @@ export default function BodasDestino() {
 
                 <a
                   href={BOOKING_URL}
-                  className="rounded-sm border border-white/70 px-7 py-4 font-semibold text-white transition hover:bg-white hover:text-black"
+                  className="px-7 py-4 font-semibold text-white transition hover:text-yellow-300"
                 >
                   {t.reservar}
                 </a>
@@ -851,10 +850,10 @@ export default function BodasDestino() {
                 TRANSPORTES MX
               </p>
               <h2 className="text-3xl font-light text-neutral-900 md:text-4xl">
-                {idiomaPagina === "en" ? "Guest transportation" : "Traslado para invitados"}
+                {idiomaPagina === "en" ? "Our event fleet" : "Nuestra flotilla para eventos"}
               </h2>
               <p className="mt-3 text-neutral-600">
-                {idiomaPagina === "en" ? "Our fleet" : "Nuestra flotilla"}
+                {idiomaPagina === "en" ? "Comfortable vehicles for your celebration" : "Vehículos cómodos para cada celebración"}
               </p>
             </div>
 
@@ -923,9 +922,6 @@ export default function BodasDestino() {
                       >
                         <FaChevronLeft className="text-xs" />
                       </button>
-                      <span className="whitespace-nowrap text-[11px] font-medium text-neutral-600 sm:text-xs">
-                        {fotosVehiculos[indice] + 1} / {fotosFlotilla[indice].length}
-                      </span>
                       <button
                         type="button"
                         onClick={() => cambiarFotoVehiculo(indice, 1)}
@@ -1175,12 +1171,6 @@ export default function BodasDestino() {
                     <FaChevronRight />
                   </button>
                 </div>
-
-                <div className="mt-7 flex items-center justify-center gap-3 text-sm tracking-wider text-neutral-300">
-                  <span>{String(fotoGaleriaActiva + 1).padStart(2, "0")}</span>
-                  <span className="text-yellow-500">/</span>
-                  <span>{String(galeriaVehiculos.length).padStart(2, "0")}</span>
-                </div>
                 <p className="mt-3 text-center text-xs text-neutral-500">
                   {idiomaPagina === "en"
                     ? "Select a side photo or use the arrows. The gallery advances automatically every 3 seconds."
@@ -1286,23 +1276,23 @@ export default function BodasDestino() {
         {/* FORMULARIO LATERAL */}
         {mostrarFormulario && (
           <>
-            {/* Fondo oscuro */}
-            <button
-              type="button"
-              aria-label={t.cerrar}
-              onClick={cerrarFormulario}
-              className="fixed inset-0 z-[100] cursor-default bg-black/60"
-            />
-
-            {/* Panel derecho */}
+            {/* Fondo oscuro clicable; el panel detiene el clic para no cerrarse */}
             <aside
               id="formulario-cotizacion"
-              className="fixed right-0 top-0 z-[101] h-screen w-full max-w-xl overflow-y-auto bg-white shadow-2xl"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="titulo-formulario-cotizacion"
+              onClick={cerrarFormulario}
+              className="fixed inset-0 z-[101] flex items-center justify-center bg-black/60 p-3 sm:p-5"
             >
-              <div className="min-h-full w-full bg-white p-6 md:p-10">
+              <div
+                className="relative mx-auto max-h-[calc(100dvh-1.5rem)] w-[min(96vw,1100px)] overflow-y-auto bg-white shadow-2xl sm:max-h-[calc(100dvh-2.5rem)]"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="w-full bg-white p-4 sm:p-6 lg:p-8">
                 <div className="mb-8 flex items-start justify-between gap-5">
                   <div>
-                    <h2 className="text-2xl font-semibold md:text-3xl">
+                    <h2 id="titulo-formulario-cotizacion" className="text-2xl font-semibold md:text-3xl">
                       {t.formularioTitulo}
                     </h2>
 
@@ -1325,13 +1315,9 @@ export default function BodasDestino() {
                   onSubmit={(e) => {
                     e.preventDefault();
 
-                    if (metodo === "whatsapp") {
-                      enviarWhatsApp();
-                    } else {
-                      enviarEmail();
-                    }
+                    enviarSolicitud();
                   }}
-                  className="grid gap-5"
+                  className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3"
                 >
                   {/* Nombre */}
                   <label className="block">
@@ -1373,13 +1359,15 @@ export default function BodasDestino() {
                         name="codigoPais"
                         value={formulario.codigoPais}
                         onChange={cambiarCampo}
-                        className="w-32 border border-neutral-300 bg-white px-2"
+                        aria-label="País y lada"
+                        title="Selecciona país y lada"
+                        className="w-[112px] shrink-0 border border-neutral-300 bg-white px-1.5 text-sm text-neutral-800"
                       >
-                        <option value="+52">🇲🇽 México +52</option>
-                        <option value="+1">🇺🇸 USA +1</option>
-                        <option value="+1">🇨🇦 Canadá +1</option>
-                        <option value="+44">🇬🇧 UK +44</option>
-                        <option value="+34">🇪🇸 España +34</option>
+                        <option value="MX|+52">🇲🇽 MX +52</option>
+                        <option value="US|+1">🇺🇸 US +1</option>
+                        <option value="CA|+1">🇨🇦 CA +1</option>
+                        <option value="GB|+44">🇬🇧 GB +44</option>
+                        <option value="ES|+34">🇪🇸 ES +34</option>
                       </select>
 
                       <input
@@ -1419,7 +1407,7 @@ export default function BodasDestino() {
                       type="date"
                       value={formulario.fecha}
                       onChange={cambiarCampo}
-                      className="w-full border border-neutral-300 px-4 py-3 outline-none focus:border-yellow-500"
+                      className="w-full appearance-none border border-neutral-300 bg-white px-4 py-3 text-neutral-800 [color-scheme:light] outline-none focus:border-yellow-500"
                     />
                   </label>
 
@@ -1454,12 +1442,12 @@ export default function BodasDestino() {
                   </label>
 
                   {/* Servicios */}
-                  <div>
+                  <div className="sm:col-span-2 xl:col-span-3">
                     <p className="mb-3 text-sm font-medium">
                       {t.serviciosLabel}
                     </p>
 
-                    <div className="grid gap-3">
+                    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                       {t.opciones.map((opcion) => (
                         <label
                           key={opcion}
@@ -1479,7 +1467,7 @@ export default function BodasDestino() {
                   </div>
 
                   {/* Detalles */}
-                  <label className="block">
+                  <label className="block sm:col-span-2 xl:col-span-3">
                     <span className="mb-2 block text-sm font-medium">
                       {t.detalles}
                     </span>
@@ -1495,7 +1483,7 @@ export default function BodasDestino() {
                   </label>
 
                   {/* Método de envío */}
-                  <div>
+                  <div className="sm:col-span-2 xl:col-span-3">
                     <p className="mb-3 text-sm font-medium">
                       {t.metodoTitulo}
                     </p>
@@ -1532,13 +1520,14 @@ export default function BodasDestino() {
                   {/* Enviar */}
                   <button
                     type="submit"
-                    className="mt-3 flex items-center justify-center gap-3 bg-black px-7 py-4 font-semibold text-white transition hover:bg-yellow-600"
+                    className="mt-2 flex items-center justify-center gap-3 bg-black px-7 py-4 font-semibold text-white transition hover:bg-yellow-600 sm:col-span-2 xl:col-span-3"
                   >
                     {metodo === "whatsapp"
                       ? t.enviarWhatsapp
                       : t.enviarEmail}
                   </button>
                 </form>
+                </div>
               </div>
             </aside>
           </>
@@ -1626,4 +1615,3 @@ export default function BodasDestino() {
     </>
   );
 }
-
