@@ -22,6 +22,7 @@
     "heic2any": "^0.0.4",
     "jspdf": "^4.1.0",
     "jspdf-autotable": "^5.0.7",
+    "libphonenumber-js": "^1.12.0",
     "next": "^16.1.1",
     "react": "^19.2.3",
     "react-datepicker": "^8.0.0",
