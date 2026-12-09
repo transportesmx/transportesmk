@@ -3,6 +3,7 @@ import React, { Fragment, useEffect, useState } from "react";
 import Head from "next/head";
 
 import About from "@/components/About";
+import Aeropuerto from "@/components/Aeropuerto";
 import Boda from "@/components/Bodas";
 import Chofer from "@/components/Chofer";
 import Ejecutivo from "@/components/Ejecutivo";
@@ -23,29 +24,24 @@ function BarraProgresoScroll() {
     let frame = null;
 
     const actualizarProgreso = () => {
-      if (frame !== null) {
-        window.cancelAnimationFrame(frame);
-      }
+      if (frame !== null) window.cancelAnimationFrame(frame);
 
       frame = window.requestAnimationFrame(() => {
         const documento = document.documentElement;
+
         const alturaDocumento = Math.max(
           documento.scrollHeight,
           document.body.scrollHeight
         );
 
-        const distanciaRecorrible =
-          alturaDocumento - window.innerHeight;
+        const distanciaRecorrible = alturaDocumento - window.innerHeight;
 
         const porcentaje =
           distanciaRecorrible > 0
             ? (window.scrollY / distanciaRecorrible) * 100
             : 0;
 
-        setProgreso(
-          Math.min(100, Math.max(0, porcentaje))
-        );
-
+        setProgreso(Math.min(100, Math.max(0, porcentaje)));
         frame = null;
       });
     };
@@ -59,19 +55,10 @@ function BarraProgresoScroll() {
     window.addEventListener("resize", actualizarProgreso);
 
     return () => {
-      if (frame !== null) {
-        window.cancelAnimationFrame(frame);
-      }
+      if (frame !== null) window.cancelAnimationFrame(frame);
 
-      window.removeEventListener(
-        "scroll",
-        actualizarProgreso
-      );
-
-      window.removeEventListener(
-        "resize",
-        actualizarProgreso
-      );
+      window.removeEventListener("scroll", actualizarProgreso);
+      window.removeEventListener("resize", actualizarProgreso);
     };
   }, []);
 
@@ -114,31 +101,25 @@ export default function Home() {
         </title>
       </Head>
 
-      {/* Barra de progreso de la página principal */}
       <BarraProgresoScroll />
 
       <Hero />
-
       <About />
 
+      {/* Nueva sección de traslados de aeropuerto */}
+      <Aeropuerto />
+
+      {/* Sección de bodas */}
       <Boda />
 
       <Chofer />
-
       <Ejecutivo />
-
       <Autobus />
-
       <Tours />
-
       <Testimonios />
-
       <Galeria />
-
       <Faqs />
-
       <Clientes />
-
       <Clientes2 />
     </Fragment>
   );
