@@ -1331,7 +1331,7 @@ export default function BodasDestino() {
               className="fixed inset-0 z-[101] flex items-center justify-center bg-black/60 p-3 sm:p-5"
             >
               <div
-                className="relative mx-auto max-h-[calc(100dvh-1.5rem)] w-[min(94vw,680px)] overflow-y-auto bg-white shadow-2xl sm:max-h-[calc(100dvh-2.5rem)]"
+                className="relative mx-auto max-h-[calc(100dvh-1.5rem)] w-[min(96vw,980px)] overflow-y-auto bg-white shadow-2xl sm:max-h-[calc(100dvh-2.5rem)]"
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="w-full bg-white p-4 sm:p-5">
@@ -1362,10 +1362,10 @@ export default function BodasDestino() {
 
                     enviarSolicitud();
                   }}
-                  className="grid grid-cols-1 gap-3"
+                  className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-12"
                 >
                   {/* Nombre */}
-                  <label className="block">
+                  <label className="block min-w-0 sm:col-span-4">
                     <span className="mb-1.5 block text-sm font-medium">
                       {t.nombre} *
                     </span>
@@ -1380,7 +1380,7 @@ export default function BodasDestino() {
                   </label>
 
                   {/* Wedding planner */}
-                  <label className="block">
+                  <label className="block min-w-0 sm:col-span-4">
                     <span className="mb-1.5 block text-sm font-medium">
                       {t.planner}
                     </span>
@@ -1394,7 +1394,7 @@ export default function BodasDestino() {
                   </label>
 
                   {/* Teléfono */}
-                  <div>
+                  <div className="min-w-0 sm:col-span-4">
                     <span className="mb-1.5 block text-sm font-medium">
                       {t.telefono}
                     </span>
@@ -1405,7 +1405,7 @@ export default function BodasDestino() {
                         aria-label={idiomaPagina === "en" ? "Choose country calling code" : "Elegir país y lada"}
                         aria-expanded={mostrarSelectorPais}
                         onClick={() => setMostrarSelectorPais((visible) => !visible)}
-                        className="flex w-[118px] shrink-0 items-center justify-center gap-1.5 rounded-l-sm border border-neutral-300 bg-white px-2 text-xs text-neutral-800 transition hover:border-blue-500 hover:bg-blue-50"
+                        className="flex h-[42px] w-[118px] shrink-0 items-center justify-center gap-1.5 rounded-l-sm border border-neutral-300 bg-white px-2 text-xs text-neutral-800 transition hover:border-blue-500 hover:bg-blue-50"
                       >
                         <BanderaLada iso={(formulario.codigoPais.split("|")[0] || "MX")} />
                         <span>{formulario.codigoPais.split("|")[0] || "MX"}</span>
@@ -1446,13 +1446,13 @@ export default function BodasDestino() {
                         value={formulario.telefono}
                         onChange={cambiarCampo}
                         placeholder={t.telefonoPlaceholder}
-                        className="bodas-form-field min-w-0 flex-1 rounded-r-sm border border-l-0 border-neutral-300 bg-white px-3 py-2.5 text-sm outline-none"
+                        className="bodas-form-field h-[42px] min-w-0 flex-1 rounded-r-sm border border-l-0 border-neutral-300 bg-white px-3 py-2.5 text-sm outline-none"
                       />
                     </div>
                   </div>
 
                   {/* Correo */}
-                  <label className="block">
+                  <label className="block min-w-0 sm:col-span-8">
                     <span className="mb-1.5 block text-sm font-medium">
                       {t.email}
                     </span>
@@ -1467,7 +1467,7 @@ export default function BodasDestino() {
                   </label>
 
                   {/* Fecha */}
-                  <label className="block">
+                  <label className="block min-w-0 sm:col-span-4">
                     <span className="mb-1.5 block text-sm font-medium">
                       {t.fecha}
                     </span>
@@ -1509,7 +1509,7 @@ export default function BodasDestino() {
                   </label>
 
                   {/* Invitados */}
-                  <label className="block">
+                  <label className="block min-w-0 sm:col-span-4">
                     <span className="mb-1.5 block text-sm font-medium">
                       {t.invitados}
                     </span>
@@ -1525,7 +1525,7 @@ export default function BodasDestino() {
                   </label>
 
                   {/* Lugar */}
-                  <label className="block">
+                  <label className="block min-w-0 sm:col-span-8">
                     <span className="mb-1.5 block text-sm font-medium">
                       {t.lugar}
                     </span>
@@ -1539,12 +1539,12 @@ export default function BodasDestino() {
                   </label>
 
                   {/* Servicios */}
-                  <div className="sm:col-span-2 xl:col-span-3">
+                  <div className="min-w-0 sm:col-span-12">
                     <p className="mb-2 text-sm font-medium">
                       {t.serviciosLabel}
                     </p>
 
-                    <div className="grid grid-cols-1 gap-2">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
                       {t.opciones.map((opcion) => (
                         <label
                           key={opcion}
@@ -1552,7 +1552,7 @@ export default function BodasDestino() {
                             formulario.servicios.includes(opcion)
                               ? "is-selected border-blue-600 bg-blue-600 text-white shadow-[0_0_12px_rgba(37,99,235,0.32)]"
                               : "border-neutral-200 bg-white text-neutral-800 hover:border-blue-400 hover:shadow-[0_0_8px_rgba(37,99,235,0.16)]"
-                          }`}
+                          }}`}
                         >
                           <input
                             type="checkbox"
@@ -1567,7 +1567,7 @@ export default function BodasDestino() {
                   </div>
 
                   {/* Detalles */}
-                  <label className="block">
+                  <label className="block min-w-0 sm:col-span-12">
                     <span className="mb-1.5 block text-sm font-medium">
                       {t.detalles}
                     </span>
@@ -1576,14 +1576,14 @@ export default function BodasDestino() {
                       name="detalles"
                       value={formulario.detalles}
                       onChange={cambiarCampo}
-                      rows={2}
+                      rows={4}
                       placeholder={t.detallesPlaceholder}
-                      className="bodas-form-field w-full rounded-sm border border-neutral-300 bg-white px-3 py-2.5 text-sm outline-none"
+                      className="bodas-form-field min-h-[112px] w-full resize-y rounded-sm border border-neutral-300 bg-white px-3 py-2.5 text-sm outline-none"
                     />
                   </label>
 
                   {/* Método de envío */}
-                  <div className="sm:col-span-2 xl:col-span-3">
+                  <div className="sm:col-span-12">
                     <p className="mb-3 text-sm font-medium">
                       {t.metodoTitulo}
                     </p>
@@ -1620,7 +1620,7 @@ export default function BodasDestino() {
                   {/* Enviar */}
                   <button
                     type="submit"
-                    className="mt-1 flex items-center justify-center gap-3 rounded-sm bg-black px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+                    className="mt-1 flex items-center justify-center gap-3 rounded-sm bg-black px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 sm:col-span-12"
                   >
                     {metodo === "whatsapp"
                       ? t.enviarWhatsapp
