@@ -112,7 +112,7 @@ function Aeropuerto() {
       }}
       variants={containerVariants}
     >
-      {/* Sombra neutral ligera para conservar los colores de la fotografía */}
+      {/* Oscurecimiento ligero para conservar los colores de la fotografía */}
       <div className="absolute inset-0 -z-10 bg-black/30" />
 
       <div className="mx-auto max-w-7xl px-5 pt-24 pb-16 sm:px-8 md:pt-28 md:pb-20 lg:px-12 lg:pt-28 lg:pb-24">
@@ -136,7 +136,7 @@ function Aeropuerto() {
               {contenido.subtitle}
             </h3>
 
-            {/* Lista de los cuatro aeropuertos */}
+            {/* CUATRO AEROPUERTOS */}
             <div className="space-y-3">
               {contenido.airports.map((airport) => (
                 <div
@@ -166,8 +166,9 @@ function Aeropuerto() {
             variants={itemVariants}
             className="flex h-full flex-col lg:pl-10"
           >
-            {/* Texto superior */}
-            <div>
+
+            {/* TÍTULO Y DESCRIPCIÓN: UN POCO MÁS ABAJO */}
+            <div className="lg:pt-12">
               <h3 className="mb-5 text-3xl font-semibold leading-tight text-white drop-shadow-lg sm:text-4xl">
                 {contenido.cityTitle}
               </h3>
@@ -179,13 +180,10 @@ function Aeropuerto() {
               </p>
             </div>
 
-            {/* Elementos inferiores: frase primero y botón después */}
-            <div className="mt-auto pt-8 lg:pt-0">
+            {/* BOTÓN Y TEXTO AL FINAL */}
+            <div className="mt-auto flex flex-col items-start pt-10">
 
-              <p className="mb-5 text-xs leading-6 text-white drop-shadow-md sm:text-sm">
-                {contenido.note}
-              </p>
-
+              {/* BOTÓN PRIMERO */}
               <Link
                 href="/reservar"
                 className="inline-flex items-center justify-center rounded-full bg-white px-9 py-4 text-base font-bold text-gray-900 shadow-xl transition duration-300 hover:-translate-y-1 hover:bg-gray-100"
@@ -196,6 +194,11 @@ function Aeropuerto() {
                   →
                 </span>
               </Link>
+
+              {/* TEXTO DE SERVICIO DEBAJO DEL BOTÓN */}
+              <p className="mt-5 text-xs leading-6 text-white drop-shadow-md sm:text-sm">
+                {contenido.note}
+              </p>
 
             </div>
           </motion.div>
