@@ -25,85 +25,102 @@ const escapeHtml = (value = "") =>
 
 const validEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
+
+const emailShell = (eyebrow, title, intro, content, footer = true) => `
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#FFF8FA;font-family:Arial,Helvetica,sans-serif;color:#252321">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0">${escapeHtml(intro)}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8FA;padding:18px 8px">
+    <tr><td align="center">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;background:#fffdf9;border:1px solid #F5A9CB">
+        <tr><td align="center" style="padding:24px 20px;background:#171717;border-bottom:5px solid #E83E82">
+          <img src="${LOGO_URL}" width="145" alt="Transportes MX" style="display:block;width:145px;max-width:70%;height:auto;margin:0 auto 10px;border:0">
+          <div style="font-size:11px;letter-spacing:3px;color:#F5A9CB;text-align:center">${eyebrow}</div>
+          <h1 style="margin:9px 0 0;color:#fff;font-size:25px;line-height:1.25;font-weight:700;text-align:center">${title}</h1>
+        </td></tr>
+        <tr><td style="padding:20px 22px 22px">${content}</td></tr>
+        ${footer ? `<tr><td style="padding:16px 20px;background:#171717;border-top:4px solid #E83E82;color:#fff;text-align:center">
+          <div style="font-size:13px;font-weight:bold;letter-spacing:.4px">TRANSPORTES MX</div>
+          <div style="font-size:12px;line-height:1.9;color:#eee;margin-top:6px">
+            <a href="https://transportesmx.org" style="color:#F5A9CB;text-decoration:none">transportesmx.org</a><br>
+            <a href="mailto:${ADMIN_EMAIL}" style="color:#F5A9CB;text-decoration:none">${ADMIN_EMAIL}</a><br>
+            <a href="tel:+524151393219" style="color:#fff;text-decoration:none">+52 415 139 3219</a><br>
+            <span style="color:#FCE4EF">San Miguel de Allende · Guanajuato</span>
+          </div>
+        </td></tr>` : ""}
+      </table>
+      <div style="max-width:640px;padding:10px 8px 0;color:#8b867e;font-size:10px;line-height:1.5;text-align:center">Bodas Destino · Transporte y coordinación de invitados</div>
+    </td></tr>
+  </table>
+</body></html>`;
+
+const requestEntries = (data, isEnglish = false) => [
+  [isEnglish ? "Couple / contact" : "Nombre / pareja", data.nombre],
+  ["Wedding planner", data.planner || (isEnglish ? "Not provided" : "No indicado")],
+  [isEnglish ? "Phone" : "Teléfono", data.telefonoCompleto || (isEnglish ? "Not provided" : "No indicado")],
+  [isEnglish ? "Email" : "Correo electrónico", data.email],
+  [isEnglish ? "Wedding date" : "Fecha de boda", data.fecha || (isEnglish ? "To be confirmed" : "Por confirmar")],
+  [isEnglish ? "Approx. guests" : "Invitados aproximados", data.invitados || (isEnglish ? "To be confirmed" : "Por confirmar")],
+  [isEnglish ? "Venue" : "Lugar del evento", data.lugar || (isEnglish ? "To be confirmed" : "Por confirmar")],
+  [isEnglish ? "Requested services" : "Servicios solicitados", data.servicios.join(", ") || (isEnglish ? "To be defined" : "Por definir")],
+  [isEnglish ? "Additional details" : "Detalles adicionales", data.detalles || (isEnglish ? "None" : "Sin comentarios")],
+  
+];
+
+const detailTable = (entries, compact = false) => `
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;border:1px solid #F5A9CB">
+  ${entries.map(([label, value]) => `<tr>
+    <th width="39%" valign="top" style="padding:${compact ? "9px 10px" : "11px 12px"};text-align:left;background:#FCE4EF;border-bottom:1px solid #F5A9CB;color:#37332c;font-size:${compact ? "12px" : "13px"};line-height:1.4;font-weight:700">${escapeHtml(label)}</th>
+    <td valign="top" style="padding:${compact ? "9px 10px" : "11px 12px"};border-bottom:1px solid #F5A9CB;color:#302e2a;font-size:${compact ? "12px" : "13px"};line-height:1.5;white-space:pre-wrap;word-break:break-word">${escapeHtml(value)}</td>
+  </tr>`).join("")}
+</table>`;
+
 function buildAdminEmail(data) {
-  const entries = [
-    ["Nombre / pareja", data.nombre],
-    ["Wedding planner", data.planner || "No indicado"],
-    ["Teléfono", data.telefonoCompleto || "No indicado"],
-    ["Correo electrónico", data.email],
-    ["Fecha de boda", data.fecha || "Por confirmar"],
-    ["Invitados aproximados", data.invitados || "Por confirmar"],
-    ["Lugar del evento", data.lugar || "Por confirmar"],
-    ["Servicios solicitados", data.servicios.join(", ") || "Por definir"],
-    ["Detalles adicionales", data.detalles || "Sin comentarios"],
-    ["Medio preferido de contacto", data.metodoContacto],
-  ];
-
-  const rows = entries.map(([label, value]) => `
-    <tr>
-      <th style="width:34%;padding:13px 15px;text-align:left;vertical-align:top;background:#FCE4EF;border-bottom:1px solid #F5A9CB;font-size:14px;font-weight:600">${escapeHtml(label)}</th>
-      <td style="padding:13px 15px;vertical-align:top;border-bottom:1px solid #F5A9CB;font-size:14px;line-height:1.55;white-space:pre-wrap">${escapeHtml(value)}</td>
-    </tr>`).join("");
-
-  return `
-  <div style="margin:0;padding:24px;background:#FFF8FA;font-family:Arial,Helvetica,sans-serif;color:#242322">
-    <div style="max-width:700px;margin:0 auto;background:#fff;border:1px solid #F5A9CB">
-      <div style="padding:22px 26px;background:#222;color:#fff;border-bottom:4px solid #E83E82">
-        <img src="${LOGO_URL}" alt="Transportes MX" style="display:block;max-width:150px;max-height:45px;margin-bottom:14px">
-        <div style="font-size:11px;letter-spacing:2px;color:#F5A9CB">BODAS DESTINO</div>
-        <h1 style="font-size:23px;line-height:1.3;margin:8px 0 0">Nueva solicitud de boda</h1>
-      </div>
-      <div style="padding:24px 26px">
-        <p style="margin:0 0 18px;font-size:15px;line-height:1.6">Se recibió una nueva solicitud desde el formulario de bodas de transportesmx.org.</p>
-        <table role="presentation" style="width:100%;border-collapse:collapse;border:1px solid #F5A9CB">${rows}</table>
-        <p style="margin:22px 0 0;font-size:12px;color:#777">Transportes MX · Solicitud recibida desde el sitio web</p>
-      </div>
-    </div>
-  </div>`;
+  const entries = requestEntries(data);
+  const emailLink = `mailto:${encodeURIComponent(data.email)}?subject=${encodeURIComponent(`Seguimiento de su solicitud de boda | Transportes MX`)}`;
+  const phoneDigits = (data.telefonoCompleto || "").replace(/[^+0-9]/g, "");
+  const content = `
+    <p style="margin:0 0 8px;color:#E83E82;font-size:11px;font-weight:bold;letter-spacing:1.5px;text-align:center">NUEVO LEAD · BODAS DESTINO</p>
+    <p style="margin:0 0 18px;color:#292621;font-size:15px;line-height:1.6;text-align:center">Entró una nueva solicitud desde el formulario de <strong>transportesmx.org</strong>. Revisa los datos y da seguimiento al cliente.</p>
+    <div style="padding:10px 12px;margin:0 0 10px;background:#E83E82;color:#171717;font-size:14px;font-weight:bold;text-align:center;border-radius:5px">RESUMEN DE LA SOLICITUD</div>
+    ${detailTable(entries, true)}
+    <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin-top:18px"><tr>
+      <td align="center" style="padding:4px"><a href="${emailLink}" style="display:inline-block;background:#E83E82;color:#fff;text-decoration:none;font-size:13px;font-weight:bold;padding:12px 16px;border-radius:5px">Responder al cliente</a></td>
+      ${phoneDigits ? `<td align="center" style="padding:4px"><a href="tel:${escapeHtml(phoneDigits)}" style="display:inline-block;background:#222;color:#fff;text-decoration:none;font-size:13px;font-weight:bold;padding:12px 16px;border-radius:5px">Llamar</a></td>` : ""}
+    </tr></table>
+    <p style="margin:18px 0 0;color:#777;font-size:11px;line-height:1.5;text-align:center">La respuesta desde Gmail debe dirigirse al correo del interesado indicado arriba (Reply-To).</p>`;
+  return emailShell("BODAS DESTINO", "Nueva solicitud de boda", "Nueva solicitud de boda recibida", content);
 }
 
 function buildCustomerEmail(data) {
   const isEnglish = data.idioma === "en";
   const subject = isEnglish
-    ? "Thank you for contacting Transportes MX"
-    : "Gracias por contactar a Transportes MX";
-
-  const html = isEnglish
+    ? "We received your wedding transportation inquiry | Transportes MX"
+    : "Recibimos su solicitud de boda | Transportes MX";
+  const entries = requestEntries(data, isEnglish);
+  const content = isEnglish
     ? `
-      <div style="font-family:Arial,Helvetica,sans-serif;color:#242322;max-width:620px;margin:0 auto;border:1px solid #F5A9CB">
-        <div style="background:#222;color:#fff;padding:24px;border-bottom:4px solid #E83E82">
-          <img src="${LOGO_URL}" alt="Transportes MX" style="display:block;max-width:150px;max-height:45px;margin-bottom:14px">
-          <h1 style="font-size:23px;margin:0">Thank you for contacting us!</h1>
-        </div>
-        <div style="padding:25px;line-height:1.7;font-size:15px">
-          <p>Hello ${escapeHtml(data.nombre)},</p>
-          <p>Thank you for contacting <strong>Transportes MX</strong> and considering us for your wedding guest transportation.</p>
-          <p>We have received your inquiry. Our team will review the information and get in touch with you as soon as possible to assist you and prepare a personalized proposal.</p>
-          <p>It will be our pleasure to help make your guests' transportation comfortable, safe and well organized.</p>
-          <p>Thank you for your trust.</p>
-          <p style="margin-top:24px"><strong>Transportes MX</strong><br><a href="https://transportesmx.org" style="color:#E83E82">transportesmx.org</a><br><a href="mailto:${ADMIN_EMAIL}" style="color:#E83E82">${ADMIN_EMAIL}</a></p>
-        </div>
-      </div>`
+      <p style="margin:0 0 16px;color:#E83E82;font-size:11px;font-weight:bold;letter-spacing:1.5px;text-align:center">REQUEST CONFIRMED</p>
+      <p style="margin:0 0 15px;font-size:15px;line-height:1.7">Hello <strong>${escapeHtml(data.nombre)}</strong>,</p>
+      <p style="margin:0 0 15px;font-size:14px;line-height:1.75">Thank you for contacting <strong>Transportes MX</strong> and considering us for your wedding transportation. We have successfully received your request. Our team will review the details and contact you to prepare a personalized proposal.</p>
+      <div style="padding:12px 14px;margin:18px 0;background:#FCE4EF;border-left:4px solid #E83E82;font-size:13px;line-height:1.55"><strong>Your request is registered.</strong><br>Please check the information below. If anything needs to be corrected, simply reply to this email.</div>
+      <div style="margin:0 0 9px;color:#E83E82;font-size:12px;font-weight:bold;letter-spacing:1px">YOUR REQUEST DETAILS</div>
+      ${detailTable(entries, true)}
+      <p style="margin:18px 0 0;font-size:14px;line-height:1.7">It will be a pleasure to help make your guests’ transportation comfortable, safe and well organized.</p>
+      <p style="margin:14px 0 0;font-size:14px;line-height:1.6">Thank you for your trust.<br><strong>Transportes MX</strong></p>`
     : `
-      <div style="font-family:Arial,Helvetica,sans-serif;color:#242322;max-width:620px;margin:0 auto;border:1px solid #F5A9CB">
-        <div style="background:#222;color:#fff;padding:24px;border-bottom:4px solid #E83E82">
-          <img src="${LOGO_URL}" alt="Transportes MX" style="display:block;max-width:150px;max-height:45px;margin-bottom:14px">
-          <h1 style="font-size:23px;margin:0">¡Gracias por contactarnos!</h1>
-        </div>
-        <div style="padding:25px;line-height:1.7;font-size:15px">
-          <p>Hola ${escapeHtml(data.nombre)},</p>
-          <p>Muchas gracias por contactar a <strong>Transportes MX</strong> y por considerarnos para el transporte de los invitados de su boda.</p>
-          <p>Hemos recibido correctamente su solicitud. Nuestro equipo revisará la información y, tan pronto como nos sea posible, nos pondremos en contacto con usted para atender sus necesidades y preparar una propuesta personalizada.</p>
-          <p>Será un gusto ayudarles a que el transporte de sus invitados sea cómodo, seguro y organizado.</p>
-          <p>Gracias por confiar en nosotros.</p>
-          <p style="margin-top:24px"><strong>Transportes MX</strong><br><a href="https://transportesmx.org" style="color:#E83E82">transportesmx.org</a><br><a href="mailto:${ADMIN_EMAIL}" style="color:#E83E82">${ADMIN_EMAIL}</a></p>
-        </div>
-      </div>`;
-
-  const text = isEnglish
-    ? `Hello ${data.nombre},\n\nThank you for contacting Transportes MX. We have received your wedding inquiry and will contact you as soon as possible to assist you and prepare a personalized proposal.\n\nTransportes MX\nhttps://transportesmx.org\n${ADMIN_EMAIL}`
-    : `Hola ${data.nombre},\n\nMuchas gracias por contactar a Transportes MX. Hemos recibido su solicitud de boda y tan pronto como nos sea posible nos pondremos en contacto para atenderle y preparar una propuesta personalizada.\n\nTransportes MX\nhttps://transportesmx.org\n${ADMIN_EMAIL}`;
-
+      <p style="margin:0 0 16px;color:#E83E82;font-size:11px;font-weight:bold;letter-spacing:1.5px;text-align:center">SOLICITUD CONFIRMADA</p>
+      <p style="margin:0 0 15px;font-size:15px;line-height:1.7">Hola <strong>${escapeHtml(data.nombre)}</strong>,</p>
+      <p style="margin:0 0 15px;font-size:14px;line-height:1.75">Muchas gracias por contactar a <strong>Transportes MX</strong> y considerarnos para el transporte de su boda. Hemos recibido correctamente su solicitud. Nuestro equipo revisará los detalles y se pondrá en contacto con usted para preparar una propuesta personalizada.</p>
+      <div style="padding:12px 14px;margin:18px 0;background:#FCE4EF;border-left:4px solid #E83E82;font-size:13px;line-height:1.55"><strong>Su solicitud quedó registrada.</strong><br>Revise la información que aparece a continuación. Si necesita corregir algún dato, puede responder directamente a este correo.</div>
+      <div style="margin:0 0 9px;color:#E83E82;font-size:12px;font-weight:bold;letter-spacing:1px">DATOS DE SU SOLICITUD</div>
+      ${detailTable(entries, true)}
+      <p style="margin:18px 0 0;font-size:14px;line-height:1.7">Será un gusto ayudarles a que el transporte de sus invitados sea cómodo, seguro y organizado.</p>
+      <p style="margin:14px 0 0;font-size:14px;line-height:1.6">Gracias por su confianza.<br><strong>Transportes MX</strong></p>`;
+  const html = emailShell(isEnglish ? "DESTINATION WEDDINGS" : "BODAS DESTINO", isEnglish ? "Thank you for contacting us" : "¡Gracias por contactarnos!", isEnglish ? "Your wedding inquiry has been received" : "Su solicitud de boda fue recibida", content);
+  const text = `${isEnglish ? `Hello ${data.nombre},\n\nWe received your wedding transportation inquiry. Please review your submitted details below and reply to this email if anything needs to be corrected.` : `Hola ${data.nombre},\n\nRecibimos su solicitud de transporte para boda. Revise los datos que nos envió y responda a este correo si necesita corregir algo.`}\n\n${entries.map(([label, value]) => `${label}: ${value}`).join("\n")}\n\nTransportes MX\nhttps://transportesmx.org\n${ADMIN_EMAIL}`;
   return { subject, html, text };
 }
 
@@ -147,7 +164,7 @@ export default async function handler(req, res) {
     lugar: clean(body.lugar, 500),
     servicios,
     detalles: clean(body.detalles, 4000),
-    metodoContacto: body.metodoContacto === "whatsapp" ? "WhatsApp" : "Correo electrónico",
+    metodoContacto: "Correo electrónico",
     idioma: body.idioma === "en" ? "en" : "es",
   };
 
@@ -170,7 +187,6 @@ export default async function handler(req, res) {
         `Lugar: ${data.lugar || "Por confirmar"}`,
         `Servicios: ${data.servicios.join(", ") || "Por definir"}`,
         `Detalles: ${data.detalles || "Sin comentarios"}`,
-        `Medio preferido: ${data.metodoContacto}`,
       ].join("\n"),
     });
 
