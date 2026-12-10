@@ -2,9 +2,11 @@
 const SITE_URL = 'https://www.transportesmx.org';
 const SORO_TOKEN = '07d3aead-54ab-43cd-b99d-6791c24828a9';
 
+// Páginas públicas verificadas de Transportes MX
 const STATIC_PAGES = [
   '/',
   '/blog',
+  '/bodas',
   '/reservar',
   '/Privacidad',
   '/Terminos',
@@ -62,8 +64,10 @@ export async function getServerSideProps({ res }) {
       urls.add(url.toString());
     }
   } catch (error) {
-    // Mantener disponibles las páginas fijas si Soro falla.
-    console.error('Error al generar el sitemap de Soro:', error);
+    console.error(
+      'Error al generar el sitemap de Soro:',
+      error
+    );
   }
 
   const entries = [...urls]
@@ -80,11 +84,16 @@ export async function getServerSideProps({ res }) {
 ${entries}
 </urlset>`;
 
-  res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+  res.setHeader(
+    'Content-Type',
+    'application/xml; charset=utf-8'
+  );
+
   res.setHeader(
     'Cache-Control',
     'public, max-age=0, s-maxage=300, stale-while-revalidate=600'
   );
+
   res.statusCode = 200;
   res.end(xml);
 
