@@ -887,7 +887,7 @@ export default function BodasDestino() {
                   alt={idiomaPagina === "en" ? "Hotel accommodation in San Miguel de Allende for wedding guests" : "Hospedaje en San Miguel de Allende para invitados de boda"}
                   width={900}
                   height={1200}
-                  className="absolute inset-0 h-full w-full object-contain object-center"
+                  className="absolute inset-0 h-full w-full object-cover object-center"
                   loading="lazy"
                   decoding="async"
                   onError={(event) => { event.currentTarget.style.display = "none"; }}
@@ -929,7 +929,7 @@ export default function BodasDestino() {
                   alt={idiomaPagina === "en" ? "Wedding planner coordinating a destination wedding in San Miguel de Allende" : "Wedding planner coordinando una boda destino en San Miguel de Allende"}
                   width={900}
                   height={1200}
-                  className="absolute inset-0 h-full w-full object-contain object-center"
+                  className="absolute inset-0 h-full w-full object-cover object-center"
                   loading="lazy"
                   decoding="async"
                   onError={(event) => { event.currentTarget.style.display = "none"; }}
