@@ -74,6 +74,55 @@ export default function BodasDestino() {
   const fechaBodaRef = useRef(null);
   const [progresoPagina, setProgresoPagina] = useState(0);
 
+  // Artículos de bodas publicados por Soro: se cargan desde nuestra API.
+  const [articulosBodas, setArticulosBodas] = useState([]);
+  const [articuloActivo, setArticuloActivo] = useState(0);
+  const [articulosCargando, setArticulosCargando] = useState(true);
+  const [articulosPausados, setArticulosPausados] = useState(false);
+
+  useEffect(() => {
+    let cancelado = false;
+
+    fetch("/api/bodas-articulos")
+      .then((response) => {
+        if (!response.ok) throw new Error("No se pudieron cargar los artículos");
+        return response.json();
+      })
+      .then((data) => {
+        if (cancelado) return;
+        const lista = Array.isArray(data.articles) ? data.articles : [];
+        setArticulosBodas(lista);
+        setArticuloActivo(0);
+        setArticulosCargando(false);
+      })
+      .catch((error) => {
+        console.error("Error cargando artículos de bodas:", error);
+        if (!cancelado) {
+          setArticulosBodas([]);
+          setArticulosCargando(false);
+        }
+      });
+
+    return () => { cancelado = true; };
+  }, []);
+
+  useEffect(() => {
+    if (articulosPausados || articulosBodas.length < 2) return;
+
+    const intervalo = window.setInterval(() => {
+      setArticuloActivo((actual) => (actual + 1) % articulosBodas.length);
+    }, 7000);
+
+    return () => window.clearInterval(intervalo);
+  }, [articulosPausados, articulosBodas.length]);
+
+  const cambiarArticulo = (direccion) => {
+    if (articulosBodas.length < 2) return;
+    setArticuloActivo((actual) =>
+      (actual + direccion + articulosBodas.length) % articulosBodas.length
+    );
+  };
+
   // Barra de progreso multicolor: acompaña el desplazamiento de la página.
   useEffect(() => {
     let framePendiente = false;
@@ -1396,6 +1445,134 @@ export default function BodasDestino() {
           </div>
         </section>
 
+        {/* ARTÍCULOS AUTOMÁTICOS DE SORO - WEDDING JOURNAL */}
+        {(articulosCargando || articulosBodas.length > 0) && (
+          <section
+            aria-label={idiomaPagina === "en" ? "Wedding journal" : "Artículos e inspiración para bodas"}
+            className="bg-[#faf9f6] px-4 py-9 md:px-8 md:py-12"
+          >
+            <div className="mx-auto max-w-5xl">
+              <div className="mb-5 flex items-end justify-between gap-3">
+                <div>
+                  <p className="mb-2 text-[10px] font-bold tracking-[0.28em] text-[#a77b27]">
+                    TRANSPORTES MX · WEDDING JOURNAL
+                  </p>
+                  <h2 className="font-serif text-2xl text-neutral-900 md:text-3xl">
+                    {idiomaPagina === "en" ? "Wedding inspiration" : "Inspiración para tu boda"}
+                  </h2>
+                  <p className="mt-1 text-xs text-neutral-500">
+                    {idiomaPagina === "en"
+                      ? "Ideas and recommendations for your celebration."
+                      : "Ideas y recomendaciones para tu celebración."}
+                  </p>
+                </div>
+
+                {articulosBodas.length > 1 && (
+                  <div className="flex shrink-0 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => cambiarArticulo(-1)}
+                      aria-label={idiomaPagina === "en" ? "Previous article" : "Artículo anterior"}
+                      className="flex h-9 w-9 items-center justify-center border border-[#d9c9aa] text-neutral-800 transition hover:bg-[#d6ad4c]"
+                    >
+                      <FaChevronLeft />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => cambiarArticulo(1)}
+                      aria-label={idiomaPagina === "en" ? "Next article" : "Artículo siguiente"}
+                      className="flex h-9 w-9 items-center justify-center border border-[#d9c9aa] text-neutral-800 transition hover:bg-[#d6ad4c]"
+                    >
+                      <FaChevronRight />
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {articulosCargando ? (
+                <div className="h-36 animate-pulse rounded-sm bg-neutral-200" aria-label={idiomaPagina === "en" ? "Loading articles" : "Cargando artículos"} />
+              ) : (
+                <>
+                  {articulosBodas[articuloActivo] && (() => {
+                    const articulo = articulosBodas[articuloActivo];
+                    return (
+                      <article
+                        onMouseEnter={() => setArticulosPausados(true)}
+                        onMouseLeave={() => setArticulosPausados(false)}
+                        onFocus={() => setArticulosPausados(true)}
+                        onBlur={(event) => {
+                          if (!event.currentTarget.contains(event.relatedTarget)) {
+                            setArticulosPausados(false);
+                          }
+                        }}
+                        className="grid overflow-hidden border border-[#e7ddce] bg-white shadow-sm sm:grid-cols-[220px_1fr] md:grid-cols-[280px_1fr]"
+                      >
+                        <div className="relative aspect-[16/9] overflow-hidden bg-[#e9e3d8] sm:aspect-auto sm:min-h-[170px]">
+                          {articulo.image ? (
+                            <img
+                              key={articulo.image}
+                              src={articulo.image}
+                              alt={articulo.title || "Wedding article"}
+                              className="h-full w-full object-cover"
+                              loading="lazy"
+                              decoding="async"
+                              onError={(event) => {
+                                event.currentTarget.style.display = "none";
+                              }}
+                            />
+                          ) : (
+                            <div className="flex h-full min-h-[130px] items-center justify-center bg-gradient-to-br from-[#e9dfce] to-[#c7b18c]">
+                              <FaGlassCheers className="text-4xl text-white/80" />
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="flex flex-col justify-center p-4 md:p-6">
+                          <p className="text-[10px] font-bold tracking-[0.2em] text-[#a77b27]">
+                            {idiomaPagina === "en" ? "WEDDING IDEAS & ADVICE" : "IDEAS Y CONSEJOS PARA BODAS"}
+                          </p>
+                          <h3 className="mt-2 font-serif text-lg leading-snug text-neutral-900 md:text-xl">
+                            {articulo.title}
+                          </h3>
+                          <p className="mt-2 line-clamp-2 text-xs leading-5 text-neutral-600 md:text-sm">
+                            {articulo.excerpt || (idiomaPagina === "en"
+                              ? "Discover ideas and recommendations for your celebration."
+                              : "Descubre ideas y recomendaciones para tu celebración.")}
+                          </p>
+                          <a
+                            href={articulo.url || `/blog?post=${encodeURIComponent(articulo.slug || "")}`}
+                            className="mt-4 inline-flex w-fit items-center gap-2 border-b border-[#b58a35] pb-1 text-xs font-semibold text-neutral-900 hover:text-[#a77b27]"
+                          >
+                            {idiomaPagina === "en" ? "Read article" : "Leer artículo"}
+                            <FaChevronRight />
+                          </a>
+                        </div>
+                      </article>
+                    );
+                  })()}
+
+                  {articulosBodas.length > 1 && (
+                    <div className="mt-4 flex justify-center gap-2" aria-label={idiomaPagina === "en" ? "Choose article" : "Elegir artículo"}>
+                      {articulosBodas.map((articulo, index) => (
+                        <button
+                          key={articulo.id || articulo.slug || index}
+                          type="button"
+                          onClick={() => setArticuloActivo(index)}
+                          aria-label={idiomaPagina === "en" ? `Show article ${index + 1}` : `Ver artículo ${index + 1}`}
+                          aria-current={index === articuloActivo ? "true" : undefined}
+                          className={`h-1.5 rounded-full transition-all ${
+                            index === articuloActivo ? "w-7 bg-[#b58a35]" : "w-2 bg-neutral-300"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+          </section>
+        )}
+
         {/* FORMULARIO LATERAL */}
         {mostrarFormulario && (
           <>
@@ -1828,55 +2005,3 @@ export default function BodasDestino() {
     </>
   );
 }
-const [articulosBodas, setArticulosBodas] = useState([]);
-const [articuloActivo, setArticuloActivo] = useState(0);
-const [articulosCargando, setArticulosCargando] = useState(true);
-const [articulosPausados, setArticulosPausados] = useState(false);
-
-useEffect(() => {
-  let cancelado = false;
-
-  fetch("/api/bodas-articulos")
-    .then((response) => {
-      if (!response.ok) throw new Error("Error al cargar artículos");
-      return response.json();
-    })
-    .then((data) => {
-      if (!cancelado) {
-        setArticulosBodas(
-          Array.isArray(data.articles) ? data.articles : []
-        );
-        setArticulosCargando(false);
-      }
-    })
-    .catch((error) => {
-      console.error("Artículos de bodas:", error);
-      if (!cancelado) setArticulosCargando(false);
-    });
-
-  return () => {
-    cancelado = true;
-  };
-}, []);
-
-useEffect(() => {
-  if (
-    articulosPausados ||
-    articulosBodas.length < 2
-  ) return;
-
-  const intervalo = window.setInterval(() => {
-    setArticuloActivo((actual) =>
-      (actual + 1) % articulosBodas.length
-    );
-  }, 7000);
-
-  return () => window.clearInterval(intervalo);
-}, [articulosBodas.length, articulosPausados]);
-
-const cambiarArticulo = (direccion) => {
-  setArticuloActivo((actual) =>
-    (actual + direccion + articulosBodas.length) %
-    articulosBodas.length
-  );
-};
