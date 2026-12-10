@@ -157,7 +157,6 @@ export default function BodasDestino() {
   const [galeriaDeslizamiento, setGaleriaDeslizamiento] = useState(0);
   const [proporcionesGaleria, setProporcionesGaleria] = useState({});
   const [galeriaVehiculos, setGaleriaVehiculos] = useState([]);
-  const [galeriaPausada, setGaleriaPausada] = useState(false);
   const galeriaArrastre = useRef(null);
   const galeriaSeArrastro = useRef(false);
   const [imagenesConvertidas, setImagenesConvertidas] = useState({});
@@ -221,19 +220,6 @@ export default function BodasDestino() {
     };
   }, [galeriaVehiculos]);
 
-  // Reproducción automática cada 3 segundos. Se pausa mientras el usuario
-  // está sobre la galería o la está usando con el teclado.
-  useEffect(() => {
-    if (galeriaPausada || galeriaVehiculos.length < 2) return;
-
-    const intervalo = window.setInterval(() => {
-      setFotoGaleriaActiva((actual) =>
-        (actual + 1) % galeriaVehiculos.length
-      );
-    }, 3000);
-
-    return () => window.clearInterval(intervalo);
-  }, [galeriaPausada, galeriaVehiculos.length]);
 
   const [formulario, setFormulario] = useState({
     nombre: "",
@@ -1174,7 +1160,6 @@ export default function BodasDestino() {
                       progreso: 0,
                     };
                     galeriaSeArrastro.current = false;
-                    setGaleriaPausada(true);
                     e.currentTarget.setPointerCapture?.(e.pointerId);
                   }}
                   onPointerMove={(e) => {
@@ -1198,13 +1183,11 @@ export default function BodasDestino() {
                     }
                     setGaleriaDeslizamiento(0);
                     galeriaArrastre.current = null;
-                    setGaleriaPausada(false);
                     window.setTimeout(() => { galeriaSeArrastro.current = false; }, 220);
                   }}
                   onPointerCancel={() => {
                     setGaleriaDeslizamiento(0);
                     galeriaArrastre.current = null;
-                    setGaleriaPausada(false);
                     window.setTimeout(() => { galeriaSeArrastro.current = false; }, 220);
                   }}
                 >
@@ -1238,10 +1221,8 @@ export default function BodasDestino() {
                           if (principal) {
                             setFotoGaleriaActiva(indice);
                             setFotoGaleriaAmpliada(true);
-                            setGaleriaPausada(true);
                           } else {
                             setFotoGaleriaActiva(indice);
-                            setGaleriaPausada(false);
                           }
                         }}
                         aria-label={
@@ -1320,7 +1301,6 @@ export default function BodasDestino() {
                       setFotoGaleriaActiva((actual) =>
                         (actual - 1 + galeriaVehiculos.length) % galeriaVehiculos.length
                       );
-                      setGaleriaPausada(false);
                     }}
                     aria-label={idiomaPagina === "en" ? "Previous photo" : "Foto anterior"}
                     className="absolute left-0 top-1/2 z-50 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-yellow-500/80 bg-black/90 text-white shadow-lg transition hover:bg-yellow-500 hover:text-black sm:left-1 sm:h-12 sm:w-12 md:left-2"
@@ -1335,7 +1315,6 @@ export default function BodasDestino() {
                       setFotoGaleriaActiva((actual) =>
                         (actual + 1) % galeriaVehiculos.length
                       );
-                      setGaleriaPausada(false);
                     }}
                     aria-label={idiomaPagina === "en" ? "Next photo" : "Foto siguiente"}
                     className="absolute right-0 top-1/2 z-50 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-yellow-500/80 bg-black/90 text-white shadow-lg transition hover:bg-yellow-500 hover:text-black sm:right-1 sm:h-12 sm:w-12 md:right-2"
@@ -1345,8 +1324,8 @@ export default function BodasDestino() {
                 </div>
                 <p className="mt-3 text-center text-xs text-neutral-500">
                   {idiomaPagina === "en"
-                    ? "Select a side photo or use the arrows. The gallery advances automatically every 3 seconds."
-                    : "Selecciona una fotografía lateral o utiliza las flechas. La galería avanza automáticamente cada 3 segundos."}
+                    ? "Select a side photo, drag the gallery, or use the arrows to browse manually."
+                    : "Selecciona una fotografía lateral, desliza la galería o utiliza las flechas para cambiar manualmente."}
                 </p>
               </>
             ) : (
@@ -1369,7 +1348,6 @@ export default function BodasDestino() {
               className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/95 p-3 sm:p-6"
               onClick={() => {
                 setFotoGaleriaAmpliada(false);
-                setGaleriaPausada(false);
               }}
             >
               <button
@@ -1378,7 +1356,6 @@ export default function BodasDestino() {
                 onClick={(e) => {
                   e.stopPropagation();
                   setFotoGaleriaAmpliada(false);
-                  setGaleriaPausada(false);
                 }}
                 className="absolute right-4 top-4 z-[10000] flex h-12 w-12 items-center justify-center rounded-full border border-white/40 bg-black/70 text-3xl text-white transition hover:bg-white hover:text-black"
               >
