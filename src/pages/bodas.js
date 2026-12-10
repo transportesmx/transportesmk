@@ -1525,6 +1525,32 @@ export default function BodasDestino() {
                               <FaGlassCheers className="text-4xl text-white/80" />
                             </div>
                           )}
+                          {articulo.imageProvider === "Unsplash" && articulo.photographerName && (
+                            <div className="absolute inset-x-0 bottom-0 bg-black/65 px-2 py-1.5 text-[10px] leading-4 text-white">
+                              {idiomaPagina === "en" ? "Photo by " : "Fotografía de "}
+                              {articulo.photographerUrl ? (
+                                <a
+                                  href={articulo.photographerUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="underline underline-offset-2 hover:text-[#f3d58a]"
+                                >
+                                  {articulo.photographerName}
+                                </a>
+                              ) : (
+                                <span>{articulo.photographerName}</span>
+                              )}
+                              {" · "}
+                              <a
+                                href={articulo.unsplashUrl || "https://unsplash.com"}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="underline underline-offset-2 hover:text-[#f3d58a]"
+                              >
+                                Unsplash
+                              </a>
+                            </div>
+                          )}
                         </div>
 
                         <div className="flex flex-col justify-center p-4 md:p-6">
