@@ -858,6 +858,117 @@ export default function BodasDestino() {
           </div>
         </section>
 
+        {/* RECOMENDACIONES PARA BODAS DESTINO
+            Fotografías verticales para insertar:
+            1) public/bodas/recomendaciones-hospedaje.jpg
+            2) public/bodas/wedding-planners-recomendados.jpg
+            Esta sección se mantiene independiente y no modifica los componentes existentes. */}
+        <section className="bg-white px-5 py-10 md:px-10 md:py-16">
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-9 text-center md:mb-12">
+              <p className="mb-3 text-xs font-semibold tracking-[0.28em] text-yellow-600">
+                {idiomaPagina === "en" ? "TRANSPORTES MX · WEDDING PLANNING GUIDE" : "TRANSPORTES MX · GUÍA PARA SU BODA"}
+              </p>
+              <h2 className="font-serif text-3xl font-normal leading-tight text-neutral-900 md:text-4xl">
+                {idiomaPagina === "en" ? "Recommendations for a well-organized celebration" : "Recomendaciones para una celebración bien organizada"}
+              </h2>
+              <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-neutral-600 md:text-base">
+                {idiomaPagina === "en"
+                  ? "Helpful considerations to make planning and guest transportation in San Miguel de Allende easier."
+                  : "Aspectos importantes que pueden facilitar la planeación y los traslados de sus invitados en San Miguel de Allende."}
+              </p>
+            </div>
+
+            {/* ARTÍCULO 1: imagen vertical a la izquierda y texto a la derecha. */}
+            <article className="mb-7 grid overflow-hidden border border-[#e7ddce] bg-white shadow-sm md:grid-cols-[minmax(260px,0.78fr)_minmax(0,1.22fr)]">
+              <div className="relative min-h-[340px] overflow-hidden bg-neutral-100 sm:min-h-[420px] md:min-h-[500px]">
+                <img
+                  src="/bodas/recomendaciones-hospedaje.jpg"
+                  alt={idiomaPagina === "en" ? "Hotel accommodation in San Miguel de Allende for wedding guests" : "Hospedaje en San Miguel de Allende para invitados de boda"}
+                  width={900}
+                  height={1200}
+                  className="absolute inset-0 h-full w-full object-cover object-center"
+                  loading="lazy"
+                  decoding="async"
+                  onError={(event) => { event.currentTarget.style.display = "none"; }}
+                />
+              </div>
+              <div className="flex flex-col justify-center p-6 sm:p-8 md:p-10 lg:p-12">
+                <p className="mb-3 text-[10px] font-bold tracking-[0.28em] text-[#a77b27]">
+                  {idiomaPagina === "en" ? "PLANNING & LOGISTICS · DESTINATION WEDDINGS" : "PLANEACIÓN Y LOGÍSTICA · BODAS DESTINO"}
+                </p>
+                <h3 className="font-serif text-2xl leading-tight text-neutral-900 md:text-3xl">
+                  {idiomaPagina === "en" ? "Choosing the right accommodation makes event logistics easier" : "El hospedaje adecuado facilita la logística de su celebración"}
+                </h3>
+                <p className="mt-2 text-sm font-medium leading-6 text-neutral-700 md:text-base">
+                  {idiomaPagina === "en" ? "Capacity, convenient access and suitable passenger pick-up areas make a difference." : "La capacidad, los accesos y las áreas adecuadas para el ascenso y descenso de pasajeros hacen la diferencia."}
+                </p>
+                <div className="mt-4 space-y-4 text-sm leading-7 text-neutral-600 md:text-base">
+                  {idiomaPagina === "en" ? (
+                    <>
+                      <p>When planning a wedding in San Miguel de Allende, choosing accommodation for guests is an important decision. We recommend considering hotels or lodging options with enough capacity for a considerable portion of your guests, according to the size and needs of your celebration. This can help centralize departure points and make transportation arrangements easier.</p>
+                      <p>San Miguel de Allende is a relatively small city, so distances between hotels, accommodations and event venues are generally manageable. However, it is important to pay close attention to vehicle access and the conditions for passenger pick-up and drop-off.</p>
+                      <p>In the historic center, some streets are narrow and several hotels have limited facilities, without suitable areas for vehicles to stop or park. There are also restrictions on passenger pick-up and drop-off at certain locations.</p>
+                      <p>For this reason, we recommend prioritizing properties with convenient access, designated passenger areas and suitable conditions for transportation services. Considering these details in advance helps prevent delays and provides guests with a smoother, more organized experience throughout the celebration.</p>
+                    </>
+                  ) : (
+                    <>
+                      <p>Al planificar una boda en San Miguel de Allende, elegir adecuadamente el hospedaje para los invitados es una decisión importante. Recomendamos considerar hoteles o alojamientos que cuenten con capacidad suficiente para recibir a una parte considerable de sus asistentes, de acuerdo con el número de invitados y las necesidades de cada celebración. Esto permite concentrar los puntos de salida y facilitar la organización de los traslados.</p>
+                      <p>San Miguel de Allende es una ciudad relativamente pequeña, por lo que las distancias entre hoteles, alojamientos y lugares de celebración generalmente no representan un inconveniente. Sin embargo, es importante prestar especial atención a los accesos y a las condiciones de ascenso y descenso de pasajeros.</p>
+                      <p>En la zona centro, algunas calles son estrechas y diversos hoteles tienen instalaciones pequeñas, sin espacios adecuados para que los vehículos puedan detenerse o estacionarse. Además, existen restricciones para realizar ascensos y descensos en determinados puntos.</p>
+                      <p>Por ello, recomendamos priorizar establecimientos con accesos cómodos, espacios destinados a la recepción de pasajeros y condiciones adecuadas para la operación de vehículos de transporte. Estos detalles ayudan a evitar contratiempos y permiten ofrecer a sus invitados una experiencia más organizada y agradable durante toda la celebración.</p>
+                    </>
+                  )}
+                </div>
+              </div>
+            </article>
+
+            {/* ARTÍCULO 2: misma distribución visual, con fotografía vertical a la izquierda. */}
+            <article className="grid overflow-hidden border border-[#e7ddce] bg-white shadow-sm md:grid-cols-[minmax(260px,0.78fr)_minmax(0,1.22fr)]">
+              <div className="relative min-h-[340px] overflow-hidden bg-neutral-100 sm:min-h-[420px] md:min-h-[500px]">
+                <img
+                  src="/bodas/wedding-planners-recomendados.jpg"
+                  alt={idiomaPagina === "en" ? "Wedding planner coordinating a destination wedding in San Miguel de Allende" : "Wedding planner coordinando una boda destino en San Miguel de Allende"}
+                  width={900}
+                  height={1200}
+                  className="absolute inset-0 h-full w-full object-cover object-center"
+                  loading="lazy"
+                  decoding="async"
+                  onError={(event) => { event.currentTarget.style.display = "none"; }}
+                />
+              </div>
+              <div className="flex flex-col justify-center p-6 sm:p-8 md:p-10 lg:p-12">
+                <p className="mb-3 text-[10px] font-bold tracking-[0.28em] text-[#a77b27]">
+                  {idiomaPagina === "en" ? "EXPERIENCE & PROFESSIONALISM · DESTINATION WEDDINGS" : "EXPERIENCIA Y PROFESIONALISMO · BODAS DESTINO"}
+                </p>
+                <h3 className="font-serif text-2xl leading-tight text-neutral-900 md:text-3xl">
+                  {idiomaPagina === "en" ? "Professionals who help make every celebration extraordinary" : "Profesionales que hacen de cada celebración una experiencia extraordinaria"}
+                </h3>
+                <p className="mt-2 text-sm font-medium leading-6 text-neutral-700 md:text-base">
+                  {idiomaPagina === "en" ? "Recommendations supported by experience, dedication and professional work." : "Recomendaciones respaldadas por años de experiencia y trabajo profesional."}
+                </p>
+                <div className="mt-4 space-y-4 text-sm leading-7 text-neutral-600 md:text-base">
+                  {idiomaPagina === "en" ? (
+                    <>
+                      <p>At Transportes MX, we understand that planning a wedding means relying on trustworthy, professional suppliers who recognize the importance of every detail.</p>
+                      <p>Throughout our work, we have had the opportunity to meet and collaborate with professionals in the wedding industry in San Miguel de Allende. We can therefore share references for wedding planners who, through years of work, dedication, professionalism and commitment, have built a strong reputation in the industry.</p>
+                      <p>Our recommendations are based on the knowledge and experience gained through our work in the sector, as well as the confidence we have in the professionals with whom we have had direct contact.</p>
+                      <p>Our goal is to make planning your celebration easier by connecting you with experienced professionals known for the quality of their service, so you can make decisions with greater peace of mind and confidence.</p>
+                    </>
+                  ) : (
+                    <>
+                      <p>En Transportes MX sabemos que organizar una boda requiere contar con proveedores confiables y profesionales que comprendan la importancia de cada detalle.</p>
+                      <p>A lo largo de nuestra trayectoria hemos tenido la oportunidad de conocer y colaborar con distintos profesionales del sector de bodas en San Miguel de Allende. Por ello, contamos con referencias de wedding planners que, mediante años de trabajo, dedicación, profesionalismo y compromiso, han construido una sólida reputación dentro de la industria.</p>
+                      <p>Nuestras recomendaciones se basan en el conocimiento y la experiencia adquiridos a través de nuestra actividad en el sector, así como en la confianza que nos inspiran los profesionales con quienes hemos tenido contacto.</p>
+                      <p>Nuestro objetivo es facilitarle la planeación de su celebración, acercándole referencias de profesionales que destacan por su experiencia y calidad de servicio, para que pueda tomar decisiones con mayor tranquilidad y confianza.</p>
+                    </>
+                  )}
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
         {/* FLOTILLA: fotografía a la izquierda y ficha del vehículo a la derecha */}
         <section className="bg-white px-5 pt-6 pb-12 md:px-10 md:pt-8 md:pb-16">
           <div className="mx-auto max-w-7xl">
