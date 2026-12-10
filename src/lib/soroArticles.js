@@ -71,7 +71,14 @@ function normalizeArticle(article) {
     excerpt: article.excerpt || "",
     date: article.date || "",
     isoDate: article.isoDate || "",
-    image: article.image || "",
+
+    // Únicamente se utiliza la imagen proporcionada por Soro SEO.
+    // Si Soro no entrega una imagen, el artículo queda sin imagen.
+    image:
+      typeof article.image === "string" && article.image.trim()
+        ? article.image.trim()
+        : "",
+
     url: `/blog?post=${encodeURIComponent(slug)}`,
   };
 }
@@ -88,10 +95,7 @@ function esArticuloDeBodas(article) {
   const tituloEspecifico = KEYWORDS_BODAS.some((keyword) => {
     const palabra = normalizarTexto(keyword);
 
-    return (
-      titulo.includes(palabra) ||
-      slug.includes(palabra)
-    );
+    return titulo.includes(palabra) || slug.includes(palabra);
   });
 
   if (tituloEspecifico) {
@@ -99,8 +103,8 @@ function esArticuloDeBodas(article) {
   }
 
   // Segunda condición:
-  // Si el título no es explícito, el resumen debe contener
-  // una referencia directa a bodas y contexto relacionado.
+  // Si el título no es explícito, el contenido debe mencionar
+  // bodas y también incluir contexto relacionado.
   const tieneReferenciaBoda = KEYWORDS_BODAS.some((keyword) =>
     textoCompleto.includes(normalizarTexto(keyword))
   );
@@ -149,7 +153,6 @@ export async function getSoroArticles() {
     }
 
     const data = await result.json();
-
     articles.push(...(data.articles || []));
   }
 
@@ -159,7 +162,6 @@ export async function getSoroArticles() {
     if (!article.slug || !article.title) continue;
 
     const normalized = normalizeArticle(article);
-
     unique.set(normalized.slug, normalized);
   }
 
