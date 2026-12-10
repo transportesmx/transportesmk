@@ -881,13 +881,13 @@ export default function BodasDestino() {
 
             {/* ARTÍCULO 1: imagen vertical a la izquierda y texto a la derecha. */}
             <article className="mb-7 grid overflow-hidden border border-[#e7ddce] bg-white shadow-sm md:grid-cols-[minmax(260px,0.78fr)_minmax(0,1.22fr)]">
-              <div className="relative min-h-[340px] overflow-hidden bg-neutral-100 sm:min-h-[420px] md:min-h-[500px]">
+              <div className="relative aspect-[3/4] min-h-[340px] overflow-hidden bg-neutral-100 sm:min-h-[420px] md:aspect-auto md:min-h-[500px]">
                 <img
                   src="/bodas/recomendaciones-hospedaje.jpg"
                   alt={idiomaPagina === "en" ? "Hotel accommodation in San Miguel de Allende for wedding guests" : "Hospedaje en San Miguel de Allende para invitados de boda"}
                   width={900}
                   height={1200}
-                  className="absolute inset-0 h-full w-full object-cover object-center"
+                  className="absolute inset-0 h-full w-full object-contain object-center"
                   loading="lazy"
                   decoding="async"
                   onError={(event) => { event.currentTarget.style.display = "none"; }}
@@ -906,17 +906,15 @@ export default function BodasDestino() {
                 <div className="mt-4 space-y-4 text-sm leading-7 text-neutral-600 md:text-base">
                   {idiomaPagina === "en" ? (
                     <>
-                      <p>When planning a wedding in San Miguel de Allende, choosing accommodation for guests is an important decision. We recommend considering hotels or lodging options with enough capacity for a considerable portion of your guests, according to the size and needs of your celebration. This can help centralize departure points and make transportation arrangements easier.</p>
-                      <p>San Miguel de Allende is a relatively small city, so distances between hotels, accommodations and event venues are generally manageable. However, it is important to pay close attention to vehicle access and the conditions for passenger pick-up and drop-off.</p>
-                      <p>In the historic center, some streets are narrow and several hotels have limited facilities, without suitable areas for vehicles to stop or park. There are also restrictions on passenger pick-up and drop-off at certain locations.</p>
-                      <p>For this reason, we recommend prioritizing properties with convenient access, designated passenger areas and suitable conditions for transportation services. Considering these details in advance helps prevent delays and provides guests with a smoother, more organized experience throughout the celebration.</p>
+                      <p>We recommend choosing hotels or accommodations with enough capacity for a good portion of your guests, making group coordination and transportation arrangements easier.</p>
+                      <p>San Miguel de Allende is a relatively small city, so distances between hotels and event venues are generally manageable. However, vehicle access and designated passenger pick-up and drop-off areas should be considered carefully.</p>
+                      <p>In the historic center, narrow streets, limited hotel facilities and restrictions on stopping or parking can make transfers more challenging. We therefore recommend prioritizing properties with suitable vehicle access and passenger areas for comfortable, safe and well-organized transportation.</p>
                     </>
                   ) : (
                     <>
-                      <p>Al planificar una boda en San Miguel de Allende, elegir adecuadamente el hospedaje para los invitados es una decisión importante. Recomendamos considerar hoteles o alojamientos que cuenten con capacidad suficiente para recibir a una parte considerable de sus asistentes, de acuerdo con el número de invitados y las necesidades de cada celebración. Esto permite concentrar los puntos de salida y facilitar la organización de los traslados.</p>
-                      <p>San Miguel de Allende es una ciudad relativamente pequeña, por lo que las distancias entre hoteles, alojamientos y lugares de celebración generalmente no representan un inconveniente. Sin embargo, es importante prestar especial atención a los accesos y a las condiciones de ascenso y descenso de pasajeros.</p>
-                      <p>En la zona centro, algunas calles son estrechas y diversos hoteles tienen instalaciones pequeñas, sin espacios adecuados para que los vehículos puedan detenerse o estacionarse. Además, existen restricciones para realizar ascensos y descensos en determinados puntos.</p>
-                      <p>Por ello, recomendamos priorizar establecimientos con accesos cómodos, espacios destinados a la recepción de pasajeros y condiciones adecuadas para la operación de vehículos de transporte. Estos detalles ayudan a evitar contratiempos y permiten ofrecer a sus invitados una experiencia más organizada y agradable durante toda la celebración.</p>
+                      <p>Recomendamos elegir hoteles o alojamientos con capacidad suficiente para recibir a una buena parte de sus invitados, facilitando así la organización y coordinación de los traslados.</p>
+                      <p>San Miguel de Allende es una ciudad relativamente pequeña, por lo que las distancias entre hoteles y lugares de celebración generalmente no representan un problema. Sin embargo, es importante considerar los accesos para vehículos y las áreas destinadas al ascenso y descenso de pasajeros.</p>
+                      <p>En la zona centro existen calles estrechas, hoteles con espacios reducidos y restricciones para detenerse o estacionarse. Por ello, recomendamos priorizar establecimientos con accesos adecuados que permitan realizar los traslados de manera cómoda, segura y organizada.</p>
                     </>
                   )}
                 </div>
@@ -925,13 +923,13 @@ export default function BodasDestino() {
 
             {/* ARTÍCULO 2: misma distribución visual, con fotografía vertical a la izquierda. */}
             <article className="grid overflow-hidden border border-[#e7ddce] bg-white shadow-sm md:grid-cols-[minmax(260px,0.78fr)_minmax(0,1.22fr)]">
-              <div className="relative min-h-[340px] overflow-hidden bg-neutral-100 sm:min-h-[420px] md:min-h-[500px]">
+              <div className="relative aspect-[3/4] min-h-[340px] overflow-hidden bg-neutral-100 sm:min-h-[420px] md:aspect-auto md:min-h-[500px]">
                 <img
                   src="/bodas/wedding-planners-recomendados.jpg"
                   alt={idiomaPagina === "en" ? "Wedding planner coordinating a destination wedding in San Miguel de Allende" : "Wedding planner coordinando una boda destino en San Miguel de Allende"}
                   width={900}
                   height={1200}
-                  className="absolute inset-0 h-full w-full object-cover object-center"
+                  className="absolute inset-0 h-full w-full object-contain object-center"
                   loading="lazy"
                   decoding="async"
                   onError={(event) => { event.currentTarget.style.display = "none"; }}
@@ -950,17 +948,15 @@ export default function BodasDestino() {
                 <div className="mt-4 space-y-4 text-sm leading-7 text-neutral-600 md:text-base">
                   {idiomaPagina === "en" ? (
                     <>
-                      <p>At Transportes MX, we understand that planning a wedding means relying on trustworthy, professional suppliers who recognize the importance of every detail.</p>
-                      <p>Throughout our work, we have had the opportunity to meet and collaborate with professionals in the wedding industry in San Miguel de Allende. We can therefore share references for wedding planners who, through years of work, dedication, professionalism and commitment, have built a strong reputation in the industry.</p>
-                      <p>Our recommendations are based on the knowledge and experience gained through our work in the sector, as well as the confidence we have in the professionals with whom we have had direct contact.</p>
-                      <p>Our goal is to make planning your celebration easier by connecting you with experienced professionals known for the quality of their service, so you can make decisions with greater peace of mind and confidence.</p>
+                      <p>At Transportes MX, we know that a wedding calls for reliable, professional suppliers who understand the importance of every detail. Throughout our work in San Miguel de Allende, we have met and collaborated with specialists in the wedding industry.</p>
+                      <p>We can share references for wedding planners who, through years of experience, professionalism, dedication and commitment, have built a strong reputation.</p>
+                      <p>Our recommendations are based on our experience and knowledge of the industry, and on the confidence we have in professionals we have come to know. Our aim is to help you find trusted specialists who can contribute to a successful celebration.</p>
                     </>
                   ) : (
                     <>
-                      <p>En Transportes MX sabemos que organizar una boda requiere contar con proveedores confiables y profesionales que comprendan la importancia de cada detalle.</p>
-                      <p>A lo largo de nuestra trayectoria hemos tenido la oportunidad de conocer y colaborar con distintos profesionales del sector de bodas en San Miguel de Allende. Por ello, contamos con referencias de wedding planners que, mediante años de trabajo, dedicación, profesionalismo y compromiso, han construido una sólida reputación dentro de la industria.</p>
-                      <p>Nuestras recomendaciones se basan en el conocimiento y la experiencia adquiridos a través de nuestra actividad en el sector, así como en la confianza que nos inspiran los profesionales con quienes hemos tenido contacto.</p>
-                      <p>Nuestro objetivo es facilitarle la planeación de su celebración, acercándole referencias de profesionales que destacan por su experiencia y calidad de servicio, para que pueda tomar decisiones con mayor tranquilidad y confianza.</p>
+                      <p>En Transportes MX sabemos que una boda requiere proveedores profesionales y confiables. A lo largo de nuestra trayectoria en San Miguel de Allende hemos conocido y colaborado con distintos especialistas del sector.</p>
+                      <p>Por ello, contamos con referencias de wedding planners que, gracias a sus años de experiencia, profesionalismo, dedicación y compromiso, han construido una sólida reputación en la industria.</p>
+                      <p>Compartimos estas recomendaciones con base en nuestra experiencia y conocimiento del sector, buscando acercarle profesionales de confianza que contribuyan al éxito de su celebración.</p>
                     </>
                   )}
                 </div>
