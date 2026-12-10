@@ -5,15 +5,33 @@ const SORO_API = SORO_TOKEN
   ? `https://app.trysoro.com/api/embed/${SORO_TOKEN}/articles`
   : null;
 
+// Palabras que identifican claramente contenido de bodas.
 const KEYWORDS_BODAS = [
   "boda",
   "bodas",
   "wedding",
   "weddings",
   "novia",
+  "novias",
+  "novio",
   "novios",
-  "invitados",
   "wedding planner",
+  "destination wedding",
+  "destination weddings",
+  "transporte para bodas",
+  "traslado para bodas",
+  "transporte de invitados para bodas",
+  "traslado de invitados para bodas",
+  "organizacion de bodas",
+  "organización de bodas",
+  "planificacion de bodas",
+  "planificación de bodas",
+];
+
+// Palabras complementarias.
+// Por sí solas NO hacen que un artículo sea considerado de bodas.
+const KEYWORDS_COMPLEMENTARIAS = [
+  "invitados",
   "planner",
   "hacienda",
   "salon de eventos",
@@ -23,11 +41,25 @@ const KEYWORDS_BODAS = [
   "recepción",
   "banquete",
   "traslado de invitados",
-  "transporte para bodas",
-  "San Miguel de Allende",
-  "destination wedding",
+  "transporte de invitados",
+  "san miguel de allende",
   "venue",
+  "celebracion",
+  "celebración",
+  "evento",
+  "hotel",
+  "aeropuerto",
 ];
+
+function normalizarTexto(texto = "") {
+  return String(texto)
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, " ")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
 function normalizeArticle(article) {
   const slug = article.slug || "";
@@ -44,6 +76,46 @@ function normalizeArticle(article) {
   };
 }
 
+function esArticuloDeBodas(article) {
+  const titulo = normalizarTexto(article.title);
+  const resumen = normalizarTexto(article.excerpt);
+  const slug = normalizarTexto(article.slug);
+
+  const textoCompleto = `${titulo} ${resumen} ${slug}`;
+
+  // Primera condición:
+  // El título o slug debe identificar claramente una boda.
+  const tituloEspecifico = KEYWORDS_BODAS.some((keyword) => {
+    const palabra = normalizarTexto(keyword);
+
+    return (
+      titulo.includes(palabra) ||
+      slug.includes(palabra)
+    );
+  });
+
+  if (tituloEspecifico) {
+    return true;
+  }
+
+  // Segunda condición:
+  // Si el título no es explícito, el resumen debe contener
+  // una referencia directa a bodas y contexto relacionado.
+  const tieneReferenciaBoda = KEYWORDS_BODAS.some((keyword) =>
+    textoCompleto.includes(normalizarTexto(keyword))
+  );
+
+  if (!tieneReferenciaBoda) {
+    return false;
+  }
+
+  const tieneContexto = KEYWORDS_COMPLEMENTARIAS.some((keyword) =>
+    textoCompleto.includes(normalizarTexto(keyword))
+  );
+
+  return tieneContexto;
+}
+
 export async function getSoroArticles() {
   if (!SORO_API) {
     throw new Error("Falta configurar SORO_TOKEN");
@@ -58,6 +130,7 @@ export async function getSoroArticles() {
   }
 
   const firstData = await response.json();
+
   const totalPages = Math.min(
     10,
     Math.max(1, Number(firstData.totalPages) || 1)
@@ -70,9 +143,13 @@ export async function getSoroArticles() {
       cache: "no-store",
     });
 
-    if (!result.ok) continue;
+    if (!result.ok) {
+      console.error(`No se pudo consultar la página ${page} de Soro`);
+      continue;
+    }
 
     const data = await result.json();
+
     articles.push(...(data.articles || []));
   }
 
@@ -82,6 +159,7 @@ export async function getSoroArticles() {
     if (!article.slug || !article.title) continue;
 
     const normalized = normalizeArticle(article);
+
     unique.set(normalized.slug, normalized);
   }
 
@@ -91,15 +169,11 @@ export async function getSoroArticles() {
 export async function getWeddingArticles() {
   const articles = await getSoroArticles();
 
-  return articles.filter((article) => {
-    const content = `
-      ${article.title}
-      ${article.excerpt}
-      ${article.slug}
-    `.toLowerCase();
+  const weddingArticles = articles.filter(esArticuloDeBodas);
 
-    return KEYWORDS_BODAS.some((keyword) =>
-      content.includes(keyword.toLowerCase())
-    );
-  });
+  console.log(
+    `[Soro Bodas] Artículos encontrados: ${weddingArticles.length} de ${articles.length}`
+  );
+
+  return weddingArticles;
 }
